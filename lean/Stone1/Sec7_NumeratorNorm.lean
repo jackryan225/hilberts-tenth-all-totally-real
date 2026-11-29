@@ -13,7 +13,7 @@ open Stone1
 /-!
 # Numerator-ideal norm and the one-input height bound
 
-This file isolates the arithmetic mechanism from §7 of Stone 1: using the
+This file isolates the arithmetic mechanism from §7.1 of `paper/totally-real-h10.tex`: using the
 numerator ideal rather than the absolute norm prevents cancellation between
 places above the same rational prime.  The resulting numerator norm `A(P')`
 controls the split-place product `M(ξ)`, and hence the height of one input.
@@ -286,19 +286,19 @@ theorem height_bound_from_height_tube
     (hξ : T.inTube ξ)
     (hcontact : ∀ w ∈ S, 1 ≤ D.localValuation w P)
     (hExp : (K.deg : ℝ) * T.kappa ≤ (d1 : ℝ))
-    (hDom : K.oddContactNorm T.badPlaces ξ ≤
+    (hDom : T.contactNorm ξ ≤
       (rationalPrimeProduct K S K.deg : ℝ)) :
     K.height ξ ≤ T.C_H * (oneInputHeightBound D P d1 : ℝ) := by
   have hMκH := exponent_comparison D S P d1 T.kappa T.kappa_pos
     hcontact hExp
-  have hodd_nonneg : 0 ≤ K.oddContactNorm T.badPlaces ξ := by
-    linarith [K.oddContactNorm_ge_one T.badPlaces ξ]
+  have hodd_nonneg : 0 ≤ T.contactNorm ξ := by
+    linarith [T.contactNorm_ge_one ξ]
   have hoddpow :
-      (K.oddContactNorm T.badPlaces ξ) ^ T.kappa ≤
+      (T.contactNorm ξ) ^ T.kappa ≤
         (rationalPrimeProduct K S K.deg : ℝ) ^ T.kappa := by
     exact Real.rpow_le_rpow hodd_nonneg hDom (le_of_lt T.kappa_pos)
   calc
-    K.height ξ ≤ T.C_H * (K.oddContactNorm T.badPlaces ξ) ^ T.kappa :=
+    K.height ξ ≤ T.C_H * (T.contactNorm ξ) ^ T.kappa :=
       T.height_bound ξ hξ
     _ ≤ T.C_H * (oneInputHeightBound D P d1 : ℝ) := by
       exact mul_le_mul_of_nonneg_left
@@ -353,9 +353,9 @@ theorem two_input_height_bound_from_tube
     (hcontact0 : ∀ w ∈ S0, 1 ≤ D.localValuation w P)
     (hcontact1 : ∀ w ∈ S1, 1 ≤ D.localValuation w P)
     (hExp : (K.deg : ℝ) * T.kappa ≤ (d1 : ℝ))
-    (hDom0 : K.oddContactNorm T.badPlaces ξ0 ≤
+    (hDom0 : T.contactNorm ξ0 ≤
       (rationalPrimeProduct K S0 K.deg : ℝ))
-    (hDom1 : K.oddContactNorm T.badPlaces (ξ0 + x) ≤
+    (hDom1 : T.contactNorm (ξ0 + x) ≤
       (rationalPrimeProduct K S1 K.deg : ℝ))
     (hTriangle : K.height x ≤
       K.height (ξ0 + x) + K.height ξ0 + Real.log 2) :

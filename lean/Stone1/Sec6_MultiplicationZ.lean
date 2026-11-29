@@ -201,28 +201,22 @@ theorem eisenstein_Z_axis_mem (r : ℤ × ℤ) :
     subst r
     rfl
 
-/-- Denef–Lipshitz: the standard copy of `ℤ` is positively existentially
-definable inside `R = ℤ[ζ₃]`. -/
+/-- Denef–Lipshitz: the standard copy of `ℤ` is ring-natively positive-existentially
+definable inside the Eisenstein ring `R = ℤ[ζ₃]`. -/
 theorem denef_lipshitz_standard_Z :
-    Stone1.IsPEDefinable (fun r : ℤ × ℤ => ∃ n : ℤ, r = (n, 0)) := by
-  have hpred :
-      (fun r : ℤ × ℤ => ∃ n : ℤ, r = (n, 0)) =
-        (fun r : ℤ × ℤ => r.2 = 0) := by
-    funext r
-    exact propext (eisenstein_Z_axis_mem r).symm
-  rw [hpred]
-  exact Stone1.denef_lipshitz_Z_in_Eisenstein
+    Stone1.IsRingDiophantine (fun x : Stone1.EisensteinInt => ∃ n : ℤ, x = (n : Stone1.EisensteinInt)) :=
+  Stone1.denef_lipshitz_Z_in_Eisenstein
 
-/-- The explicit positive-existential system produced by Denef–Lipshitz for
+/-- The explicit ring-native positive-existential system produced by Denef–Lipshitz for
 the standard copy of `ℤ` inside `R = ℤ[ζ₃]`. -/
 theorem exists_pe_system_standard_Z :
-    ∃ (m k : ℕ) (sys : Fin k → MvPolynomial (Fin (m + 2)) ℤ),
-      ∀ r : ℤ × ℤ,
-        (∃ n : ℤ, r = (n, 0)) ↔
-          ∃ y : Fin m → ℤ, ∀ i : Fin k,
-            MvPolynomial.eval (Fin.cons r.1 (Fin.cons r.2 y)) (sys i) = 0 := by
+    ∃ (m k : ℕ) (sys : Fin k → MvPolynomial (Fin (m + 1)) ℤ),
+      ∀ x : Stone1.EisensteinInt,
+        (∃ n : ℤ, x = (n : Stone1.EisensteinInt)) ↔
+          ∃ y : Fin m → Stone1.EisensteinInt, ∀ i : Fin k,
+            MvPolynomial.eval₂ (Int.castRingHom Stone1.EisensteinInt) (Fin.cons x y) (sys i) = 0 := by
   have h := denef_lipshitz_standard_Z
-  unfold Stone1.IsPEDefinable at h
+  unfold Stone1.IsRingDiophantine at h
   exact h
 
 /-- The standard copy of `ℤ` is nonempty. -/

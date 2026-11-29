@@ -31,7 +31,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Diophantine Definition of the Integers in Every Fixed Totally Real Number Field}
+\title[Diophantine Definition of \texorpdfstring{$\mathbb{Z}$}{Z} in Totally Real Fields]{Diophantine Definition of the Integers in Every Fixed Totally Real Number Field}
 \author{Jack Ryan}
 \date{November 29, 2026}
 
@@ -195,22 +195,27 @@ specify precisely which statements are imported.
   hypotheses~\textup{(I1)--(I3)} and archimedean integer-recognition step with
   the three mechanisms summarized in \S1.3.
 
-  \item \textbf{Concurrent independent work of Zhi-Wei Sun~\cite{Sun26}
+  \item \textbf{Concurrent independent work of Zhi-Wei Sun~\cite{Sun26}:}
+  Concurrently and independently in November 2026
   (\texttt{arXiv:2611.25002v3}, \emph{On Hilbert's tenth problem over
-  quadratic fields}):}
-  Concurrently and independently in November 2026, Z.-W.~Sun~\cite{Sun26}
-  proves that for the three real quadratic fields
-  $K \in \{\mathbb{Q}(\sqrt{2}), \mathbb{Q}(\sqrt{3}), \mathbb{Q}(\sqrt{6})\}$,
-  $\mathrm{HTP}_{48}(K)$ is undecidable ($48$ variables) and $\mathbb{Z}$ is
+  quadratic fields}), Z.-W.~Sun~\cite{Sun26} proves that for the three
+  real quadratic fields
+  $K \in \{\mathbb{Q}(\sqrt{2}),\allowbreak\ \mathbb{Q}(\sqrt{3}),\allowbreak\ \mathbb{Q}(\sqrt{6})\}$,
+  the problem $\mathrm{HTP}_{48}(K)$ is undecidable ($48$ variables) and $\mathbb{Z}$ is
   Diophantine in $K$ via an explicit polynomial
-  $\mathscr{F} \in \mathbb{Z}[X, Y_1, \dots, Y_{24}]$ ($24$ existentially
+  $\mathscr{F} \in \mathbb{Z}[X, Y_1, \dots, Y_{24}]$ (with $24$ existentially
   quantified variables), using the single concrete carrier curve
   $E : y^2 = x^3 - a_E^2 x$ with $a_E = 4 + \sqrt{3}$ over
   $\mathbb{Q}(\sqrt{3})$ and biquadratic extension
-  $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ (Theorem~5 of~\cite{Sun26}:
-  $\operatorname{rank} E(\mathbb{Q}(\sqrt{3})) = \operatorname{rank} E(\mathbb{Q}(\sqrt{2},\sqrt{3})) = 1$,
-  $E(\mathbb{Q}(\sqrt{2},\sqrt{3}))_{\mathrm{tors}} = E[2]$, and
-  $2E(\mathbb{Q}(\sqrt{2},\sqrt{3})) = \mathbb{Z}P$ for a point $P \in E(\mathbb{Q}(\sqrt{3}))$).
+  $\mathbb{Q}(\sqrt{2}, \sqrt{3})$, where Theorem~5 of~\cite{Sun26} establishes
+  \[
+    \operatorname{rank} E(\mathbb{Q}(\sqrt{3}))
+    = \operatorname{rank} E(\mathbb{Q}(\sqrt{2},\sqrt{3})) = 1,
+    \qquad
+    E(\mathbb{Q}(\sqrt{2},\sqrt{3}))_{\mathrm{tors}} = E[2],
+  \]
+  and $2E(\mathbb{Q}(\sqrt{2},\sqrt{3})) = \mathbb{Z}P$ for a point
+  $P \in E(\mathbb{Q}(\sqrt{3}))$.
   The present paper uses no statement of~\cite{Sun26}. For
   $\mathbb{Q}(\sqrt{2}), \mathbb{Q}(\sqrt{3}), \mathbb{Q}(\sqrt{6})$,
   Theorem~\ref{thm:main} overlaps with~\cite{Sun26}, which gives explicit
@@ -303,10 +308,10 @@ Theorem~\ref{thm:main} for every fixed totally real number field $K$:
     bounding $4h(\pi(X))$ by the heights of the characteristic coefficients of
     $\operatorname{mult}_X$ for \emph{arbitrary} lifts $X \in \mathcal{A}$.
   \end{itemize}
-  This handles arbitrary non-Galois $K$ without ever assuming that existential
-  lifts lie in $\mathbb{Q}$, while distinguished lifts $1 \otimes y$ remain
-  purely rational for Green--Tao common shifts and Bhargava--Burungale
-  Lemma~2.2.
+  This handles arbitrary non-Galois fields $K$ without ever assuming that
+  existential lifts lie in $\mathbb{Q}$, while distinguished lifts $1 \otimes y$
+  remain purely rational for Green--Tao common shifts and
+  Bhargava--Burungale~\cite[Lemma~2.2]{BB26}.
 
   \item \textbf{Purely non-archimedean finite-place integer recognition at
   $p_0$ (\S7):}
@@ -329,7 +334,6 @@ The proof of Theorem~\ref{thm:main} in \S\S2--7 is completely self-contained
 on paper relative to the explicitly cited published theorems and the pinned
 November 2026 preprints~\cite{BB26,Jas26}.
 
-
 \begin{remark}[Boundary with non-totally-real fields ($r_2 > 0$); not used in the proof]
 \label{rem:complex-boundary}
 An analogous algebraic layer---combining the marked rank-one carrier over
@@ -348,7 +352,7 @@ $\operatorname{Tube}(\xi)$ is currently known only for totally real fields
 (via Jaswal~\cite{Jas26}).
 \end{remark}
 
-\section{Universal Marked Rank-One Carrier $E_B$}
+\section{Universal Marked Rank-One Carrier \texorpdfstring{$E_B$}{E\_B}}
 
 \subsection{Field Setup and the Marked Split Prime}
 
@@ -374,14 +378,15 @@ By Chebotarev's density theorem, fix a rational prime $p_* \nmid 6s$ that
 splits completely in $T$ (hence $p_* \equiv 1 \pmod{24}$, so in particular
 $p_* \ge 73$), and fix one place $\mathfrak{a}$ of $F$ above $p_*$.
 
-\subsection{The $3$-Isogeny Kummer Map and Local Self-Annihilation}
+\subsection{The \texorpdfstring{$3$}{3}-Isogeny Kummer Map and Local Self-Annihilation}
 
 For any $A \in F^\times$, consider the elliptic curve $E_A : y(y + A) = x^3$ over $F$ with complex multiplication by $R = \mathbb{Z}[\zeta]$ via $[\zeta](x, y) = (\zeta x, y)$, and let $\phi := [1 - \zeta] \in \operatorname{End}_F(E_A)$ be the degree-$3$ isogeny with kernel $\ker\phi(F) = \{O, (0, 0), (0, -A)\}$ and dual isogeny $\widehat{\phi} = [1 - \zeta^2] = [-\zeta^2]\phi$.
 
 The $\phi$-isogeny Kummer map $\delta_\phi : E_A(F) \to F^\times/F^{\times 3}$ takes the values
-\[
-\delta_\phi(O) = 1, \qquad \delta_\phi(0, 0) = [A]^{-1}, \qquad \delta_\phi(0, -A) = [A], \qquad \delta_\phi(x, y) = [y] \quad (y \notin \{0, -A\}).
-\]
+\begin{gather*}
+\delta_\phi(O) = 1, \qquad \delta_\phi(0, 0) = [A]^{-1}, \qquad \delta_\phi(0, -A) = [A], \\
+\delta_\phi(x, y) = [y] \quad (y \notin \{0, -A\}).
+\end{gather*}
 Indeed, $\operatorname{div}(y) = 3(0,0) - 3O$, and evaluating $y$ gives the descent map for the dual kernel up to the same inversion across all fields (Schaefer~\cite[Theorem~2.3]{Sch96}; Fisher~\cite[Lemma~2.4]{Fis03}). At $O$, in the uniformizer $t = -x/y$, the curve equation gives $y = -t^{-3}(1 + \cdots)$, whose leading unit $-1 = (-1)^3$ is a cube; at $(0, 0)$, the identity $y/x^3 = 1/(y + A)$ gives the exceptional value $[A]^{-1}$; and at $(0, -A)$, $[-A] = [A]$. The same formulas hold over every completion $F_v$.
 
 Let $W_v(A) := \delta_\phi(E_A(F_v)) \subseteq F_v^\times / F_v^{\times 3}$ denote the local Kummer image at a place $v$ of $F$. Under the cubic Hilbert pairing $(\cdot, \cdot)_v : (F_v^\times/F_v^{\times 3}) \times (F_v^\times/F_v^{\times 3}) \to \mu_3$, local Tate duality implies that the local images of the dual isogenies $\phi$ and $\widehat{\phi}$ annihilate one another. Since $\widehat{\phi} = [-\zeta^2]\phi$ differs from $\phi$ by the $F$-automorphism $[-\zeta^2]$, we have $\widehat{\phi}(E_A(F_v)) = \phi(E_A(F_v))$, so $W_v(A)$ is \textbf{isotropic and self-annihilating} ($W_v(A)^\perp = W_v(A)$) at \emph{every} place $v$ of $F$, including all $v \mid 3$ and all complex places. Changing the global generator of the cyclic kernel $\ker\phi$ scales the Hilbert pairing uniformly by a nonzero element of $\mathbb{F}_3^\times$, preserving orthogonality.
@@ -408,9 +413,11 @@ Suppose $A, A' \in F^\times$ satisfy $W_v(A) = W_v(A')$ at all places of $F$ exc
 At each $v \in V$, the unit line and any ramified line intersect trivially in $F_v^\times/F_v^{\times 3}$. A global cube class in $\ker\operatorname{ev}$ is locally a cube at every $v \in V$ (hence lies in $W_v(A')$) and lies in $W_w(A) = W_w(A')$ for all $w \notin V$, so $\ker\operatorname{ev} \subseteq \ker\nu$; conversely, any class in $\ker\nu$ lies in a ramified line $W_v(A')$ while having valuation $0 \bmod 3$, forcing it to be a local cube at every $v \in V$, so $\ker\nu \subseteq \ker\operatorname{ev}$.
 
 For any $g \in S(A)$ and $g' \in S(A')$, Hilbert reciprocity gives $\prod_w (g, g')_w = 1$ (Milne~\cite[Ch.~III \S4 and Ch.~V Example~5.4]{MilCFT}). For every $w \notin V$ (including all $w \mid 3$ and all complex places), $W_w(A) = W_w(A') = W_w(A)^\perp$ forces $(g, g')_w = 1$. At every $v \in V$, the tame cubic Hilbert symbol takes the additive form $\operatorname{ev}_v(g) v(g') \in \mathbb{F}_3$ up to a single uniform sign across $V$. Thus $\sum_{v \in V} \operatorname{ev}_v(g) v(g') = 0$ in $\mathbb{F}_3$, proving $\operatorname{im}\nu \subseteq (\operatorname{im}\operatorname{ev})^\perp$. Rank-nullity gives
-\[
-\dim_{\mathbb{F}_3} S(A') = \dim_{\mathbb{F}_3}\ker\nu + \dim_{\mathbb{F}_3}\operatorname{im}\nu \le (\dim_{\mathbb{F}_3} S(A) - r_0) + (j - r_0) = \dim_{\mathbb{F}_3} S(A) + j - 2r_0. \qedhere
-\]
+\begin{align*}
+\dim_{\mathbb{F}_3} S(A')
+&= \dim_{\mathbb{F}_3}\ker\nu + \dim_{\mathbb{F}_3}\operatorname{im}\nu \\
+&\le (\dim_{\mathbb{F}_3} S(A) - r_0) + (j - r_0) = \dim_{\mathbb{F}_3} S(A) + j - 2r_0. \qedhere
+\end{align*}
 \end{proof}
 
 \begin{proposition}[Ray-class reduction to a one-dimensional Selmer group]\label{prop:ray-class}
@@ -422,12 +429,12 @@ By the Chinese Remainder Theorem, choose $A_0 \in \mathcal{O}_F$ satisfying $A_0
 
 Form a ray modulus $\mathfrak{M} = \prod_v \mathfrak{p}_v^{N_v}$ supported on all primes of $F$ dividing $6 p_* A_0$, taking exponent $N_v > 2 v_v(3)$ at every $v \mid \mathfrak{M}$ (so $N_v \ge 1$ when $v \nmid 3$). By Hensel's lemma, $1 + \mathfrak{p}_v^{N_v}\mathcal{O}_v \subseteq (F_v^\times)^3$ at every $v \mid \mathfrak{M}$. Consider the Kummer extension $L_{\mathrm{Kum}} := F(\sqrt[3]{S(A_0)})$. Every $g \in S(A_0)$ satisfies the tame unit condition at all $v \nmid \mathfrak{M}$, so $L_{\mathrm{Kum}}/F$ is unramified outside $\operatorname{Supp}(\mathfrak{M})$; at every $v \mid \mathfrak{M}$, every character $(g, \cdot)_v$ annihilates $1 + \mathfrak{p}_v^{N_v}\mathcal{O}_v \subseteq (F_v^\times)^3$; and $F$ is totally complex, so there are no archimedean conditions. Hence $L_{\mathrm{Kum}}$ is contained in the full ray class field $F(\mathfrak{M})$ of modulus $\mathfrak{M}$ (automatically absorbing all classes in $S(A_0)$ arising from class-group $3$-torsion; Milne~\cite[Ch.~V \S\S3, 5]{MilCFT}).
 
-If $n_{\mathrm{Sel}} = 1$, set $\rho := A_0$. If $n_{\mathrm{Sel}} \ge 2$, Kummer theory identifies $\operatorname{Gal}(L_{\mathrm{Kum}}/F) \cong S(A_0)^\vee$. By Chebotarev applied to $F(\mathfrak{M})/F$, choose $n_{\mathrm{Sel}}$ pairwise distinct fresh primes $\mathfrak{q}_1, \dots, \mathfrak{q}_{n_{\mathrm{Sel}}} \nmid \mathfrak{M}$ whose Frobenii on $L_{\mathrm{Kum}}/F$ form a dual basis of $S(A_0)^\vee$, and choose one final fresh prime $\mathfrak{q}_{n_{\mathrm{Sel}}+1} \nmid \mathfrak{M}\mathfrak{q}_1\cdots\mathfrak{q}_{n_{\mathrm{Sel}}}$ lying in the inverse product of their full ray classes $[\mathfrak{q}_1 \cdots \mathfrak{q}_{n_{\mathrm{Sel}}}]^{-1} \in \operatorname{Cl}_{\mathfrak{M}}(F)$. Then $\mathfrak{q}_1 \cdots \mathfrak{q}_{n_{\mathrm{Sel}}+1} = (Q_1)$ for an integral element $Q_1 \in \mathcal{O}_F$ with $Q_1 \equiv 1 \pmod{\mathfrak{M}}$. Put $\rho := A_0 Q_1$.
+If $n_{\mathrm{Sel}} = 1$, set $\rho := A_0$. If $n_{\mathrm{Sel}} \ge 2$, then Kummer theory identifies $\operatorname{Gal}(L_{\mathrm{Kum}}/F)$ with $S(A_0)^\vee$. By Chebotarev applied to $F(\mathfrak{M})/F$, choose $n_{\mathrm{Sel}}$ pairwise distinct fresh primes $\mathfrak{q}_1, \dots, \mathfrak{q}_{n_{\mathrm{Sel}}} \nmid \mathfrak{M}$ whose Frobenii on $L_{\mathrm{Kum}}/F$ form a dual basis of $S(A_0)^\vee$, and choose one final fresh prime $\mathfrak{q}_{n_{\mathrm{Sel}}+1}$ coprime to $\mathfrak{M}\mathfrak{q}_1\cdots\mathfrak{q}_{n_{\mathrm{Sel}}}$ lying in the inverse product of their full ray classes $[\mathfrak{q}_1 \cdots \mathfrak{q}_{n_{\mathrm{Sel}}}]^{-1} \in \operatorname{Cl}_{\mathfrak{M}}(F)$. Then $\mathfrak{q}_1 \cdots \mathfrak{q}_{n_{\mathrm{Sel}}+1} = (Q_1)$ for an integral element $Q_1 \in \mathcal{O}_F$ with $Q_1 \equiv 1 \pmod{\mathfrak{M}}$. Put $\rho := A_0 Q_1$.
 
 Off $\{\mathfrak{q}_1, \dots, \mathfrak{q}_{n_{\mathrm{Sel}}+1}\}$, $Q_1$ is a local cube at every $v \mid \mathfrak{M}$ and a tame unit elsewhere, so $W_v(\rho) = W_v(A_0)$. At the $j = n_{\mathrm{Sel}} + 1$ new primes, $v_{\mathfrak{q}_i}(\rho) = 1$ changes the unit line to a ramified line while the evaluation map $\operatorname{ev} : S(A_0) \to \mathbb{F}_3^{n_{\mathrm{Sel}}+1}$ has rank $r_0 = n_{\mathrm{Sel}}$. By Lemma~\ref{lem:selmer-comp}, $\dim_{\mathbb{F}_3} S(\rho) \le n_{\mathrm{Sel}} + (n_{\mathrm{Sel}} + 1) - 2n_{\mathrm{Sel}} = 1$. Since $Q_1 \equiv 1 \pmod{\mathfrak{M}}$, the marked $p_*$-fibre valuations stay $(1, 0, \dots, 0)$, so $[\rho] \in S(\rho)$ remains nonzero and $S(\rho) = \langle [\rho] \rangle$.
 \end{proof}
 
-\subsection{Terminal Prime Triple, Exact $R$-Rank One, and Exact Torsion}
+\subsection{Terminal Prime Triple, Exact \texorpdfstring{$R$}{R}-Rank One, and Exact Torsion}
 
 \begin{theorem}[Universal marked rank-one carrier]\label{thm:carrier}
 There exists $B \in \mathcal{O}_F \setminus \{0\}$ such that:
@@ -450,9 +457,10 @@ C := 54 p_* |N_{F/\mathbb{Q}}(\rho)| = 2 \cdot 3^3 p_* |N_{F/\mathbb{Q}}(\rho)|,
 Every prime $v \mid 6 p_* \rho$ divides $C$. At $v \mid 3$, $v(C) \ge 3 v(3) > 2 v(3)$, and at $v \mid C$ with $v \nmid 3$, $v(C) \ge 1$; hence $1 + C\mathcal{O}_v \subseteq (F_v^\times)^3$ at every $v \mid C$.
 
 Since $p_* \equiv 1 \pmod 3$, choose $t_* \in \mathcal{O}_F$ whose residue in $\mathcal{O}_F/\mathfrak{a} \cong \mathbb{F}_{p_*}$ is a noncube in $\mathbb{F}_{p_*}^\times$. Prescribe residues modulo $C\mathcal{O}_F$:
-\[
-m_1 \equiv t_*,\quad n_1 \equiv -t_* \pmod{C\mathcal{O}_{\mathfrak{a}}}, \qquad m_1 \equiv 1,\quad n_1 \equiv 1 \pmod{C\mathcal{O}_v} \quad (v \mid C,\ v \neq \mathfrak{a}).
-\]
+\begin{gather*}
+m_1 \equiv t_*, \qquad n_1 \equiv -t_* \pmod{C\mathcal{O}_{\mathfrak{a}}}, \\
+m_1 \equiv 1, \qquad n_1 \equiv 1 \pmod{C\mathcal{O}_v} \qquad (v \mid C,\ v \neq \mathfrak{a}).
+\end{gather*}
 Apply Alp\"oge--Bhargava--Ho--Shnidman~\cite[Proposition~3.1]{ABHS26} over the totally complex field $F$ with ideal $\mathcal{O}_F$, $\beta \in 2\mathcal{O}_F \setminus \{0\}$, modulus $C$, and linear relation $(-n_1) + \beta m_1 = l_1$. Because $C \mid \beta$, the prescribed residue of $l_1$ coincides with that of $-n_1$ (namely $l_1 \equiv t_* \pmod{C\mathcal{O}_{\mathfrak{a}}}$ and $l_1 \equiv -1 \pmod{C\mathcal{O}_v}$ at all other $v \mid C$), so all three prescribed residues are units modulo $C$; at primes $\mathfrak{p} \nmid C$, $6 \mid C$ implies $\#(\mathcal{O}_F/\mathfrak{p}) \ge 5 > 3$, giving local admissibility everywhere. Proposition~3.1 of~\cite{ABHS26} therefore yields prime elements $m_1, n_1, l_1 \in \mathcal{O}_F$ of rational-prime norm satisfying $l_1 = \beta m_1 - n_1$ and the prescribed residues modulo $C$.
 
 All three prime elements are coprime to $C$ (hence to $\beta$). Their principal ideals $(m_1), (n_1), (l_1)$ are pairwise distinct: multiplying component residues across the completely split $p_*$-fibre gives $N_{F/\mathbb{Q}}(m_1) \equiv t_* \pmod{p_*}$ and $N_{F/\mathbb{Q}}(n_1) \equiv -t_* \pmod{p_*}$; since $p_*$ is odd and $t_* \not\equiv 0 \pmod{p_*}$, we have $N_{F/\mathbb{Q}}(m_1) \neq N_{F/\mathbb{Q}}(n_1)$, and because $F$ is totally complex both norms are positive, forcing $(m_1) \neq (n_1)$. Any equality involving $(l_1)$ together with $l_1 = \beta m_1 - n_1$ and coprimality to $\beta$ would force $(n_1) = (m_1)$, impossible.
@@ -464,24 +472,41 @@ Now define
 B := \rho m_1 n_1 l_1, \qquad P_* := (C\rho m_1 n_1,\ \rho m_1 n_1^2).
 \]
 Since $n_1 + l_1 = \beta m_1 = C^3 \rho m_1$, we have
-\[
-y(P_*)\bigl(y(P_*) + B\bigr) = (\rho m_1 n_1^2)\bigl(\rho m_1 n_1(n_1 + l_1)\bigr) = \rho^2 m_1^2 n_1^3 (C^3 \rho m_1) = (C\rho m_1 n_1)^3 = x(P_*)^3,
-\]
+\begin{align*}
+y(P_*)\bigl(y(P_*) + B\bigr)
+&= (\rho m_1 n_1^2)\bigl(\rho m_1 n_1(n_1 + l_1)\bigr) \\
+&= \rho^2 m_1^2 n_1^3 (C^3 \rho m_1) = (C\rho m_1 n_1)^3 = x(P_*)^3,
+\end{align*}
 so $P_* \in E_B(F)$. Since $m_1 n_1 l_1$ is a unit at every $v \mid p_*$, $B$ retains exact valuations $(1, 0, \dots, 0)$ along the $p_*$-fibre. Passing from $\rho$ to $B$ preserves all local conditions at $v \mid C$ and changes $j = 3$ tame primes $(m_1), (n_1), (l_1)$ from unit lines to ramified lines with $r_0 \ge 1$ (since $\operatorname{ev}_{(m_1)}([\rho]) \neq 0$). Lemma~\ref{lem:selmer-comp} gives
 \[
 \dim_{\mathbb{F}_3} S(B) \le 1 + 3 - 2 = 2.
 \]
-At the three terminal primes $((m_1), (n_1), (l_1))$, the Kummer images $\delta_\phi(0, -B) = [B]$ and $\delta_\phi(P_*) = [y(P_*)] = [\rho m_1 n_1^2]$ have valuation vectors $(1, 1, 1)$ and $(1, 2, 0)$ modulo $3$, which are $\mathbb{F}_3$-linearly independent. Hence $\dim_{\mathbb{F}_3}(E_B(F)/\phi E_B(F)) = \dim_{\mathbb{F}_3} S(B) = 2$. Because $\ker\phi(F)$ has order $3$, $E_B(F)_{\mathrm{tors}}/\phi E_B(F)_{\mathrm{tors}}$ has order $3$ and injects into $E_B(F)/\phi E_B(F)$ (if $T_0 = \phi Q$ and $nT_0 = O$, then $3nQ = \widehat{\phi}\phi(nQ) = \widehat{\phi}(nT_0) = O$, so $Q$ is torsion). Thus the torsion-free quotient $(E_B(F)/E_B(F)_{\mathrm{tors}}) \otimes_R (R/\phi R)$ has $\mathbb{F}_3$-dimension $2 - 1 = 1$. By the Mordell--Weil theorem and the fact that $R = \mathbb{Z}[\zeta]$ is a PID, $\operatorname{rank}_R E_B(F) = 1$.
+At the three terminal primes $((m_1), (n_1), (l_1))$, the Kummer images
+\[
+  \delta_\phi(0, -B) = [B]
+  \qquad\text{and}\qquad
+  \delta_\phi(P_*) = [y(P_*)] = [\rho m_1 n_1^2]
+\]
+have valuation vectors $(1, 1, 1)$ and $(1, 2, 0)$ modulo~$3$, which are $\mathbb{F}_3$-linearly independent. Hence $\dim_{\mathbb{F}_3}(E_B(F)/\phi E_B(F)) = \dim_{\mathbb{F}_3} S(B) = 2$. Because $\ker\phi(F)$ has order $3$, the quotient $E_B(F)_{\mathrm{tors}}/\phi E_B(F)_{\mathrm{tors}}$ has order $3$ and injects into $E_B(F)/\phi E_B(F)$ (if $T_0 = \phi Q$ and $nT_0 = O$, then $3nQ = \widehat{\phi}\phi(nQ) = \widehat{\phi}(nT_0) = O$, so $Q$ is torsion). Thus the torsion-free quotient
+\[
+  \bigl(E_B(F)/E_B(F)_{\mathrm{tors}}\bigr) \otimes_R (R/\phi R)
+\]
+has $\mathbb{F}_3$-dimension $2 - 1 = 1$. By the Mordell--Weil theorem and the fact that $R = \mathbb{Z}[\zeta]$ is a PID, $\operatorname{rank}_R E_B(F) = 1$.
 
-Finally, we determine $E_B(F)_{\mathrm{tors}}$ at the marked place $\mathfrak{a}$, where $F_{\mathfrak{a}} = \mathbb{Q}_{p_*}$ and $v_{\mathfrak{a}}(B) = 1$. Let $L := \mathbb{Q}_{p_*}(B^{1/3})$, a totally ramified cubic extension with ramification index $e_L = 3 < p_* - 1$ (as $p_* \ge 73$). The isomorphism $\psi : E_B \xrightarrow{\sim} E_1$, $(x, y) \mapsto (B^{-2/3} x, B^{-1} y)$, identifies $E_B$ over $L$ with the good-reduction curve $E_1 : y(y + 1) = x^3$. On the formal subgroup $\widehat{E}_1(\mathfrak{m}_L)$, the formal logarithm $\log(t) = \sum_{j \ge 1} (\omega_{1,j}/j) t^j$ ($\omega_{1,1} = 1$, $\omega_{1,j} \in \mathcal{O}_L$) has degree-$j$ term of $L$-valuation at least $j v_L(t) - 3 v_{p_*}(j)$; since $p_*^{k_1} - 1 > 3k_1$ for every $k_1 \ge 1$ (as $p_* \ge 73$), every $j \ge 2$ satisfies $(j - 1) v_L(t) - 3 v_{p_*}(j) > 0$ for all $v_L(t) \ge 1$. Hence $v_L(\log(t)) = v_L(t)$ for all nonzero $t \in \mathfrak{m}_L$, so $\widehat{E}_1(\mathfrak{m}_L)$ is torsion-free (Silverman~\cite[Chs.~IV and~VII]{Sil09}). Inertia $\operatorname{Gal}(L/\mathbb{Q}_{p_*})$ acts trivially on the residue field $\mathbb{F}_{p_*}$ and acts on $\psi(E_B(\mathbb{Q}_{p_*}))$ by a nontrivial $[\zeta]$-power ($\gamma \circ \psi = [\zeta^{\pm 1}] \circ \psi$). Therefore $E_B(F)_{\mathrm{tors}}$ injects into the three $[\zeta]$-fixed reduced points $\widetilde{E}_1(\mathbb{F}_{p_*})[\phi]$, all three of which lift globally as $\{O, (0, 0), (0, -B)\}$. Thus $\Lambda = [3]E_B(F) = R P_0 \simeq R$ for some infinite-order generator $P_0 \in \Lambda$ (not required to equal $P_*$), which we fix as a parameter.
+Finally, we determine $E_B(F)_{\mathrm{tors}}$ at the marked place $\mathfrak{a}$, where $F_{\mathfrak{a}} = \mathbb{Q}_{p_*}$ and $v_{\mathfrak{a}}(B) = 1$. Let $L := \mathbb{Q}_{p_*}(B^{1/3})$, a totally ramified cubic extension with ramification index $e_L = 3 < p_* - 1$ (as $p_* \ge 73$). The isomorphism $\psi : E_B \xrightarrow{\sim} E_1$, $(x, y) \mapsto (B^{-2/3} x, B^{-1} y)$, identifies $E_B$ over $L$ with the good-reduction curve $E_1 : y(y + 1) = x^3$. On the formal subgroup $\widehat{E}_1(\mathfrak{m}_L)$, the formal logarithm
+\[
+  \log(t) = \sum_{j \ge 1} \frac{\omega_{1,j}}{j}\,t^j
+  \qquad (\omega_{1,1} = 1,\ \omega_{1,j} \in \mathcal{O}_L)
+\]
+has degree-$j$ term of $L$-valuation at least $j v_L(t) - 3 v_{p_*}(j)$; since $p_*^{k_1} - 1 > 3k_1$ for every $k_1 \ge 1$ (as $p_* \ge 73$), every $j \ge 2$ satisfies $(j - 1) v_L(t) - 3 v_{p_*}(j) > 0$ for all $v_L(t) \ge 1$. Hence $v_L(\log(t)) = v_L(t)$ for all nonzero $t \in \mathfrak{m}_L$, so $\widehat{E}_1(\mathfrak{m}_L)$ is torsion-free (Silverman~\cite[Chs.~IV and~VII]{Sil09}). Inertia $\operatorname{Gal}(L/\mathbb{Q}_{p_*})$ acts trivially on the residue field $\mathbb{F}_{p_*}$ and acts on $\psi(E_B(\mathbb{Q}_{p_*}))$ by a nontrivial $[\zeta]$-power ($\gamma \circ \psi = [\zeta^{\pm 1}] \circ \psi$). Therefore $E_B(F)_{\mathrm{tors}}$ injects into the three $[\zeta]$-fixed reduced points $\widetilde{E}_1(\mathbb{F}_{p_*})[\phi]$, all three of which lift globally as $\{O, (0, 0), (0, -B)\}$. Thus $\Lambda = [3]E_B(F) = R P_0 \simeq R$ for some infinite-order generator $P_0 \in \Lambda$ (not required to equal $P_*$), which we fix as a parameter.
 \end{proof}
 
-\section{Frobenius-Detecting Prime Set $\mathcal{P}$}
+\section{Frobenius-Detecting Prime Set \texorpdfstring{$\mathcal{P}$}{P}}
 
 Let $r_B := \sigma(B)/B \in F^\times$, and recall that $T$ is the normal closure of $F(\zeta_8)/\mathbb{Q}$ and $m = [F:\mathbb{Q}] = 4d$.
 
 \begin{proposition}[Positive-density primes detecting every conjugate cubic twist]\label{prop:frob-primes}
-There exists a set $\mathcal{P}$ of rational primes of positive natural density $(2/3)^{m/2}/[T:\mathbb{Q}]$ such that every $\ell \in \mathcal{P}$ splits completely in $T$ (in particular $\ell \equiv 1 \pmod{24}$) and satisfies $r_B \notin (F_{\mathfrak{P}}^\times)^3$ at \emph{every} place $\mathfrak{P}$ of $F$ above $\ell$.
+There exists a set $\mathcal{P}$ of rational primes of positive natural density $(2/3)^{m/2}/[T:\mathbb{Q}]$ in the set of rational primes in the set of rational primes such that every $\ell \in \mathcal{P}$ splits completely in $T$ (in particular $\ell \equiv 1 \pmod{24}$) and satisfies $r_B \notin (F_{\mathfrak{P}}^\times)^3$ at \emph{every} place $\mathfrak{P}$ of $F$ above $\ell$.
 \end{proposition}
 
 \begin{proof}
@@ -527,7 +552,7 @@ height and $N_\Sigma(z)$ multiplies the norms $Nw$ of all distinct finite
 places $w \notin \Sigma$ of $K$ at which $z$ has positive odd contact order
 with one of the seven contacts.
 
-\subsection{Case 1: $\sqrt{3} \notin K$}
+\subsection{Case 1: \texorpdfstring{$\sqrt{3} \notin K$}{sqrt(3) not in K}}
 
 By Jaswal~\cite[Lemma~3.1]{Jas26}, choose a rational prime $q > 324$ with
 $q \equiv 7 \pmod{12}$ and an unramified degree-one place $\mathfrak{q}$ of
@@ -561,7 +586,7 @@ Daans~\cite[Theorem~5.1 and Lemma~5.2]{Daa21} over $\mathbb{Q}$) and~(2) with
 rational four-square witnesses (by Lagrange after clearing a square
 denominator).
 
-\subsection{Case 2: $\sqrt{3} \in K$}
+\subsection{Case 2: \texorpdfstring{$\sqrt{3} \in K$}{sqrt(3) in K}}
 
 Let $K^{\mathrm{gal}}$ be the totally real \textbf{normal closure} of
 $K/\mathbb{Q}$. Apply Jaswal~\cite[Lemma~10.3]{Jas26} to $K^{\mathrm{gal}}$
@@ -602,9 +627,10 @@ rational witnesses.
 
 By Daans~\cite[Theorem~5.1 and Lemma~5.2]{Daa21} (numbering as in
 \texttt{arXiv:1812.04372v5}), for any two quaternion algebras $H_1, H_2$ over
-$K$ split at every real place, the semilocal
-intersection
-$\bigcap_{w \in \operatorname{Ram}_f(H_1) \cap \operatorname{Ram}_f(H_2)} \mathcal{O}_{K,w}$
+$K$ split at every real place, the semilocal intersection
+\[
+  \bigcap_{w \in \operatorname{Ram}_f(H_1) \cap \operatorname{Ram}_f(H_2)} \mathcal{O}_{K,w}
+\]
 equals the sum of the reduced-trace sets of nonscalar norm-one elements of
 $H_1$ and $H_2$ (taking $H_1 = H_2 = (-1, Q)_K$ in Case~2). Therefore both
 semilocal integrality conditions above---and the nonzero four-square
@@ -630,8 +656,8 @@ $\sqrt{3} \in K$) together with $G(\xi) \neq 0$.
 \label{prop:height-pullback}
 Let $S \supseteq \Sigma$ be any finite set of finite places of $K$ consisting
 of full rational-prime fibres containing: all fibres supporting $Q$, all
-fibres intersecting Jaswal's source exceptional set $\Sigma$, all denominators
-and pairwise differences of contacts $\gamma$ and roots $\theta \in \Theta$,
+fibres intersecting Jaswal's source exceptional set $\Sigma$, all primes supporting the contacts $\gamma$, the nonzero roots
+$\theta \in \Theta$, and their pairwise differences,
 and all primes dividing numerators or denominators of $1 - \gamma$. Put
 \[
   c_S := \prod_{w \in S \setminus \Sigma} Nw \ge 1,
@@ -710,7 +736,7 @@ $p_0$ is counted in $M(\xi)$).
 
 \section{\'Etale-Algebra Tensor Lifts, Local Poles, and One Common Rational Shift}
 
-\subsection{The \'Etale Algebra $\mathcal{A} = K \otimes_{\mathbb{Q}} F$ and Arbitrary Lifts}
+\subsection{The \'Etale Algebra \texorpdfstring{$\mathcal{A} = K \otimes_{\mathbb{Q}} F$}{A = K tensor F} and Arbitrary Lifts}
 
 Consider the finite \'etale $K$-algebra
 \[
@@ -762,7 +788,7 @@ $\max(1, |c_1|_w, \dots, |c_m|_w) \le \prod_{j=1}^m \max(1, |c_j|_w)$ at every
 place $w$.
 \end{proof}
 
-\subsection{The Gated Determinant-Norm Test $\operatorname{Test}(\xi; (y_{ij}))$}
+\subsection{The Gated Determinant-Norm Test \texorpdfstring{$\operatorname{Test}(\xi; (y_{ij}))$}{Test}}
 
 For a shift $\xi \in K$, set $D := 14 G(\xi)$. Given a finite family of groups
 $(y_{ij})_{i, j}$ of elements of $F$, define the existential predicate
@@ -774,7 +800,7 @@ requiring every denominator below to be invertible in its indicated algebra
 \label{eq:gated-test}
 \begin{gathered}
   W_i = \prod_j \frac{D}{D + Y_{ij}^2}, \qquad
-  Z = \prod_i (1 - W_i), \qquad
+  Z = \prod_i (1 - W_i), \\
   u = N_{\mathcal{A}/K}(1 - Z), \qquad
   c = \frac{2D}{(D + u^2)^2}, \\
   \Phi(c):\ \exists\,\mathsf{s}, \mathsf{t}, \mathsf{z} \in K,\quad
@@ -855,14 +881,14 @@ $u = N_{\mathcal{A}/K}(1 - Z) = (D/(D+1))^4$ vanishes modulo $D$ and forces
 $v_w(c) = -A_w$, rejecting the failing input.
 \end{remark}
 
-\subsection[One Common Rational Shift and Completeness]{One Common Rational Shift via Green--Tao and Completeness via Bhargava--Burungale~\cite[Lemma~2.2]{BB26}}
+\subsection[One Common Rational Shift and Completeness]{One Common Rational Shift via Green--Tao and Completeness via Bhargava--Burungale\texorpdfstring{~\cite[Lemma~2.2]{BB26}}{}}
 
 \begin{proposition}[Common rational progression and completeness of~\eqref{eq:gated-test}]\label{prop:common-shift}
 Let $\mathcal{H} \subset \mathbb{Q}$ be any finite set of rational offsets containing $0$. Then there exists a rational shift $\xi_0 \in \mathbb{Q}$ such that for every $\alpha \in \mathcal{H}$:
 \begin{enumerate}
   \item $\xi_0 + \alpha$ satisfies $\operatorname{Tube}(\xi_0 + \alpha)$ (with rational witnesses);
   \item writing $\xi_0 + \alpha - \theta = \ell_{\alpha, \theta}/(D_0 \delta)$ for $\theta \in \Theta$ (with a fixed integer $D_0$ divisible by $14Q$ and positive integer $\delta$), the eight numbers $\ell_{\alpha, \theta}$ ($\theta \in \Theta$) are pairwise distinct primes in $\mathcal{P}$ strictly exceeding $\max(D_0, \delta)$; and
-  \item \textup{(Completeness of~\eqref{eq:gated-test})} assuming Bhargava--Burungale~\cite[Lemma~2.2]{BB26}, if $(y_{ij})$ is any finite family of groups in $F$ such that at each of the eight primes $\ell = \ell_{\alpha, \theta}$ and each $F$-place $\mathfrak{P} \mid \ell$ there exists a group $i$ (which may depend on $\mathfrak{P}$) with $v_{\mathfrak{P}}(y_{ij}) \ge 1$ for all $j$, then $\operatorname{Test}(\xi_0 + \alpha; (y_{ij}))$ holds via the distinguished lifts $Y_{ij} = 1 \otimes y_{ij}$ and rational witnesses $\mathsf{s}, \mathsf{t}, \mathsf{z} \in \mathbb{Q}$.
+  \item \textup{(Completeness of~\eqref{eq:gated-test})} under~\cite[Lemma~2.2]{BB26}, if $(y_{ij})$ is any finite family of groups in $F$ such that at each of the eight primes $\ell = \ell_{\alpha, \theta}$ and each $F$-place $\mathfrak{P} \mid \ell$ there exists a group $i$ (which may depend on $\mathfrak{P}$) with $v_{\mathfrak{P}}(y_{ij}) \ge 1$ for all $j$, then $\operatorname{Test}(\xi_0 + \alpha; (y_{ij}))$ holds using the distinguished lifts $Y_{ij} = 1 \otimes y_{ij}$ and rational witnesses $\mathsf{s}, \mathsf{t}, \mathsf{z} \in \mathbb{Q}$.
 \end{enumerate}
 \end{proposition}
 
@@ -896,9 +922,9 @@ Finally, we check all hypotheses of Bhargava--Burungale~\cite[Lemma~2.2]{BB26} o
 Thus $c$ has a square reduced denominator, $0 < c < 1$, $v_2(c) \ge 8 \ge 3$, and positive squarefree part $\operatorname{sqf}(c) = 7 \Pi_\alpha \equiv 7 \pmod 8$ (since every $\ell_{\alpha, \theta} \equiv 1 \pmod{24}$). Bhargava--Burungale~\cite[Lemma~2.2]{BB26} therefore supplies rational witnesses $\mathsf{s}, \mathsf{t}, \mathsf{z} \in \mathbb{Q} \subset K$ satisfying $\Phi(c)$.
 \end{proof}
 
-\section{Squaring and Multiplication on $\Lambda$}
+\section{Squaring and Multiplication on \texorpdfstring{$\Lambda$}{Lambda}}
 
-\subsection{Formal Guards, Truncated Logarithms, and the Squaring Predicate $\operatorname{Sq}(P_1, P_2)$}
+\subsection{Formal Guards, Truncated Logarithms, and the Squaring Predicate \texorpdfstring{$\operatorname{Sq}(P_1, P_2)$}{Sq(P\_1, P\_2)}}
 
 Recall $E_B : y(y + B) = x^3$ and its $\sigma$-conjugate
 $E^\sigma := E_{\sigma(B)} : y(y + \sigma(B)) = x^3$, with
@@ -932,7 +958,10 @@ invariant differential
   \qquad \omega_j \in \mathbb{Z}[B].
 \]
 Integrating term-by-term gives the formal logarithm
-$\log_{\widehat{E}_B}(t) = t + \sum_{j \ge 2} (\omega_{j-1}/j) t^j$. Since
+\[
+  \log_{\widehat{E}_B}(t) = t + \sum_{j \ge 2} \frac{\omega_{j-1}}{j}\,t^j.
+\]
+Since
 $[\zeta]^*\omega_{E_B} = \zeta \omega_{E_B}$ and $\sigma|_R = \mathrm{id}_R$,
 both $\log_{\widehat{E}_B}$ and $\log_{\widehat{E}^\sigma}$ are
 $R$-equivariant homomorphisms on their respective formal subgroups. Let
@@ -1028,7 +1057,7 @@ $\Lambda \times \Lambda$ as the disjunction of:
   \]
 \end{itemize}
 
-\subsection{Soundness and Completeness of $\operatorname{Sq}(P_1, P_2)$}
+\subsection{Soundness and Completeness of \texorpdfstring{$\operatorname{Sq}(P_1, P_2)$}{Sq(P\_1, P\_2)}}
 
 \begin{theorem}[Existential definition of squaring on $\Lambda$]
 \label{thm:squaring}
@@ -1098,11 +1127,13 @@ $w \in \mathcal{W}(\xi)$; as the $\mathfrak{p}_w$ are pairwise coprime,
   \Bigl(\prod_{w \in \mathcal{W}(\xi)} \mathfrak{p}_w\Bigr)^{e}\mathcal{O}_F
   \;\Big|\; \Delta\,\mathcal{O}_F .
 \]
-Taking $N_{F/\mathbb{Q}}$, with
+Taking $N_{F/\mathbb{Q}}$, using
 $N_{F/\mathbb{Q}}(\mathfrak{p}_w\mathcal{O}_F) = (N\mathfrak{p}_w)^{[F:K]}$ and
-$|N_{F/\mathbb{Q}}(\Delta)| = N_{k/\mathbb{Q}}(\Delta)^{[F:k]}
- = |\Delta|^{2[F:k]} = |\Delta|^{[F:\mathbb{Q}]}$
-($\Delta \in R \setminus \{0\}$, $|\cdot|$ the complex absolute value), gives
+\[
+  |N_{F/\mathbb{Q}}(\Delta)| = N_{k/\mathbb{Q}}(\Delta)^{[F:k]}
+  = |\Delta|^{2[F:k]} = |\Delta|^{[F:\mathbb{Q}]}
+\]
+(where $\Delta \in R \setminus \{0\}$ and $|\cdot|$ is the complex absolute value), gives
 $M(\xi)^{e[F:K]} \le |\Delta|^{[F:\mathbb{Q}]}$, i.e.\
 $M(\xi)^{4e} \le |\Delta|^{4d}$. Since $e \ge d\kappa$, $M(\xi) \ge 1$ and
 $|\Delta| \ge 1$, \eqref{eq:height-pullback} yields
@@ -1208,7 +1239,7 @@ for $\operatorname{SqTest}(\xi; P_1, P_2)$ at every shift
 $\xi \in \{\xi_0\} \cup \{\xi_0 + c_{j,\iota}\}$.
 \end{proof}
 
-\subsection{Multiplication on $R$ and Existential Definition of $\mathbb{Z} \subset R$}
+\subsection{Multiplication on \texorpdfstring{$R$}{R} and Existential Definition of \texorpdfstring{$\mathbb{Z} \subset R$}{Z subset R}}
 
 By polarization, for $\lambda_1, \lambda_2, \lambda_3 \in R$ and
 $P_{\lambda_i} := [\lambda_i]P_0 \in \Lambda$, we have
@@ -1314,9 +1345,9 @@ defines $\mathbb{Z}$ existentially inside $R = \mathbb{Z}{[\zeta_3]}$.
 Hence the ring $(\mathbb{Z}, +, \cdot)$ is existentially interpreted in $K$
 with fixed $K$-parameters.
 
-\section{Native Integer Recognition at $p_0$ and Parameter Elimination}
+\section{Native Integer Recognition at \texorpdfstring{$p_0$}{p\_0} and Parameter Elimination}
 
-\subsection{Numerator-Ideal Norm $A(P')$ and the One-Input Height Bound}
+\subsection{Numerator-Ideal Norm \texorpdfstring{$A(P')$}{A(P')} and the One-Input Height Bound}
 
 For any $P' \in \Lambda \setminus \{O\}$, we have $\rho_E(P') = 1/x(P') \in F^\times$. Factor the fractional ideal $(\rho_E(P')) = \mathfrak{N}\mathfrak{D}^{-1}$ into coprime integral ideals $\mathfrak{N}, \mathfrak{D} \subseteq \mathcal{O}_F$, and define the positive integer
 \[
@@ -1333,7 +1364,7 @@ M(\xi) \le \prod_{\ell \in \mathcal{L}} \ell^d \le A(P')^d
 h(x) = h\bigl((\xi_0 + x) - \xi_0\bigr) \le h(\xi_0 + x) + h(\xi_0) + \log 2 \le (2C_H + \log 2)H =: C_2 H.
 \]
 
-\subsection{The Native-Integer Predicate $\operatorname{Nat}_K(x)$ at $p_0$}
+\subsection{The Native-Integer Predicate \texorpdfstring{$\operatorname{Nat}_K(x)$}{Nat\_K(x)} at \texorpdfstring{$p_0$}{p\_0}}
 
 Recall from \S4.3 that $p_0$ splits completely in $T$ and was chosen outside
 every fibre placed in $S$ before it (so $p_0 > e + 1$, $p_0 \nmid 42$, and
@@ -1349,7 +1380,8 @@ integers $a_{P'}, b_{P'}, n, a_W, b_W, H \in \mathbb{Z}$ (encoded inside the
 interpreted ring $(\mathbb{Z}, +, \cdot) \subset R \simeq \Lambda$ of \S6,
 with $P' = [a_{P'} + b_{P'}\zeta]P_0$ and $W = [a_W + b_W\zeta]P_0$), and a
 shift $\xi_0 \in K$, subject to:
-\begin{enumerate}  \item \textbf{(Computable index relation on $\mathbb{Z}^6$ via DPRM):}
+\begin{enumerate}
+  \item \textbf{(Computable index relation on $\mathbb{Z}^6$ via DPRM):}
 $(a_{P'}, b_{P'}) \neq (0, 0)$, $(a_W, b_W) \neq (0, 0)$,
 $H = A(P')^{d_1}$, $\max(1, |n|) \le 2^H$, and at every $F$-place
 $\mathfrak{l} \mid p_0$, $v_{\mathfrak{l}}(x(W)) < 0$ and
@@ -1416,16 +1448,19 @@ and $W \in \widehat{E}_B(\mathfrak{m}_{\mathfrak{l}})$ with
 $v_{\mathfrak{l}}(t_E(W)) \ge t_0 H \ge 1$. On the integral formal group
 $\mathcal{F} = \widehat{E}_B$ over $\mathcal{O}_{F,\mathfrak{l}}$,
 multiplication by any signed integer $n \in \mathbb{Z}$ satisfies
-\[
-  t_E(W') = t_E([n]W) = [n]_{\mathcal{F}}\bigl(t_E(W)\bigr)
-  = n\,t_E(W) + t_E(W)^2 g_n\bigl(t_E(W)\bigr),
+\begin{align*}
+  t_E(W') = t_E([n]W)
+  &= [n]_{\mathcal{F}}\bigl(t_E(W)\bigr) \\
+  &= n\,t_E(W) + t_E(W)^2 g_n\bigl(t_E(W)\bigr),
   \qquad g_n \in \mathcal{O}_{F,\mathfrak{l}}[[t]]
-\]
+\end{align*}
 (including $n = 0$, where $W' = O$, $t_E(W') = 0$, and $g_0 = 0$). Therefore
 \[
   \alpha_W = \frac{n - x}{t_E(W)} + g_n\bigl(t_E(W)\bigr).
 \]
-Since $g_n(t_E(W)) \in \mathcal{O}_{F,\mathfrak{l}}$ and item~(3) guarantees
+Since $g_n(t_E(W)) = (t_E([n]W) - n\,t_E(W))/t_E(W)^2$ lies in
+$F \cap \mathcal{O}_{F_{\mathfrak{l}}} = \mathcal{O}_{F,\mathfrak{l}}$
+and item~(3) guarantees
 $\alpha_W \in \mathcal{O}_{F,\mathfrak{l}}$, we obtain
 $(n - x)/t_E(W) \in \mathcal{O}_{F,\mathfrak{l}}$, hence
 $v_{\mathfrak{l}}(x - n) \ge v_{\mathfrak{l}}(t_E(W)) \ge t_0 H$ at every
@@ -1479,7 +1514,7 @@ nonleading coefficients of $\chi_{F/K}(\alpha_W; U)$ lie in
 $\mathcal{O}_{K, p_0}$, verifying item~(3).
 \end{proof}
 
-\subsection{Parameter Elimination and Single Integer-Coefficient Polynomial $D_K$}
+\subsection{Parameter Elimination and Single Integer-Coefficient Polynomial \texorpdfstring{$D_K$}{D\_K}}
 
 Every fixed parameter appearing in $\operatorname{Nat}_K(x)$---the
 $K$-coordinates of $B$, $P_0$, $[\zeta]P_0$, the structure constants of $F$

@@ -44,11 +44,13 @@ lemma mu_ne_zero_of_mul_eq_one (μ μbar : R) (h : μ * μbar = 1) : μ ≠ 0 :=
   rw [hμ, zero_mul] at h
   exact zero_ne_one h
 
+omit [IsDomain R] in
 /-- If `x ≠ 1`, then `1 - x ≠ 0`. -/
 lemma one_sub_ne_zero_of_ne {x : R} (h : x ≠ 1) : (1 - x) ≠ 0 := by
   intro hx
   exact h (sub_eq_zero.mp hx).symm
 
+omit [IsDomain R] in
 /-- Since `μ` is a primitive cube root of unity, `(1 - \bar μ)(1 - μ) = 3`. -/
 lemma one_sub_mu_mul_one_sub_mu_bar (μ μbar : R)
     (h_add : μ + μbar = -1) (h_mul : μ * μbar = 1) :
@@ -58,6 +60,7 @@ lemma one_sub_mu_mul_one_sub_mu_bar (μ μbar : R)
     _ = 1 - (-1) + 1 := by rw [h_add, h_mul]
     _ = 3 := by ring
 
+omit [IsDomain R] in
 /-- The key identity `a + b = 3` from the completeness proof. -/
 lemma frobA_add_frobB (μ μbar π : R)
     (h_add : μ + μbar = -1) (h_mul : μ * μbar = 1) :
@@ -93,6 +96,7 @@ lemma frobB_ne_zero (μ μbar π : R)
   unfold frobB
   exact mul_ne_zero h1 h2
 
+omit [IsDomain R] in
 /-- The divisibility `1 - π ∣ a`. -/
 lemma one_sub_pi_dvd_frobA (μ μbar π : R) :
     (1 - π) ∣ frobA μ μbar π := by
@@ -100,6 +104,7 @@ lemma one_sub_pi_dvd_frobA (μ μbar π : R) :
   unfold frobA
   ring
 
+omit [IsDomain R] in
 /-- The divisibility `1 - μ π ∣ b`. -/
 lemma one_sub_mu_pi_dvd_frobB (μ μbar π : R) :
     (1 - μ * π) ∣ frobB μ μbar π := by
@@ -115,12 +120,14 @@ section Points
 
 variable {R E : Type} [CommRing R] [IsDomain R] [AddCommGroup E] [Module R E]
 
+omit [IsDomain R] in
 /-- Scalar multiplications by commuting scalars commute. -/
 lemma scalar_smul_comm (a n : R) (P : E) :
     a • (n • P) = n • (a • P) := by
   rw [smul_smul, smul_smul]
   rw [mul_comm a n]
 
+omit [IsDomain R] in
 /-- `[a]P + [b]P = [3]P` because `a + b = 3`. -/
 lemma frobU_add_frobV (μ μbar π : R)
     (h_add : μ + μbar = -1) (h_mul : μ * μbar = 1) (P : E) :
@@ -203,7 +210,7 @@ def scaledVal (vδ vD : ℤ) (e : ℕ) : ℤ :=
 
 /-- If `vδ ≥ e` and `v(D) = 1`, then the scaled valuation is at least one. -/
 lemma one_le_scaledVal (vδ vD : ℤ) (e : ℕ)
-    (he : 1 ≤ e) (hδ : (e : ℤ) ≤ vδ) (hD : vD = 1) :
+    (_he : 1 ≤ e) (hδ : (e : ℤ) ≤ vδ) (hD : vD = 1) :
     1 ≤ scaledVal vδ vD e := by
   unfold scaledVal
   rw [hD]

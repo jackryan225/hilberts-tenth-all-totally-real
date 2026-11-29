@@ -20,7 +20,9 @@ namespace Stone1.Sec3_FrobeniusPrimes
 
 open Stone1
 
-/-- Genuine positive relative upper density in the primes (imported from `Stone1.ExternalInputs`). -/
+/-- Alias for genuine positive relative upper density in the rational primes
+(note: primes have natural density `0` in `ℕ`; density here is always relative
+to the rational primes `π(N)`). -/
 abbrev HasPositiveNaturalDensity (P : Set ℕ) : Prop :=
   Stone1.HasPositiveRelativePrimeDensity P
 
@@ -31,23 +33,26 @@ structure FrobeniusPrimeSet where
   infinite_primes : Set.Infinite primes
   prime_of_mem : ∀ p : ℕ, p ∈ primes → Nat.Prime p
 
-/-- The Chebotarev input gives a nonempty Frobenius prime set. -/
+/-- The combined §§2–3 Chebotarev input gives a nonempty Frobenius prime set. -/
 theorem exists_frobeniusPrimeSet
-    (K : TotallyRealField) (E : MarkedCarrier K)
-    (hMark : E.hasSinglePlaceMark) :
+    (K : TotallyRealField) (hGen : GenuineTotallyReal K) :
     Nonempty (FrobeniusPrimeSet) := by
-  obtain ⟨P, hDens⟩ := chebotarev_detecting_primes K E hMark
+  obtain ⟨_, P, _, _, _, _, hDens, _⟩ := abhs_cft_chebotarev_marked_carrier K hGen
   exact ⟨{ primes := P, infinite_primes := hDens.infinite, prime_of_mem := hDens.1 }⟩
 
-/-- The primitive form of the conclusion: an infinite set of rational primes. -/
+/-- Existence of a genuine marked carrier together with a positive-relative-density
+set of rational detecting primes. -/
 theorem exists_positiveDensity_frobeniusPrimeSet
-    (K : TotallyRealField) (E : MarkedCarrier K)
-    (hMark : E.hasSinglePlaceMark) :
-    ∃ P : Set ℕ,
+    (K : TotallyRealField) (hGen : GenuineTotallyReal K) :
+    ∃ (E : MarkedCarrier K) (P : Set ℕ),
+      GenuineMarkedCarrier K E ∧
+      E.hasSinglePlaceMark ∧
       HasPositiveNaturalDensity P ∧
-        ∀ p : ℕ, p ∈ P → Nat.Prime p := by
-  obtain ⟨P, hDens⟩ := chebotarev_detecting_primes K E hMark
-  exact ⟨P, hDens, hDens.1⟩
+        (∀ p : ℕ, p ∈ P → Nat.Prime p) ∧
+        (∀ p : ℕ, p ∈ P → E.isDetectingPrime p) := by
+  obtain ⟨E, P, hGenE, _, _, hMark, hDens, hDet⟩ :=
+    abhs_cft_chebotarev_marked_carrier K hGen
+  exact ⟨E, P, hGenE, hMark, hDens, hDens.1, hDet⟩
 
 /-! ### The conjugate ratio `r_B = σ(B)/B` -/
 
@@ -141,7 +146,7 @@ theorem linearIndependent_of_valuationMatrix
 /-- The Kummer character group of order `3^n`. -/
 abbrev KummerCharacter (n : ℕ) := Fin n → ZMod 3
 
-/-- The subgroup of characters which are nontrivial in every coordinate. -/
+/-- The subset of characters which are nontrivial in every coordinate. -/
 def NontrivialEverywhere {n : ℕ} (χ : KummerCharacter n) : Prop :=
   ∀ i : Fin n, χ i ≠ 0
 
@@ -258,20 +263,19 @@ theorem detectsAllConjugateTwists_of_forall
 
 /-- **Proposition (Frobenius-detecting primes).**
 
-Chebotarev supplies an infinite set of rational primes.  Removing the finite
-set of exceptional primes (ramified or non-detecting) leaves an infinite set of
-Frobenius-detecting primes.  This is the formal statement of the proposition,
-with positive density represented by infinitude, as in the audited external
-input. -/
+Chebotarev supplies a prime set of genuine positive relative upper density in
+the primes.  Removing any finite set of exceptional primes preserves positive
+relative upper density (`HasPositiveRelativePrimeDensity.sdiff_finite`). -/
 theorem frobeniusDetecting_primes_positiveDensity
     (K : TotallyRealField) (E : MarkedCarrier K)
-    (hMark : E.hasSinglePlaceMark)
+    (P₀ : Set ℕ) (hDens₀ : HasPositiveRelativePrimeDensity P₀)
+    (hDet₀ : ∀ p ∈ P₀, E.isDetectingPrime p)
     (σ : E.F ≃ₐ[K.carrier] E.F)
     (PlaceF : Type) (placeAbove : PlaceF → ℕ → Prop)
     (isCubeAt : PlaceF → E.F → Prop)
     (splitsCompletely : ℕ → Prop)
     (bad : Set ℕ) (hBad : Set.Finite bad)
-    (hGood : ∀ p : ℕ, Nat.Prime p → p ∉ bad →
+    (hGood : ∀ p : ℕ, E.isDetectingPrime p → p ∉ bad →
       IsFrobeniusDetectingPrime
         σ PlaceF placeAbove isCubeAt splitsCompletely p) :
     ∃ P : Set ℕ,
@@ -279,13 +283,10 @@ theorem frobeniusDetecting_primes_positiveDensity
         ∀ p : ℕ, p ∈ P →
           IsFrobeniusDetectingPrime
             σ PlaceF placeAbove isCubeAt splitsCompletely p := by
-  obtain ⟨P₀, hDens₀⟩ := chebotarev_detecting_primes K E hMark
   let P : Set ℕ := P₀ \ bad
   have hDens : HasPositiveNaturalDensity P := hDens₀.sdiff_finite hBad
   refine ⟨P, hDens, ?_⟩
   intro p hp
-  have hp₀ : p ∈ P₀ := hp.1
-  have hpb : p ∉ bad := hp.2
-  exact hGood p (hDens₀.1 p hp₀) hpb
+  exact hGood p (hDet₀ p hp.1) hp.2
 
 end Stone1.Sec3_FrobeniusPrimes

@@ -200,7 +200,7 @@ theorem common_rational_shift
       exact Nat.mul_left_cancel hδpos hsub
     exact hne (S.index_inj α hα θ₁ hθ₁ θ₂ hθ₂ hidxeq)
 
-/-- The four arithmetic hypotheses of Bhargava--Burungale v2, Lemma 2.2, for
+/-- The five arithmetic hypotheses of Bhargava--Burungale v2, Lemma 2.2, for
 the rational number `c`. -/
 structure BBConditions (c : ℚ) : Prop where
   pos : 0 < c

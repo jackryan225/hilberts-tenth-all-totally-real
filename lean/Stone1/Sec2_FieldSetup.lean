@@ -17,7 +17,7 @@ namespace Stone1.Sec2_FieldSetup
 field `K`, together with the key degree, Galois-involution, and complexity
 data used in the transfer argument. -/
 structure FieldSetup (K : TotallyRealField) where
-  /-- The auxillary rational prime `s ≡ 5 (mod 12)`. -/
+  /-- The auxiliary rational prime `s ≡ 5 (mod 12)`. -/
   s : ℕ
   s_prime : Nat.Prime s
   s_mod_twelve : s % 12 = 5
@@ -47,7 +47,7 @@ structure FieldSetup (K : TotallyRealField) where
   degreeOverQ : ℕ
   degreeOverQ_eq_tower : degreeOverQ = degreeOverK * K.deg
 
-  /-- Totally-complexity of `F`. -/
+  /-- Total complexity of `F`. -/
   totallyComplex : Prop
   totallyComplex_holds : totallyComplex
 
@@ -150,7 +150,7 @@ theorem zeta3_ne_zero (K : TotallyRealField) (L : FieldSetup K) :
   have hc := zeta3_cubed K L
   rw [h] at hc
   have h01 : (0 : L.F) = 1 := by
-    simpa using hc
+    simp at hc
   exact zero_ne_one h01
 
 /-- The primitive-cube-root package: `ζ₃² + ζ₃ + 1 = 0`, `ζ₃³ = 1`,
@@ -241,13 +241,13 @@ theorem marked_split_prime_data (K : TotallyRealField) (L : FieldSetup K)
 
 /-- The audited ABHS + CFT input supplies a marked rank-one carrier with a
 single-place valuation mark. -/
-theorem marked_carrier_exists (K : TotallyRealField) :
+theorem marked_carrier_exists (K : TotallyRealField) (hGen : GenuineTotallyReal K) :
     ∃ E : MarkedCarrier K,
       E.rRank = 1 ∧
       E.torsOrder = 3 ∧
       E.hasSinglePlaceMark ∧
       Nat.Prime E.pStar := by
-  obtain ⟨E, hRank, hTors, hMark⟩ := abhs_cft_marked_triple K
+  obtain ⟨E, _, _, hRank, hTors, hMark, _, _⟩ := abhs_cft_chebotarev_marked_carrier K hGen
   exact ⟨E, hRank, hTors, hMark, E.pStar_prime⟩
 
 end Stone1.Sec2_FieldSetup

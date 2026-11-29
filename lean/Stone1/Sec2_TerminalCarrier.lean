@@ -4,7 +4,7 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Stone 1, §2: The terminal prime triple and the universal marked carrier
+# §2: The terminal prime triple and the universal marked carrier
 
 This file isolates the carrier-theoretic part of the proof of
 `thm:carrier`: the construction of the terminal prime triple
@@ -226,7 +226,7 @@ def ROrbit (P : ℤ × ℤ) : Set (ℤ × ℤ) :=
 
 /-- With `P₀ = (3,0)`, one has `[3]E_B(F) = R P₀`; this is
 equation `(λ-gen)` of the paper. -/
-theorem lambda_eq_robit :
+theorem lambda_eq_rorbit :
     Lambda = ROrbit (3, 0) := by
   ext P
   constructor
@@ -307,10 +307,10 @@ theorem torsion_preimage_of_phi_torsion
 
 /-- ABHS + CFT/Chebotarev provide a nonzero marked carrier with exact
 `R`-rank one and exact torsion order three. -/
-theorem carrier_exact_rank_one_exact_torsion (K : TotallyRealField) :
+theorem carrier_exact_rank_one_exact_torsion (K : TotallyRealField) (hGen : GenuineTotallyReal K) :
     ∃ E : MarkedCarrier K,
       E.B ≠ 0 ∧ E.hasSinglePlaceMark ∧ E.rRank = 1 ∧ E.torsOrder = 3 := by
-  obtain ⟨E, hr, ht, hm⟩ := abhs_cft_marked_triple K
+  obtain ⟨E, _, _, hr, ht, hm, _, _⟩ := abhs_cft_chebotarev_marked_carrier K hGen
   exact ⟨E, E.B_ne_zero, hm, hr, ht⟩
 
 /-- **Theorem (Universal marked rank-one carrier).**
@@ -320,13 +320,13 @@ nonzero, whose marked valuations are exact `(1,0,…,0)`, whose
 `R = ℤ[ζ₃]`-rank is exactly one, whose torsion subgroup has order
 exactly three, and for which `[3]E_B(F) = R P₀` with `P₀ = (3,0)` an
 infinite-order generator in the `R`-coordinate lattice. -/
-theorem universal_marked_rank_one_carrier (K : TotallyRealField) :
+theorem universal_marked_rank_one_carrier (K : TotallyRealField) (hGen : GenuineTotallyReal K) :
     ∃ E : MarkedCarrier K,
       E.B ≠ 0 ∧ Nat.Prime E.pStar ∧ E.hasSinglePlaceMark ∧
       E.rRank = 1 ∧ E.torsOrder = 3 ∧
       Lambda = ROrbit (3, 0) ∧ InfiniteOrder E (3, 0) := by
-  obtain ⟨E, hr, ht, hm⟩ := abhs_cft_marked_triple K
-  refine ⟨E, E.B_ne_zero, E.pStar_prime, hm, hr, ht, lambda_eq_robit, ?_⟩
+  obtain ⟨E, _, _, hr, ht, hm, _, _⟩ := abhs_cft_chebotarev_marked_carrier K hGen
+  refine ⟨E, E.B_ne_zero, E.pStar_prime, hm, hr, ht, lambda_eq_rorbit, ?_⟩
   exact (lambda_generator_infinite_order E).1
 
 end Stone1.Sec2_TerminalCarrier

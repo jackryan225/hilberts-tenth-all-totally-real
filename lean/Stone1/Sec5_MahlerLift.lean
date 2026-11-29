@@ -181,35 +181,54 @@ structure MahlerLift (K : TotallyRealField) (E : MarkedCarrier K)
   factor : Polynomial K.carrier
   factor_natDegree : factor.natDegree = 4
   factor_dvd_charpoly : factor ∣ charpoly
-  Places : Type
-  [fintypePlaces : Fintype Places]
-  weight : Places → ℝ
-  weight_nonneg : ∀ i, 0 ≤ weight i
-  weight_sum : (∑ i, weight i) = 1
-  localX : Places → ℝ
-  localRoot : Places → ℝ
-  coeffLocal : Places → Fin m → ℝ
-  coeffMax : Places → ℝ
-  localX_pos : ∀ i, 0 < localX i
-  localRoot_pos : ∀ i, 0 < localRoot i
-  coeffMax_pos : ∀ i, 0 < coeffMax i
-  coeffLocal_one_le : ∀ i j, 1 ≤ coeffLocal i j
-  coeffMax_ge : ∀ i j, coeffLocal i j ≤ coeffMax i
-  coeffMax_attained : ∀ i, ∃ j, coeffMax i ≤ coeffLocal i j
-  localX_pow_four_le_root : ∀ i, (localX i) ^ 4 ≤ localRoot i
+  /-- Archimedean places of `K` (normalized degree weights `n_w / d` summing to `1`). -/
+  ArchPlaces : Type
+  [fintypeArch : Fintype ArchPlaces]
+  weightArch : ArchPlaces → ℝ
+  weightArch_nonneg : ∀ i, 0 ≤ weightArch i
+  weightArch_sum : (∑ i, weightArch i) = 1
+  localXArch : ArchPlaces → ℝ
+  localRootArch : ArchPlaces → ℝ
+  coeffLocalArch : ArchPlaces → Fin m → ℝ
+  coeffMaxArch : ArchPlaces → ℝ
+  localXArch_pos : ∀ i, 0 < localXArch i
+  coeffMaxArch_pos : ∀ i, 0 < coeffMaxArch i
+  coeffLocalArch_one_le : ∀ i j, 1 ≤ coeffLocalArch i j
+  coeffMaxArch_attained : ∀ i, ∃ j, coeffMaxArch i ≤ coeffLocalArch i j
+  localXArch_pow_four_le_root : ∀ i, (localXArch i) ^ 4 ≤ localRootArch i
+  /-- Archimedean Jensen/Parseval bound with factor `√(m + 1)`. -/
   archimedean_root_le : ∀ i,
-    localRoot i ≤ Real.sqrt ((m : ℝ) + 1) * coeffMax i
+    localRootArch i ≤ Real.sqrt ((m : ℝ) + 1) * coeffMaxArch i
+  /-- Finite places supporting `X` and `c_j` (Gauss's lemma, factor `1`, zero `½ log(m+1)` loss). -/
+  FinPlaces : Type
+  [fintypeFin : Fintype FinPlaces]
+  weightFin : FinPlaces → ℝ
+  weightFin_nonneg : ∀ i, 0 ≤ weightFin i
+  localXFin : FinPlaces → ℝ
+  localRootFin : FinPlaces → ℝ
+  coeffLocalFin : FinPlaces → Fin m → ℝ
+  coeffMaxFin : FinPlaces → ℝ
+  localXFin_pos : ∀ i, 0 < localXFin i
+  coeffMaxFin_pos : ∀ i, 0 < coeffMaxFin i
+  coeffLocalFin_one_le : ∀ i j, 1 ≤ coeffLocalFin i j
+  coeffMaxFin_attained : ∀ i, ∃ j, coeffMaxFin i ≤ coeffLocalFin i j
+  localXFin_pow_four_le_root : ∀ i, (localXFin i) ^ 4 ≤ localRootFin i
+  /-- Nonarchimedean Gauss-lemma bound (no `√(m + 1)` loss at finite places). -/
+  finite_root_le : ∀ i, localRootFin i ≤ coeffMaxFin i
   projectiveHeight : ℝ
   projectiveHeight_eq : projectiveHeight =
-    ∑ i, weight i * Real.log (coeffMax i)
-  /-- The height of `x = π(X)`, decomposed over the places of `K`. -/
+    (∑ i, weightArch i * Real.log (coeffMaxArch i)) +
+      (∑ i, weightFin i * Real.log (coeffMaxFin i))
+  /-- The height of `x = π(X)`, decomposed over archimedean and finite places of `K`. -/
   height_x : ℝ
   height_x_eq : height_x =
-    ∑ i, weight i * Real.log (localX i)
+    (∑ i, weightArch i * Real.log (localXArch i)) +
+      (∑ i, weightFin i * Real.log (localXFin i))
   coeff_sum_height_eq : (∑ j : Fin m, K.height (coeff j)) =
-    ∑ i, weight i * Real.log (∏ j : Fin m, coeffLocal i j)
+    (∑ i, weightArch i * Real.log (∏ j : Fin m, coeffLocalArch i j)) +
+      (∑ i, weightFin i * Real.log (∏ j : Fin m, coeffLocalFin i j))
 
-attribute [instance] MahlerLift.fintypePlaces
+attribute [instance] MahlerLift.fintypeArch MahlerLift.fintypeFin
 
 variable {K : TotallyRealField} {E : MarkedCarrier K} {L : EtaleLiftSetup K E}
 
@@ -233,19 +252,28 @@ theorem factor_root_is_charpoly_root (D : MahlerLift K E L) (z : K.carrier)
   eval_zero_of_dvd D.factor D.charpoly z D.factor_dvd_charpoly hz
 
 /-- The maximal local coefficient factor is bounded by the product of the
-individual local coefficient factors. -/
-theorem coefficient_max_le_product (D : MahlerLift K E L) :
-    ∀ i : D.Places,
-      D.coeffMax i ≤ ∏ j : Fin D.m, D.coeffLocal i j :=
-  coeffMax_le_prod D.coeffMax D.coeffLocal
-    D.coeffLocal_one_le D.coeffMax_attained
+individual local coefficient factors at every archimedean place. -/
+theorem coefficient_max_le_product_arch (D : MahlerLift K E L) :
+    ∀ i : D.ArchPlaces,
+      D.coeffMaxArch i ≤ ∏ j : Fin D.m, D.coeffLocalArch i j :=
+  coeffMax_le_prod D.coeffMaxArch D.coeffLocalArch
+    D.coeffLocalArch_one_le D.coeffMaxArch_attained
 
-/-- **Arbitrary-lift height bound.**
+/-- The maximal local coefficient factor is bounded by the product of the
+individual local coefficient factors at every finite place. -/
+theorem coefficient_max_le_product_fin (D : MahlerLift K E L) :
+    ∀ i : D.FinPlaces,
+      D.coeffMaxFin i ≤ ∏ j : Fin D.m, D.coeffLocalFin i j :=
+  coeffMax_le_prod D.coeffMaxFin D.coeffLocalFin
+    D.coeffLocalFin_one_le D.coeffMaxFin_attained
+
+/-- **Arbitrary-lift height bound (Lemma 5.1 of `paper/totally-real-h10.tex`).**
 
 For any lift `X ∈ 𝒜` of `x = π(X)`, with characteristic polynomial
-`det(U - mult_X) = U^m + c₁U^{m-1} + ⋯ + c_m`, one has
-`4 h(x) ≤ h(1:c₁:…:c_m) + ½ log(m+1)`, and the projective coefficient
-height is bounded by `∑ h(c_j) + ½ log(m+1)`. -/
+`det(U - mult_X) = U^m + c₁U^{m-1} + ⋯ + c_m`, separating archimedean places
+(weights summing to `1`, Parseval factor `√(m+1)`) from finite places (Gauss's
+lemma, factor `1`) gives `4 h(x) ≤ h(1:c₁:…:c_m) + ½ log(m+1)` and
+`h(1:c₁:…:c_m) ≤ ∑ h(c_j)`. -/
 theorem arbitrary_lift_height_bound (D : MahlerLift K E L) :
     4 * D.height_x ≤
         D.projectiveHeight +
@@ -254,16 +282,36 @@ theorem arbitrary_lift_height_bound (D : MahlerLift K E L) :
           (1 / 2) * Real.log ((D.m : ℝ) + 1) ≤
         (∑ j : Fin D.m, K.height (D.coeff j)) +
           (1 / 2) * Real.log ((D.m : ℝ) + 1) := by
-  have hsecond : ∀ i : D.Places,
-      D.coeffMax i ≤ ∏ j : Fin D.m, D.coeffLocal i j :=
-    coefficient_max_le_product D
-  have h := weighted_mahler_bound D.m D.weight D.localX D.localRoot D.coeffMax
-      (fun i : D.Places => ∏ j : Fin D.m, D.coeffLocal i j)
-      D.weight_nonneg D.weight_sum D.localX_pos D.coeffMax_pos
-      D.localX_pow_four_le_root D.archimedean_root_le hsecond
-  rw [← D.height_x_eq, ← D.projectiveHeight_eq,
-      ← D.coeff_sum_height_eq] at h
-  exact h
+  have harch := weighted_mahler_bound D.m D.weightArch D.localXArch D.localRootArch D.coeffMaxArch
+      (fun i : D.ArchPlaces => ∏ j : Fin D.m, D.coeffLocalArch i j)
+      D.weightArch_nonneg D.weightArch_sum D.localXArch_pos D.coeffMaxArch_pos
+      D.localXArch_pow_four_le_root D.archimedean_root_le (coefficient_max_le_product_arch D)
+  have hfin1 :
+      4 * (∑ i, D.weightFin i * Real.log (D.localXFin i)) ≤
+        ∑ i, D.weightFin i * Real.log (D.coeffMaxFin i) := by
+    have hloc : ∀ i : D.FinPlaces, 4 * Real.log (D.localXFin i) ≤ Real.log (D.coeffMaxFin i) := by
+      intro i
+      have h1 : Real.log ((D.localXFin i) ^ 4) = 4 * Real.log (D.localXFin i) :=
+        log_pow_four (D.localXFin i)
+      have h2 : Real.log ((D.localXFin i) ^ 4) ≤ Real.log (D.coeffMaxFin i) :=
+        Real.log_le_log (pow_pos (D.localXFin_pos i) 4)
+          (le_trans (D.localXFin_pow_four_le_root i) (D.finite_root_le i))
+      linarith
+    calc
+      4 * (∑ i, D.weightFin i * Real.log (D.localXFin i))
+          = ∑ i, D.weightFin i * (4 * Real.log (D.localXFin i)) := by
+            rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro i _; ring
+      _ ≤ ∑ i, D.weightFin i * Real.log (D.coeffMaxFin i) :=
+            Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hloc i) (D.weightFin_nonneg i)
+  have hfin2 :
+      (∑ i, D.weightFin i * Real.log (D.coeffMaxFin i)) ≤
+        ∑ i, D.weightFin i * Real.log (∏ j : Fin D.m, D.coeffLocalFin i j) := by
+    exact Finset.sum_le_sum fun i _ =>
+      mul_le_mul_of_nonneg_left
+        (Real.log_le_log (D.coeffMaxFin_pos i) (coefficient_max_le_product_fin D i))
+        (D.weightFin_nonneg i)
+  rw [D.height_x_eq, D.projectiveHeight_eq, D.coeff_sum_height_eq]
+  constructor <;> linarith [harch.1, harch.2, hfin1, hfin2]
 
 end
 

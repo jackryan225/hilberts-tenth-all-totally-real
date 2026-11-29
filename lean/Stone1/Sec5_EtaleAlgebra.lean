@@ -94,7 +94,7 @@ theorem pi_surjective (M : EtaleAlgebra K E) : Function.Surjective M.pi := by
 
 /-- An arbitrary lift decomposes as the distinguished lift plus a kernel element. -/
 theorem lift_decomposition (M : EtaleAlgebra K E) (Y : M.A) (y : E.F)
-    (h : M.pi Y = y) :
+    (_h : M.pi Y = y) :
     Y = distinguishedLift M y + (Y - distinguishedLift M y) := by
   abel
 
