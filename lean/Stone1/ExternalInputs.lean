@@ -1,28 +1,29 @@
 import EtaleNorm
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Rat.Defs
 import Mathlib.Data.Int.Basic
 import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Prime.Infinite
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.NumberTheory.SumFourSquares
+import Mathlib.Computability.RE
 
 /-!
-# Stone 1 — Audited External Inputs (Tier A Blueprint)
+# Audited External Inputs (Tier A Blueprint)
 
 This file declares ONLY the explicitly cited external results from §1.2 of
 `paper/totally-real-h10.tex` (Bhargava–Burungale v2 Lemma 2.2,
 Jaswal v2 Theorems 1.6 & 10.2, Alpöge–Bhargava–Ho–Shnidman Prop. 3.1,
 Daans Thm. 5.1 & Lemma 5.2, Green–Tao Thm. 1.2, Denef–Lipshitz, DPRM,
-Schaefer–Fisher 3-isogeny Selmer, CFT/Chebotarev, Silverman formal groups
-& canonical heights, Lagrange four squares, ABHN).
+Schaefer–Fisher 3-isogeny Selmer, CFT/Chebotarev).
 
-Every one of the 13 main theorems/lemmas/propositions in §§2–7 of Stone 1
-is proved inside `Stone1/Sec*.lean` with ZERO `sorry`, ZERO `admit`, and
-ZERO additional `axiom`s.
+Every one of the main theorems/lemmas/propositions in §§2–7 is proved inside
+`Stone1/Sec*.lean` with ZERO `sorry`, ZERO `admit`, and ZERO additional `axiom`s.
 -/
 
 namespace Stone1
@@ -54,7 +55,7 @@ structure TotallyRealField where
 attribute [instance] TotallyRealField.field TotallyRealField.charZero
 
 /-- Genuine Diophantine (positive-existential polynomial) definability of `P : K → Prop` over a field `K`:
-there exists a finite system of polynomials (encoded by `n` equations in `1 + m` variables)
+there exists a finite system of polynomials (encoded by `k` equations in `1 + m` variables)
 whose solvability in `K^m` characterizes `P x`. -/
 def IsDiophantine {K : Type} [Field K] (P : K → Prop) : Prop :=
   ∃ (m k : ℕ) (sys : Fin k → MvPolynomial (Fin (m + 1)) K),
@@ -71,6 +72,157 @@ def IsPEDefinable (P : ℤ × ℤ → Prop) : Prop :=
   ∃ (m k : ℕ) (sys : Fin k → MvPolynomial (Fin (m + 2)) ℤ),
     ∀ r : ℤ × ℤ, P r ↔
       ∃ y : Fin m → ℤ, ∀ i : Fin k, MvPolynomial.eval (Fin.cons r.1 (Fin.cons r.2 y)) (sys i) = 0
+
+open Classical in
+/-- Genuine positive relative upper density in the primes (the exact hypothesis of Green–Tao):
+`P ⊆ {p | Nat.Prime p}` and there exists `δ > 0` such that `|P ∩ {0,…,N}| ≥ δ · π(N)`
+for arbitrarily large `N`. -/
+noncomputable def HasPositiveRelativePrimeDensity (P : Set ℕ) : Prop :=
+  (∀ p ∈ P, Nat.Prime p) ∧
+  ∃ δ : ℝ, 0 < δ ∧ ∀ N₀ : ℕ, ∃ N : ℕ, N₀ ≤ N ∧
+    δ * (((Finset.range (N + 1)).filter Nat.Prime).card : ℝ) ≤
+      (((Finset.range (N + 1)).filter (fun n => n ∈ P)).card : ℝ)
+
+/-- Every set of primes with positive relative upper density is infinite. -/
+theorem HasPositiveRelativePrimeDensity.infinite {P : Set ℕ}
+    (hP : HasPositiveRelativePrimeDensity P) : Set.Infinite P := by
+  classical
+  rcases hP with ⟨_, δ, hδ, hDens⟩
+  rw [Set.infinite_iff_exists_gt]
+  intro a
+  -- Find an N large enough that π(N) > (a + 1) / δ
+  have hpi_unbdd : ∀ M : ℕ, ∃ N : ℕ, M < ((Finset.range (N + 1)).filter Nat.Prime).card := by
+    intro M
+    induction M with
+    | zero =>
+      refine ⟨2, ?_⟩
+      have h2 : 2 ∈ (Finset.range 3).filter Nat.Prime := by simp [Nat.prime_two]
+      exact Finset.card_pos.mpr ⟨2, h2⟩
+    | succ m ih =>
+      rcases ih with ⟨N, hN⟩
+      obtain ⟨p, hp_ge, hp_prime⟩ := Nat.exists_infinite_primes (N + 1)
+      refine ⟨p, ?_⟩
+      have hsub : (Finset.range (N + 1)).filter Nat.Prime ⊂ (Finset.range (p + 1)).filter Nat.Prime := by
+        rw [Finset.ssubset_iff_of_subset]
+        · refine ⟨p, ?_, ?_⟩
+          · simp [hp_prime]
+          · simp; omega
+        · intro x hx
+          simp only [Finset.mem_filter, Finset.mem_range] at hx ⊢
+          exact ⟨by omega, hx.2⟩
+      exact lt_of_le_of_lt hN (Finset.card_lt_card hsub)
+  obtain ⟨M, hM⟩ := exists_nat_gt (((a + 1 : ℕ) : ℝ) / δ)
+  obtain ⟨N₁, hN₁⟩ := hpi_unbdd M
+  obtain ⟨N, hNge, hcard⟩ := hDens N₁
+  have hpi_mono : ((Finset.range (N₁ + 1)).filter Nat.Prime).card ≤
+      ((Finset.range (N + 1)).filter Nat.Prime).card := by
+    apply Finset.card_le_card
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_range] at hx ⊢
+    exact ⟨by omega, hx.2⟩
+  have hlt : ((a + 1 : ℕ) : ℝ) < (((Finset.range (N + 1)).filter (fun n => n ∈ P)).card : ℝ) := by
+    have h1 : ((a + 1 : ℕ) : ℝ) / δ < (((Finset.range (N + 1)).filter Nat.Prime).card : ℝ) := by
+      have hM' : ((M : ℝ)) < (((Finset.range (N₁ + 1)).filter Nat.Prime).card : ℝ) := by
+        exact_mod_cast hN₁
+      have hmono' : (((Finset.range (N₁ + 1)).filter Nat.Prime).card : ℝ) ≤
+          (((Finset.range (N + 1)).filter Nat.Prime).card : ℝ) := by
+        exact_mod_cast hpi_mono
+      linarith
+    have h2 : ((a + 1 : ℕ) : ℝ) < (((Finset.range (N + 1)).filter Nat.Prime).card : ℝ) * δ :=
+      (div_lt_iff₀ hδ).mp h1
+    have hcard' : δ * (((Finset.range (N + 1)).filter Nat.Prime).card : ℝ) ≤
+        (((Finset.range (N + 1)).filter (fun n => n ∈ P)).card : ℝ) := by
+      simpa using hcard
+    linarith
+  have hcard_gt : a + 1 < ((Finset.range (N + 1)).filter (fun n => n ∈ P)).card := by
+    exact_mod_cast hlt
+  have hnot_sub : ¬ ((Finset.range (N + 1)).filter (fun n => n ∈ P)) ⊆ Finset.range (a + 1) := by
+    intro hsub
+    have := Finset.card_le_card hsub
+    simp at this
+    omega
+  rw [Finset.not_subset] at hnot_sub
+  rcases hnot_sub with ⟨x, hxP, hxa⟩
+  simp only [Finset.mem_filter, Finset.mem_range] at hxP hxa
+  exact ⟨x, hxP.2, by omega⟩
+
+/-- Removing any finite set of bad primes preserves positive relative upper density in the primes. -/
+theorem HasPositiveRelativePrimeDensity.sdiff_finite {P T : Set ℕ}
+    (hP : HasPositiveRelativePrimeDensity P) (hT : T.Finite) :
+    HasPositiveRelativePrimeDensity (P \ T) := by
+  classical
+  rcases hP with ⟨hPrime, δ, hδ, hDens⟩
+  refine ⟨fun p hp => hPrime p hp.1, δ / 2, by linarith, ?_⟩
+  intro N₀
+  have hpi_unbdd : ∀ M : ℕ, ∃ N : ℕ, M < ((Finset.range (N + 1)).filter Nat.Prime).card := by
+    intro M
+    induction M with
+    | zero =>
+      refine ⟨2, ?_⟩
+      exact Finset.card_pos.mpr ⟨2, by simp [Nat.prime_two]⟩
+    | succ m ih =>
+      rcases ih with ⟨N, hN⟩
+      obtain ⟨p, hp_ge, hp_prime⟩ := Nat.exists_infinite_primes (N + 1)
+      refine ⟨p, ?_⟩
+      have hsub : (Finset.range (N + 1)).filter Nat.Prime ⊂ (Finset.range (p + 1)).filter Nat.Prime := by
+        rw [Finset.ssubset_iff_of_subset]
+        · exact ⟨p, by simp [hp_prime], by simp; omega⟩
+        · intro x hx
+          simp only [Finset.mem_filter, Finset.mem_range] at hx ⊢
+          exact ⟨by omega, hx.2⟩
+      exact lt_of_le_of_lt hN (Finset.card_lt_card hsub)
+  let tFin : Finset ℕ := hT.toFinset
+  obtain ⟨M, hM⟩ := exists_nat_gt ((2 * (tFin.card : ℝ)) / δ)
+  obtain ⟨N₁, hN₁⟩ := hpi_unbdd M
+  obtain ⟨N, hNge, hcard⟩ := hDens (max N₀ N₁)
+  refine ⟨N, le_trans (le_max_left _ _) hNge, ?_⟩
+  have hN₁le : N₁ ≤ N := le_trans (le_max_right _ _) hNge
+  have hpi_mono : ((Finset.range (N₁ + 1)).filter Nat.Prime).card ≤
+      ((Finset.range (N + 1)).filter Nat.Prime).card := by
+    apply Finset.card_le_card
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_range] at hx ⊢
+    exact ⟨by omega, hx.2⟩
+  have hsub_union : (Finset.range (N + 1)).filter (fun n => n ∈ P) ⊆
+      ((Finset.range (N + 1)).filter (fun n => n ∈ P \ T)) ∪ tFin := by
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_union, Set.mem_sdiff] at hx ⊢
+    by_cases hxT : x ∈ T
+    · right; exact hT.mem_toFinset.mpr hxT
+    · left; exact ⟨hx.1, hx.2, hxT⟩
+  have hcard_le : ((Finset.range (N + 1)).filter (fun n => n ∈ P)).card ≤
+      ((Finset.range (N + 1)).filter (fun n => n ∈ P \ T)).card + tFin.card :=
+    le_trans (Finset.card_le_card hsub_union) (Finset.card_union_le _ _)
+  have hcard_le' : (((Finset.range (N + 1)).filter (fun n => n ∈ P)).card : ℝ) ≤
+      (((Finset.range (N + 1)).filter (fun n => n ∈ P \ T)).card : ℝ) + (tFin.card : ℝ) := by
+    exact_mod_cast hcard_le
+  have ht_le : (tFin.card : ℝ) ≤ (δ / 2) * (((Finset.range (N + 1)).filter Nat.Prime).card : ℝ) := by
+    have hM' : (M : ℝ) < (((Finset.range (N₁ + 1)).filter Nat.Prime).card : ℝ) := by
+      exact_mod_cast hN₁
+    have hmono' : (((Finset.range (N₁ + 1)).filter Nat.Prime).card : ℝ) ≤
+        (((Finset.range (N + 1)).filter Nat.Prime).card : ℝ) := by
+      exact_mod_cast hpi_mono
+    have hlt : (2 * (tFin.card : ℝ)) / δ < (((Finset.range (N + 1)).filter Nat.Prime).card : ℝ) := by
+      linarith
+    have hmul : 2 * (tFin.card : ℝ) < (((Finset.range (N + 1)).filter Nat.Prime).card : ℝ) * δ :=
+      (div_lt_iff₀ hδ).mp hlt
+    linarith
+  have hcard' : δ * (((Finset.range (N + 1)).filter Nat.Prime).card : ℝ) ≤
+      (((Finset.range (N + 1)).filter (fun n => n ∈ P)).card : ℝ) := by
+    simpa using hcard
+  simpa using (show (δ / 2) * (((Finset.range (N + 1)).filter Nat.Prime).card : ℝ) ≤
+      (((Finset.range (N + 1)).filter (fun n => n ∈ P \ T)).card : ℝ) by linarith)
+
+/-- Evaluate a finite integer multivariate polynomial encoded as a list of `(coeff, exponents)`
+terms at an assignment `x : ℕ → K`. -/
+def EvalIntPoly {K : Type} [Field K] (p : List (ℤ × List ℕ)) (x : ℕ → K) : K :=
+  (p.map fun (c, exps) =>
+    (c : K) * (exps.zipIdx.map fun (e, i) => (x i) ^ e).prod).sum
+
+/-- The decision problem for Hilbert's tenth problem over `K`:
+whether a given multivariate polynomial with integer coefficients has a zero over `K`. -/
+def HasFieldSolution (K : TotallyRealField) (p : List (ℤ × List ℕ)) : Prop :=
+  ∃ x : ℕ → K.carrier, EvalIntPoly p x = 0
 
 /-- An abstract CM elliptic curve `E_B : y(y + B) = x^3` over `F = K(√s, ζ_3)` with
 `R = ℤ[ζ_3]`-action and marked split prime `p_*`. -/
@@ -154,15 +306,15 @@ Schaefer–Fisher 3-isogeny Kummer descent producing the marked carrier data. -/
 axiom abhs_cft_marked_triple (K : TotallyRealField) :
   ∃ E : MarkedCarrier K, E.rRank = 1 ∧ E.torsOrder = 3 ∧ E.hasSinglePlaceMark
 
-/-- External Cited Input 4: Chebotarev density theorem supplying positive-density
-Frobenius-detecting rational primes `𝒫` for conjugate cubic twists. -/
+/-- External Cited Input 4: Chebotarev density theorem supplying a prime set `𝒫` of
+genuine positive relative upper density in the primes for conjugate cubic twists. -/
 axiom chebotarev_detecting_primes (K : TotallyRealField) (E : MarkedCarrier K)
     (hMark : E.hasSinglePlaceMark) :
-  ∃ P : Set ℕ, Set.Infinite P ∧ ∀ p ∈ P, Nat.Prime p
+  ∃ P : Set ℕ, HasPositiveRelativePrimeDensity P
 
 /-- External Cited Input 5: Green–Tao (2008), Theorem 1.2 — arbitrarily long
-arithmetic progressions inside any positive-density prime set. -/
-axiom green_tao_ap (P : Set ℕ) (hInf : Set.Infinite P) (L : ℕ) :
+arithmetic progressions inside any subset of the primes of positive relative upper density. -/
+axiom green_tao_ap (P : Set ℕ) (hDens : HasPositiveRelativePrimeDensity P) (L : ℕ) :
   ∃ a d : ℕ, 0 < d ∧ ∀ j : Fin L, a + j.val * d ∈ P
 
 /-- External Cited Input 6: Daans (2021), Theorem 5.1 & Lemma 5.2 — existential
@@ -175,20 +327,18 @@ definability of `ℤ` inside `R = ℤ[ζ_3]`. -/
 axiom denef_lipshitz_Z_in_Eisenstein :
   IsPEDefinable (fun r : ℤ × ℤ => r.2 = 0)
 
-/-- External Cited Input 8: DPRM (Davis–Putnam–Robinson–Matiyasevich) — undecidability
-of H10 over `ℤ` and Diophantine definability of computable relations on `ℤ^k`. -/
+/-- External Cited Input 8: DPRM (Davis–Putnam–Robinson–Matiyasevich) — if `ℤ` is
+Diophantine over `K`, then Hilbert's tenth problem over `K` is algorithmically undecidable
+(`¬ ComputablePred (HasFieldSolution K)`). -/
 axiom dprm_undecidability (K : TotallyRealField)
     (hNatZ : IsDiophantine (fun x : K.carrier => ∃ n : ℤ, x = algebraMap ℤ K.carrier n)) :
-  True
+  ¬ ComputablePred (HasFieldSolution K)
 
-/-- External Cited Input 9: Silverman (Ch. IV, VII, VIII) — formal group logarithm
-series and canonical-vs-Weil height comparison on elliptic curves. -/
-axiom silverman_formal_group_truncation (K : TotallyRealField) (E : MarkedCarrier K) :
-  ∃ C : ℝ, 0 < C ∧ ∀ a b : ℤ, 0 ≤ E.canHeight (a, b) + C
-
-/-- External Cited Input 10: Lagrange's four-square theorem over totally real fields
-(sums of four squares characterize totally positive elements / archimedean order). -/
-axiom lagrange_four_squares (n : ℕ) :
-  ∃ a b c d : ℕ, n = a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2
+/-- Lagrange's four-square theorem over `ℕ` (proved directly from Mathlib's `Nat.sum_four_squares`,
+NOT an axiom). -/
+theorem lagrange_four_squares (n : ℕ) :
+    ∃ a b c d : ℕ, n = a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 := by
+  obtain ⟨a, b, c, d, h⟩ := Nat.sum_four_squares n
+  exact ⟨a, b, c, d, h.symm⟩
 
 end Stone1

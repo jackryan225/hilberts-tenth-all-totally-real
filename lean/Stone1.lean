@@ -1,9 +1,12 @@
 import EtaleNorm
 import Stone1.ExternalInputs
 import Stone1.Sec2_FieldSetup
-import Stone1.Sec2_TerminalCarrier
 import Stone1.Sec2_SelmerComparison
+import Stone1.Sec2_TerminalCarrier
 import Stone1.Sec3_FrobeniusPrimes
 import Stone1.Sec5_EtaleAlgebra
+import Stone1.Sec5_CommonShiftCompleteness
+import Stone1.Sec5_MahlerLift
 import Stone1.Sec6_SquaringCompleteness
 import Stone1.Sec6_MultiplicationZ
+import Stone1.Sec7_NumeratorNorm

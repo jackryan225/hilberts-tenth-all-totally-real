@@ -20,11 +20,9 @@ namespace Stone1.Sec3_FrobeniusPrimes
 
 open Stone1
 
-/-- The formal surrogate for positive natural density in the Tier A blueprint.
-The audited Chebotarev input `chebotarev_detecting_primes` supplies exactly this
-infinitude property for the Frobenius-detecting prime set. -/
-def HasPositiveNaturalDensity (P : Set ℕ) : Prop :=
-  Set.Infinite P
+/-- Genuine positive relative upper density in the primes (imported from `Stone1.ExternalInputs`). -/
+abbrev HasPositiveNaturalDensity (P : Set ℕ) : Prop :=
+  Stone1.HasPositiveRelativePrimeDensity P
 
 /-- The abstract Chebotarev prime set together with the properties explicitly
 recorded by the audited external input. -/
@@ -38,8 +36,8 @@ theorem exists_frobeniusPrimeSet
     (K : TotallyRealField) (E : MarkedCarrier K)
     (hMark : E.hasSinglePlaceMark) :
     Nonempty (FrobeniusPrimeSet) := by
-  obtain ⟨P, hInf, hPrime⟩ := chebotarev_detecting_primes K E hMark
-  exact ⟨{ primes := P, infinite_primes := hInf, prime_of_mem := hPrime }⟩
+  obtain ⟨P, hDens⟩ := chebotarev_detecting_primes K E hMark
+  exact ⟨{ primes := P, infinite_primes := hDens.infinite, prime_of_mem := hDens.1 }⟩
 
 /-- The primitive form of the conclusion: an infinite set of rational primes. -/
 theorem exists_positiveDensity_frobeniusPrimeSet
@@ -48,8 +46,8 @@ theorem exists_positiveDensity_frobeniusPrimeSet
     ∃ P : Set ℕ,
       HasPositiveNaturalDensity P ∧
         ∀ p : ℕ, p ∈ P → Nat.Prime p := by
-  obtain ⟨P, hInf, hPrime⟩ := chebotarev_detecting_primes K E hMark
-  exact ⟨P, hInf, hPrime⟩
+  obtain ⟨P, hDens⟩ := chebotarev_detecting_primes K E hMark
+  exact ⟨P, hDens, hDens.1⟩
 
 /-! ### The conjugate ratio `r_B = σ(B)/B` -/
 
@@ -281,13 +279,13 @@ theorem frobeniusDetecting_primes_positiveDensity
         ∀ p : ℕ, p ∈ P →
           IsFrobeniusDetectingPrime
             σ PlaceF placeAbove isCubeAt splitsCompletely p := by
-  obtain ⟨P₀, hInf₀, hPrime₀⟩ := chebotarev_detecting_primes K E hMark
+  obtain ⟨P₀, hDens₀⟩ := chebotarev_detecting_primes K E hMark
   let P : Set ℕ := P₀ \ bad
-  have hInf : Set.Infinite P := infinite_sdiff_finite hInf₀ hBad
-  refine ⟨P, hInf, ?_⟩
+  have hDens : HasPositiveNaturalDensity P := hDens₀.sdiff_finite hBad
+  refine ⟨P, hDens, ?_⟩
   intro p hp
   have hp₀ : p ∈ P₀ := hp.1
   have hpb : p ∉ bad := hp.2
-  exact hGood p (hPrime₀ p hp₀) hpb
+  exact hGood p (hDens₀.1 p hp₀) hpb
 
 end Stone1.Sec3_FrobeniusPrimes

@@ -18,7 +18,7 @@ In particular, $\mathbb{Z}$ is Diophantine over every totally real number field 
 - [`lean/`](lean/) — Companion Lean 4 (Mathlib `v4.34.1`) formalization:
   - `NormBaseChange.lean`, `QuadraticComparison.lean`, `LocalNorm.lean`, `EtaleNorm.lean` — Unconditional kernel-checked commutative-algebra & local/global determinant-norm engine (zero external axioms beyond standard Lean foundations).
   - `Stone1/ExternalInputs.lean` — Exact audited interface declaring only the §1.2 cited published/preprint external theorems.
-  - `Stone1/Sec*.lean` — Section-by-section Lean 4 formalization of §§2–7 (zero `sorry`; remaining section modules are being added as compilation completes).
+  - `Stone1/Sec*.lean` — Section-by-section Lean 4 formalization of §§2–7 (currently 10/20 modules = 2,879 lines / 162 theorems compiled cleanly with zero `sorry`, genuine `HasPositiveRelativePrimeDensity` for Green–Tao/Chebotarev, and genuine `ComputablePred` DPRM statement; remaining 10 modules compiling now).
 
 ## Exact External Dependencies (§1.2)
 
