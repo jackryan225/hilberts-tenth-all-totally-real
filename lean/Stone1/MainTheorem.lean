@@ -1,3 +1,4 @@
+import Stone1.Sec7_IntegerCoefficients
 import EtaleNorm
 import Stone1.ExternalInputs
 import Stone1.Sec2_FieldSetup
@@ -30,9 +31,9 @@ set_option autoImplicit false
 
 The section imports expose individual algebraic and local arguments. The
 infrastructure theorem takes the marked carrier and its detecting-prime set
-as a hypothesis. The final undecidability implication takes a definition of
-the native integers as a hypothesis. The construction of the defining
-polynomial for an arbitrary fixed totally real field is in the manuscript.
+as a hypothesis. The final implication constructs the integer-coefficient
+polynomial and derives undecidability from a field-coefficient system defining
+the native integers. Producing that system for arbitrary K is a paper step.
 -/
 
 namespace Stone1.MainTheorem
@@ -82,6 +83,21 @@ theorem hilbert_tenth_undecidable_of_diophantine_Z
   have hd : Sec7_IntegerReduction.DefinesIntegers K.carrier d :=
     Sec7_IntegerReduction.polynomialCode_defines_integers hD
   exact Sec7_IntegerReductionComputable.field_solvability_undecidable (K := K) d hd hDPRM
+
+/-- The final coefficient elimination and undecidability transfer both follow
+from a finite field-coefficient definition of the native integers. -/
+theorem polynomial_and_undecidability_of_native_definition
+    (K : TotallyRealField) (hGen : GenuineTotallyReal K)
+    (hNat : IsDiophantine (fun x : K.carrier => ∃ n : ℤ, x = (n : K.carrier)))
+    (hDPRM : ¬ ComputablePred Sec7_IntegerReduction.HasIntegerSolution) :
+    (∃ r : ℕ, 0 < r ∧ ∃ D : MvPolynomial (Fin (r + 1)) ℤ,
+      Sec7_IntegerReduction.DefinesNativeIntegers (K := K.carrier) D) ∧
+      ¬ ComputablePred (HasFieldSolution K) := by
+  let _ := hGen.isNumberField
+  obtain ⟨v⟩ := (inferInstance : Nonempty (NumberField.InfinitePlace K.carrier))
+  obtain ⟨r, hr, D, hD⟩ := Sec7_IntegerCoefficients.exists_native_polynomial
+    (NumberField.InfinitePlace.embedding_of_isReal (hGen.totallyReal v)) hNat
+  exact ⟨⟨r, hr, D, hD⟩, hilbert_tenth_undecidable_of_diophantine_Z K hGen hD hDPRM⟩
 
 /-- Consistency regression guard: a fabricated `TotallyRealField` record with
 `Place := Empty` and linear surrogate height `|q|` cannot inhabit

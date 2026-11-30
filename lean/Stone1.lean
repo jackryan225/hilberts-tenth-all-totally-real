@@ -21,4 +21,12 @@ import Stone1.Sec7_NumeratorNorm
 import Stone1.Sec7_NativeIntegerP0
 import Stone1.Sec7_NativeIntegerExample
 import Stone1.Sec7_ParamElimination
+import Stone1.Sec2_CyclotomicDescent
+import Stone1.Sec3_MarkedDetection
+import Stone1.Sec4_NumberFieldPullback
+import Stone1.Sec5_GateNormAssembly
+import Stone1.Sec6_FieldRestriction
+import Stone1.Sec6_MarkedSquaring
+import Stone1.Sec7_NumberFieldRecognition
+import Stone1.Sec7_MarkedWitnesses
 import Stone1.MainTheorem
