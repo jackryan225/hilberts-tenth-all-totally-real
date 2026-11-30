@@ -17,36 +17,24 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.NumberTheory.SumFourSquares
 import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import Mathlib.NumberTheory.NumberField.Ideal.Basic
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import Mathlib.Computability.RE
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.GroupTheory.Torsion
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
 /-!
-# Audited External Inputs (§1.2)
+# Arithmetic hypotheses and data used by the section lemmas
 
-This file declares ONLY the explicitly cited external results from §1.2 of
-`paper/totally-real-h10.tex` (Bhargava–Burungale v2 Lemma 2.2,
-Jaswal v2 Theorems 1.6 & 10.2, Alpöge–Bhargava–Ho–Shnidman Prop. 3.1,
-Daans Thm. 5.1 & Lemma 5.2, Green–Tao Thm. 1.2, Denef–Lipshitz, DPRM,
-Schaefer–Fisher 3-isogeny Selmer, CFT/Chebotarev).
-
-Every external number-theoretic input is gated on `GenuineTotallyReal K`, which
-binds ALL fields of `TotallyRealField` canonically to a genuine totally real
-`NumberField`, its finite places `HeightOneSpectrum (𝒪_K)`, ideal norms
-`Ideal.absNorm`, underlying rational primes, normalized discrete valuations
-(with `val w 0 = 0`), absolute logarithmic Weil height `genuineWeilHeight`, and
-actual odd-contact divisor norm `genuineOddContactNorm`. Denef–Lipshitz is typed
-natively over the commutative ring `EisensteinInt` (`ℤ[ω]`).
-
-The standalone `EtaleNorm` engine is completely axiom-free (`[propext,
-Classical.choice, Quot.sound]` only). The 20 section modules `Stone1/Sec2_*`
-through `Stone1/Sec7_*` formalize the section-by-section algebraic, valuation,
-height-descent, formal-logarithm, Pell-unit, and parameter-elimination lemmas
-with ZERO `sorry`, ZERO `admit`, and ZERO additional `axiom`s; the end-to-end
-assembly constructing `ℤ ↪ K` is proved on paper in §§2–7 of
-`paper/totally-real-h10.tex`.
+This module defines the number-field and marked-curve data and declares the
+analytic and arithmetic inputs used by the companion formalization.
+`CarrierExistence` expresses the manuscript's combined §§2–3 hypothesis.
+The `HeightTube` inputs include the §4 pullback of Jaswal's estimates.
+The full construction of the native-integer polynomial is in the manuscript.
 -/
 
 namespace Stone1
@@ -56,15 +44,7 @@ open IsDedekindDomain
 open Classical in
 /-- Canonical absolute logarithmic Weil height `h(x)` on any number field `K`. -/
 noncomputable def genuineWeilHeight (K : Type*) [Field K] [NumberField K] (x : K) : ℝ :=
-  if hx : x = 0 then 0
-  else
-    (1 / (Module.finrank ℚ K : ℝ)) *
-      ((∑ v : NumberField.InfinitePlace K,
-          (if v.IsReal then (1 : ℝ) else 2) * Real.log (max 1 (v x))) +
-       ∑ᶠ w : HeightOneSpectrum (NumberField.RingOfIntegers K),
-          let valInt : ℤ :=
-            -(Multiplicative.toAdd (WithZero.unzero ((w.valuation K).ne_zero_iff.mpr hx)))
-          (max (0 : ℤ) (-valInt) : ℝ) * Real.log (Ideal.absNorm w.asIdeal : ℝ))
+  Height.logHeight₁ x / (Module.finrank ℚ K : ℝ)
 
 open Classical in
 /-- Canonical odd-contact divisor norm `∏_{w ∉ S, v_w(y) > 0 odd} N(w)` on a number field `K`. -/
@@ -399,7 +379,12 @@ structure MarkedCarrier (K : TotallyRealField) where
   B_ne_zero : B ≠ 0
   pStar : ℕ
   pStar_prime : Nat.Prime pStar
-  /-- Abstract `R = ℤ[ζ_3]`-rank of `E_B(F)`. -/
+  /-- Generators in the field presentation `F = K(√s, ζ_3)`. -/
+  sqrtS : F
+  zeta : F
+  /-- Conjugation fixing `K(ζ_3)` and reversing `√s`. -/
+  sigma : F ≃ₐ[K.carrier] F
+  /-- Reported CM rank, certified against the actual point group below. -/
   rRank : ℕ
   /-- Size of torsion subgroup `E_B(F)_tors`. -/
   torsOrder : ℕ
@@ -415,6 +400,62 @@ structure MarkedCarrier (K : TotallyRealField) where
 
 attribute [instance] MarkedCarrier.fieldF MarkedCarrier.algKF
 
+/-- The actual Weierstrass curve `y² + B y = x³`. -/
+def MarkedCarrier.curve {K : TotallyRealField} (E : MarkedCarrier K) :
+    WeierstrassCurve E.F := ⟨0, 0, E.B, 0, 0⟩
+
+/-- Nonsingular `F`-rational points with Mathlib's group law. -/
+abbrev MarkedCarrier.points {K : TotallyRealField} (E : MarkedCarrier K) :=
+  E.curve.toAffine.Point
+
+noncomputable instance MarkedCarrier.pointsAddCommGroup {K : TotallyRealField}
+    (E : MarkedCarrier K) : AddCommGroup E.points := by
+  classical
+  exact inferInstanceAs (AddCommGroup E.curve.toAffine.Point)
+
+/-- The coordinate formula for the CM action `[ζ](x,y) = (ζ x,y)`, including
+the point at infinity. Both arguments are actual nonsingular curve points. -/
+def MarkedCarrier.CMCoordinates {K : TotallyRealField} (E : MarkedCarrier K) :
+    E.points → E.points → Prop
+  | .zero, .zero => True
+  | .some x y _, .some x' y' _ => x' = E.zeta * x ∧ y' = y
+  | _, _ => False
+
+/-- A concrete rank-one CM basis of `[3]E_B(F)`. The map from `ℤ²` is
+injective and has exactly the image `[3]E_B(F)`. On every such point, the
+coordinate action of `ζ` agrees with `(a,b) ↦ (-b,a-b)`, expressing
+`ζ² + ζ + 1 = 0` in the basis `P,[ζ]P`.
+
+This is a paper-level arithmetic property of the actual point group. -/
+def ConcreteCMRankOne {K : TotallyRealField} (E : MarkedCarrier K) : Prop :=
+  ∃ P Q : E.points,
+    P ≠ 0 ∧
+    Function.Injective (fun v : ℤ × ℤ => v.1 • P + v.2 • Q) ∧
+    (∀ S : E.points, (∃ T : E.points, (3 : ℕ) • T = S) ↔
+      ∃ v : ℤ × ℤ, v.1 • P + v.2 • Q = S) ∧
+    ∀ a b : ℤ,
+      E.CMCoordinates (a • P + b • Q) ((-b) • P + (a - b) • Q)
+
+/-- Every completion above `p` is `ℚ_p`, and the specified twist has no cube root
+in any of them. The congruence also splits `ℚ(ζ_8, ζ_3)` locally. -/
+def DetectsCubicTwist (F : Type) [Field F] [NumberField F] (r : F) (p : ℕ) : Prop :=
+  ∃ hp : Nat.Prime p,
+    letI : Fact (Nat.Prime p) := ⟨hp⟩
+    p % 24 = 1 ∧
+    ∀ a : HeightOneSpectrum (NumberField.RingOfIntegers F),
+      ((p : ℤ) : NumberField.RingOfIntegers F) ∈ a.asIdeal →
+      Nonempty (a.adicCompletion F ≃+* ℚ_[p]) ∧
+        ¬ ∃ z : a.adicCompletion F, z ^ 3 = algebraMap F (a.adicCompletion F) r
+
+/-- The marked condition using actual prime ideals and valuations. -/
+def SinglePlaceMark {K : TotallyRealField} (E : MarkedCarrier K) [NumberField E.F] : Prop :=
+  ∃ a : HeightOneSpectrum (NumberField.RingOfIntegers E.F),
+    ((E.pStar : ℤ) : NumberField.RingOfIntegers E.F) ∈ a.asIdeal ∧
+    a.valuation E.F E.B = WithZero.coe (Multiplicative.ofAdd (-1 : ℤ)) ∧
+    ∀ a' : HeightOneSpectrum (NumberField.RingOfIntegers E.F),
+      ((E.pStar : ℤ) : NumberField.RingOfIntegers E.F) ∈ a'.asIdeal →
+      a' ≠ a → a'.valuation E.F E.B = 1
+
 /-- Certification that a `MarkedCarrier K` represents a genuine totally complex quartic
 extension `F = K(√s, ζ_3)` with nontrivial `K`-involution `σ`, a genuine single-place
 valuation mark `(1, 0, …, 0)` on `B` above `p_*` (`p_* ≡ 1 mod 24`), and a genuine
@@ -424,20 +465,49 @@ structure GenuineMarkedCarrier (K : TotallyRealField) (E : MarkedCarrier K) : Pr
   degF_over_K : Module.finrank K.carrier E.F = 4
   totallyComplexF : ∀ v : NumberField.InfinitePlace E.F, ¬ v.IsReal
   pStar_mod_24 : E.pStar % 24 = 1
-  /-- Nontrivial `K`-algebra involution `σ : F ≃_K F` (`σ(√s) = -√s`). -/
-  involution :
-    ∃ σ : E.F ≃ₐ[K.carrier] E.F,
-      σ ≠ AlgEquiv.refl ∧ (∀ x : E.F, σ (σ x) = x)
+  pStar_split :
+    letI := isNumberFieldF
+    letI : Fact (Nat.Prime E.pStar) := ⟨E.pStar_prime⟩
+    ∀ a : HeightOneSpectrum (NumberField.RingOfIntegers E.F),
+      ((E.pStar : ℤ) : NumberField.RingOfIntegers E.F) ∈ a.asIdeal →
+      Nonempty (a.adicCompletion E.F ≃+* ℚ_[E.pStar])
+  /-- Explicit presentation of the quartic field and its specified involution. -/
+  fieldPresentation : ∃ s : ℕ, Nat.Prime s ∧ s % 12 = 5 ∧
+    E.sqrtS ^ 2 = (s : E.F) ∧
+    E.zeta ^ 2 + E.zeta + 1 = 0 ∧
+    Algebra.adjoin K.carrier ({E.sqrtS, E.zeta} : Set E.F) = ⊤
+  involution : E.sigma ≠ AlgEquiv.refl ∧
+    (∀ x : E.F, E.sigma (E.sigma x) = x) ∧
+    E.sigma E.sqrtS = -E.sqrtS ∧ E.sigma E.zeta = E.zeta
+  /-- Mordell–Weil finite generation and additive rank twice the reported CM rank. -/
+  mordellWeil_finite : Module.Finite ℤ E.points
+  rank_actual : Module.rank ℤ E.points = (2 * E.rRank : ℕ)
+  cmRankOne_actual : ConcreteCMRankOne E
+  torsOrder_actual : Nat.card (AddCommGroup.torsion E.points) = E.torsOrder
   /-- Genuine `(1, 0, …, 0)` valuation mark on `B` at the finite places of `𝒪_F` above `p_*`. -/
   singlePlaceMark_actual :
     letI := isNumberFieldF
-    ∃ a : HeightOneSpectrum (NumberField.RingOfIntegers E.F),
-      ((E.pStar : ℤ) : NumberField.RingOfIntegers E.F) ∈ a.asIdeal ∧
-      a.valuation E.F E.B = WithZero.coe (Multiplicative.ofAdd (-1 : ℤ)) ∧
-      ∀ a' : HeightOneSpectrum (NumberField.RingOfIntegers E.F),
-        ((E.pStar : ℤ) : NumberField.RingOfIntegers E.F) ∈ a'.asIdeal →
-        a' ≠ a →
-        a'.valuation E.F E.B = 1
+    SinglePlaceMark E
+  singlePlaceMark_iff :
+    letI := isNumberFieldF
+    E.hasSinglePlaceMark ↔ SinglePlaceMark E
+  detectingPrimes_actual :
+    letI := isNumberFieldF
+    ∀ p : ℕ, E.isDetectingPrime p ↔ DetectsCubicTwist E.F (E.sigma E.B / E.B) p
+
+/-- Recertifying altered labels requires the same arithmetic invariants.
+This guards against certifying an arbitrary rank, torsion order or prime predicate. -/
+theorem GenuineMarkedCarrier.invariants_update {K : TotallyRealField}
+    {E : MarkedCarrier K} (h : GenuineMarkedCarrier K E)
+    (r t : ℕ) (detects : ℕ → Prop)
+    (h' : GenuineMarkedCarrier K
+      { E with rRank := r, torsOrder := t, isDetectingPrime := detects }) :
+    r = E.rRank ∧ t = E.torsOrder ∧ ∀ p, detects p ↔ E.isDetectingPrime p := by
+  have hr : (2 * r : ℕ) = 2 * E.rRank := by
+    exact_mod_cast h'.rank_actual.symm.trans h.rank_actual
+  have ht : t = E.torsOrder := h'.torsOrder_actual.symm.trans h.torsOrder_actual
+  refine ⟨by omega, ht, fun p => ?_⟩
+  exact (h'.detectingPrimes_actual p).trans (h.detectingPrimes_actual p).symm
 
 /-- Abstract 3-isogeny Selmer data over `F = K(√s, ζ_3)` (Schaefer–Fisher + CFT). -/
 structure SelmerData (K : TotallyRealField) where
@@ -525,16 +595,13 @@ axiom jaswal_v2_thm_10_2 (K : TotallyRealField) (hGen : GenuineTotallyReal K)
     (h : K.hasSqrtThree = true) :
   Nonempty (HeightTube K)
 
-/-- External Cited Input 3 (§§2–3 combined): Alpöge–Bhargava–Ho–Shnidman (Prop. 3.1) +
-Schaefer–Fisher 3-isogeny Kummer descent + CFT/Chebotarev density theorem over a genuine
-totally real number field `K`. Produces a genuine totally complex quartic marked carrier `E`
-(`GenuineMarkedCarrier K E`, `R`-rank 1, exact 3-torsion, `(1, 0, …, 0)` valuation mark above
-`p_* ≡ 1 mod 24`) together with a prime set `𝒫` of genuine positive relative upper density
-consisting of detecting primes for all conjugate cubic twists of `E`.
+/-- Explicit paper-level hypothesis for the §§2–3 arithmetic construction.
 
-Bundling the existential carrier and its Chebotarev detecting-prime set eliminates any
-universal quantification over unconstrained carrier predicates. -/
-axiom abhs_cft_chebotarev_marked_carrier (K : TotallyRealField) (hGen : GenuineTotallyReal K) :
+ABHS Proposition 3.1 supplies prime triples. Deducing this carrier, its rank and
+torsion, and its detecting-prime density from those triples is the manuscript's
+argument. Until that construction is formalized, section-level Lean theorems
+take this proposition as an explicit hypothesis. -/
+def CarrierExistence (K : TotallyRealField) : Prop :=
   ∃ (E : MarkedCarrier K) (P : Set ℕ),
     GenuineMarkedCarrier K E ∧
     E.rRank = 1 ∧ E.torsOrder = 3 ∧ E.hasSinglePlaceMark ∧
@@ -556,13 +623,6 @@ axiom daans_semilocal_ring (K : TotallyRealField) (hGen : GenuineTotallyReal K)
 positive-existential definability of `ℤ` inside the Eisenstein ring `R = ℤ[ω]`. -/
 axiom denef_lipshitz_Z_in_Eisenstein :
   IsRingDiophantine (fun x : EisensteinInt => ∃ n : ℤ, x = (n : EisensteinInt))
-
-/-- External Cited Input 7: DPRM (Davis–Putnam–Robinson–Matiyasevich) — if `ℤ` is
-Diophantine over a genuine totally real number field `K`, then Hilbert's tenth problem over `K`
-is algorithmically undecidable (`¬ ComputablePred (HasFieldSolution K)`). -/
-axiom dprm_undecidability (K : TotallyRealField) (hGen : GenuineTotallyReal K)
-    (hNatZ : IsDiophantine (fun x : K.carrier => ∃ n : ℤ, x = algebraMap ℤ K.carrier n)) :
-  ¬ ComputablePred (HasFieldSolution K)
 
 /-- Lagrange's four-square theorem over `ℕ` (proved directly from Mathlib's `Nat.sum_four_squares`,
 NOT an axiom). -/

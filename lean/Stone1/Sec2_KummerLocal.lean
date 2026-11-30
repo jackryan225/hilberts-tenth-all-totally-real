@@ -238,21 +238,4 @@ theorem selfAnnihilation_dimension_bound {S S' : Type*}
   have hrn := LinearMap.finrank_range_add_finrank_ker nu
   omega
 
-/-! ## Ray-class reduction to the marked one-dimensional Selmer group -/
-
-/-- The abstract `R = ℤ[ζ_3]`-rank, used as the Selmer `F_3`-dimension in
-the marked carrier after the ray-class reduction. -/
-def selmerDimension {K : TotallyRealField} (E : MarkedCarrier K) : ℕ :=
-  E.rRank
-
-/-- The ray-class reduction supplies a marked carrier whose Selmer group is
-one-dimensional over `F_3`, with the required `3`-torsion and single-place
-marking. -/
-theorem exists_ray_class_reduction (K : TotallyRealField) (hGen : GenuineTotallyReal K) :
-    ∃ E : MarkedCarrier K,
-      selmerDimension E = 1 ∧ E.torsOrder = 3 ∧ E.hasSinglePlaceMark := by
-  obtain ⟨E, _, _, hrank, htors, hmark, _, _⟩ := abhs_cft_chebotarev_marked_carrier K hGen
-  refine ⟨E, ?_, htors, hmark⟩
-  simpa [selmerDimension] using hrank
-
 end Stone1.Sec2_KummerLocal

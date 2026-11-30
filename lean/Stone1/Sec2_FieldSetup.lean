@@ -239,15 +239,14 @@ theorem marked_split_prime_data (K : TotallyRealField) (L : FieldSetup K)
   ⟨M.pStar_prime, M.pStar_mod_twentyfour, M.pStar_ge_73,
     M.pStar_not_dvd_six_s, marked_place_exists K L M⟩
 
-/-- The audited ABHS + CFT input supplies a marked rank-one carrier with a
-single-place valuation mark. -/
-theorem marked_carrier_exists (K : TotallyRealField) (hGen : GenuineTotallyReal K) :
+/-- Extract the marked curve data from the carrier existence hypothesis. -/
+theorem marked_carrier_exists (K : TotallyRealField) (hCarrier : CarrierExistence K) :
     ∃ E : MarkedCarrier K,
       E.rRank = 1 ∧
       E.torsOrder = 3 ∧
       E.hasSinglePlaceMark ∧
       Nat.Prime E.pStar := by
-  obtain ⟨E, _, _, hRank, hTors, hMark, _, _⟩ := abhs_cft_chebotarev_marked_carrier K hGen
+  obtain ⟨E, _, _, hRank, hTors, hMark, _, _⟩ := hCarrier
   exact ⟨E, hRank, hTors, hMark, E.pStar_prime⟩
 
 end Stone1.Sec2_FieldSetup

@@ -12,7 +12,7 @@ This file formalises the abstract content of Proposition `prop:frob-primes`:
 * non-cubicity is invariant under passing to the inverse;
 * the valuation-matrix argument giving linear independence over `𝔽₃`;
 * the Kummer-theoretic count of non-trivial characters;
-* the Chebotarev input producing a positive-density/infinite prime set;
+* the consequences of a supplied positive-density detecting set;
 * the finite-exception reduction used in §4.
 -/
 
@@ -26,24 +26,22 @@ to the rational primes `π(N)`). -/
 abbrev HasPositiveNaturalDensity (P : Set ℕ) : Prop :=
   Stone1.HasPositiveRelativePrimeDensity P
 
-/-- The abstract Chebotarev prime set together with the properties explicitly
-recorded by the audited external input. -/
+/-- An infinite set of rational primes. -/
 structure FrobeniusPrimeSet where
   primes : Set ℕ
   infinite_primes : Set.Infinite primes
   prime_of_mem : ∀ p : ℕ, p ∈ primes → Nat.Prime p
 
-/-- The combined §§2–3 Chebotarev input gives a nonempty Frobenius prime set. -/
+/-- Extract an infinite prime set from the arithmetic hypothesis of §§2–3. -/
 theorem exists_frobeniusPrimeSet
-    (K : TotallyRealField) (hGen : GenuineTotallyReal K) :
+    (K : TotallyRealField) (hCarrier : CarrierExistence K) :
     Nonempty (FrobeniusPrimeSet) := by
-  obtain ⟨_, P, _, _, _, _, hDens, _⟩ := abhs_cft_chebotarev_marked_carrier K hGen
+  obtain ⟨_, P, _, _, _, _, hDens, _⟩ := hCarrier
   exact ⟨{ primes := P, infinite_primes := hDens.infinite, prime_of_mem := hDens.1 }⟩
 
-/-- Existence of a genuine marked carrier together with a positive-relative-density
-set of rational detecting primes. -/
+/-- Consequences of the supplied carrier and detecting-prime set. -/
 theorem exists_positiveDensity_frobeniusPrimeSet
-    (K : TotallyRealField) (hGen : GenuineTotallyReal K) :
+    (K : TotallyRealField) (hCarrier : CarrierExistence K) :
     ∃ (E : MarkedCarrier K) (P : Set ℕ),
       GenuineMarkedCarrier K E ∧
       E.hasSinglePlaceMark ∧
@@ -51,7 +49,7 @@ theorem exists_positiveDensity_frobeniusPrimeSet
         (∀ p : ℕ, p ∈ P → Nat.Prime p) ∧
         (∀ p : ℕ, p ∈ P → E.isDetectingPrime p) := by
   obtain ⟨E, P, hGenE, _, _, hMark, hDens, hDet⟩ :=
-    abhs_cft_chebotarev_marked_carrier K hGen
+    hCarrier
   exact ⟨E, P, hGenE, hMark, hDens, hDens.1, hDet⟩
 
 /-! ### The conjugate ratio `r_B = σ(B)/B` -/

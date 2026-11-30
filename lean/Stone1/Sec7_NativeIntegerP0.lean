@@ -70,7 +70,7 @@ structure NativeIntegerSetup (K : TotallyRealField) where
     ∀ w ∈ p0Places,
       ∃ (F : Type) (_ : Field F) (_ : Algebra K.carrier F)
         (V : F → ℤ) (_ : ∀ a b : F, 0 ≤ V a → 0 ≤ V b → 0 ≤ V (a - b))
-        (_ : ∀ a b : F, b ≠ 0 → V (a / b) = V a - V b)
+        (_ : ∀ a b : F, a ≠ 0 → b ≠ 0 → V (a / b) = V a - V b)
         (_ : ∀ a : F, V (-a) = V a)
         (t g : F), t ≠ 0 ∧ 0 ≤ V g ∧ ((t0 * H : ℕ) : ℤ) ≤ V t ∧
         V (algebraMap K.carrier F (n : K.carrier) - (n : F)) = K.val w ((n : K.carrier) - (n : K.carrier))
@@ -79,12 +79,12 @@ structure NativeIntegerSetup (K : TotallyRealField) where
     (∀ w ∈ p0Places, ((t0 * H : ℕ) : ℤ) ≤ K.val w y) →
       (t0 : ℝ) * (H : ℝ) * logP0 ≤ K.height y
 
-/-- An abstract valued-field integrality structure.  Only the closure and
-normalization properties actually used in the formal-group argument are kept. -/
+/-- Integer-valued local integrality data suitable for the convention `val 0 = 0`.
+The division identity is imposed only when both arguments are nonzero. -/
 structure IntegralityValuation (F : Type*) [Field F] where
   val : F → ℤ
   integral_sub : ∀ a b : F, 0 ≤ val a → 0 ≤ val b → 0 ≤ val (a - b)
-  val_div : ∀ a b : F, b ≠ 0 → val (a / b) = val a - val b
+  val_div : ∀ a b : F, a ≠ 0 → b ≠ 0 → val (a / b) = val a - val b
   val_neg : ∀ a : F, val (-a) = val a
 
 /-- Integrality at a local valuation. -/
@@ -121,17 +121,22 @@ theorem quotient_integral_of_alpha
   change 0 ≤ V.val (alpha - g)
   exact V.integral_sub alpha g hValpha hVg
 
-/-- Integrality of the quotient gives the valuation lower bound
-`v(t) ≤ v(x - n)`. -/
+/-- For `x ≠ n`, integrality of the quotient gives
+`v(t) ≤ v(x - n)`. Equality `x = n` is handled before using valuations. -/
 theorem valuation_lower_of_integral_quotient
     {K : TotallyRealField} (F : Type*) [Field F] [Algebra K.carrier F]
     (V : IntegralityValuation F) (n : ℤ) (x : K.carrier) (t : F)
-    (ht : t ≠ 0)
+    (ht : t ≠ 0) (hx : x ≠ (n : K.carrier))
     (hq : IntegralAt V (((n : F) - algebraMap K.carrier F x) / t)) :
     V.val t ≤ V.val (algebraMap K.carrier F x - (n : F)) := by
+  have hnum : (n : F) - algebraMap K.carrier F x ≠ 0 := by
+    intro hz
+    have heq : algebraMap K.carrier F x = algebraMap K.carrier F (n : K.carrier) := by
+      simpa only [map_intCast] using (sub_eq_zero.mp hz).symm
+    exact hx ((algebraMap K.carrier F).injective heq)
   have hdiv : V.val (((n : F) - algebraMap K.carrier F x) / t)
       = V.val ((n : F) - algebraMap K.carrier F x) - V.val t :=
-    V.val_div ((n : F) - algebraMap K.carrier F x) t ht
+    V.val_div ((n : F) - algebraMap K.carrier F x) t hnum ht
   have hq' : 0 ≤ V.val ((n : F) - algebraMap K.carrier F x) - V.val t := by
     have hq0 : 0 ≤ V.val (((n : F) - algebraMap K.carrier F x) / t) := hq
     rwa [hdiv] at hq0
@@ -149,14 +154,15 @@ theorem formal_series_valuation_lower
     (t g alpha : F) (ht : t ≠ 0)
     (halpha : alpha =
       (((n : F) * t + t ^ 2 * g - (algebraMap K.carrier F x) * t) / t ^ 2))
-    (hValpha : IntegralAt V alpha) (hVg : IntegralAt V g) :
+    (hValpha : IntegralAt V alpha) (hVg : IntegralAt V g)
+    (hx : x ≠ (n : K.carrier)) :
     V.val t ≤ V.val (algebraMap K.carrier F x - (n : F)) :=
-  valuation_lower_of_integral_quotient F V n x t ht
+  valuation_lower_of_integral_quotient F V n x t ht hx
     (quotient_integral_of_alpha F V n x t g alpha ht halpha hValpha hVg)
 
-/-- A single local formal-group certificate above a place `w | p₀`.  The
-element `t` is `t_E(W)`, `g` is the value `g_n(t_E(W))`, and `alpha` is `α_W`.
-The last field transports the local valuation to the global valuation at `w`. -/
+/-- The local algebraic data used by the formal-group argument above `w | p₀`.
+In the manuscript realization, `t` is `t_E(W)`, `g` is `g_n(t_E(W))`, and
+`alpha` is `α_W`. The last field transports the local valuation to `w`. -/
 structure LocalFormalWitness
     (K : TotallyRealField) (S : NativeIntegerSetup K)
     (x : K.carrier) (w : K.Place) (n : ℤ) (H : ℕ) where
@@ -178,8 +184,9 @@ structure LocalFormalWitness
   val_bridge : V.val (algebraMap K.carrier F x - (n : F)) =
     K.val w (x - (n : K.carrier))
 
-/-- The existential native-integer predicate: every place above `p₀` carries a
-genuine formal-group witness `LocalFormalWitness` (no `x = n` escape hatch). -/
+/-- The conditional recognition predicate. The integer index and local
+certificates are quantified in the ambient logic. Its positive-existential
+realization over `K` is a separate obligation from the manuscript. -/
 def NatK {K : TotallyRealField} (S : NativeIntegerSetup K)
     (x : K.carrier) : Prop :=
   ∃ (n : ℤ) (H : ℕ),
@@ -194,12 +201,12 @@ lower bound at the corresponding global place. -/
 theorem local_formal_witness_valuation
     {K : TotallyRealField} {S : NativeIntegerSetup K}
     {x : K.carrier} {w : K.Place} {n : ℤ} {H : ℕ}
-    (L : LocalFormalWitness K S x w n H) :
+    (L : LocalFormalWitness K S x w n H) (hx : x ≠ (n : K.carrier)) :
     ((S.t0 * H : ℕ) : ℤ) ≤ K.val w (x - (n : K.carrier)) := by
   letI := L.fieldF
   letI := L.algKF
   have h := formal_series_valuation_lower L.F L.V n x L.t L.g L.alpha
-    L.t_ne_zero L.halpha L.hValpha L.hVg
+    L.t_ne_zero L.halpha L.hValpha L.hVg hx
   have h2 : ((S.t0 * H : ℕ) : ℤ) ≤
       L.V.val (algebraMap K.carrier L.F x - (n : L.F)) :=
     le_trans L.t_high h
@@ -246,7 +253,7 @@ theorem natK_sound {K : TotallyRealField} {S : NativeIntegerSetup K}
       ((S.t0 * H : ℕ) : ℤ) ≤ K.val w (x - (n : K.carrier)) := by
     intro w hw
     rcases hcert w hw with ⟨L⟩
-    exact local_formal_witness_valuation L
+    exact local_formal_witness_valuation L hne
   have hheight : K.height (x - (n : K.carrier)) ≤
       (S.c2 + 2 * Real.log 2) * (H : ℝ) := by
     have h1 : K.height (x - (n : K.carrier)) ≤
@@ -271,8 +278,8 @@ theorem natK_sound {K : TotallyRealField} {S : NativeIntegerSetup K}
   exact p0_valuation_contradiction S
     (lt_of_lt_of_le Nat.zero_lt_one hH) hy hval hheight
 
-/-- Completeness at ordinary integers: genuinely constructs `LocalFormalWitness`
-at every place `w | p₀` with `α_W = g_n(t_E(W))`, exercising the formal-group cancellation. -/
+/-- Completeness at ordinary integers from `integer_certificate`, constructing
+`LocalFormalWitness` at each place and proving the required cancellation. -/
 theorem natK_complete {K : TotallyRealField} (S : NativeIntegerSetup K)
     (n : ℤ) : NatK S ((n : K.carrier)) := by
   obtain ⟨H, hH, hn, hheight, hloc⟩ := S.integer_certificate n

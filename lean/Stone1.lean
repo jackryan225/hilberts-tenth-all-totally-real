@@ -19,5 +19,6 @@ import Stone1.Sec6_HasseUnitPell
 import Stone1.Sec6_MultiplicationZ
 import Stone1.Sec7_NumeratorNorm
 import Stone1.Sec7_NativeIntegerP0
+import Stone1.Sec7_NativeIntegerExample
 import Stone1.Sec7_ParamElimination
 import Stone1.MainTheorem

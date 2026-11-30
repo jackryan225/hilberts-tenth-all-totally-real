@@ -20,8 +20,7 @@ totally-real transfer argument:
 * encoding finite disjunctions by products;
 * encoding finite conjunctions by sums of squares over a totally real (linearly
   ordered) field;
-* eliminating the primitive-element parameter using conjugation invariance;
-* assembling the final DPRM undecidability statement.
+* eliminating the primitive-element parameter using conjugation invariance.
 -/
 
 /-! ## Elementary algebraic encodings -/
@@ -788,17 +787,5 @@ theorem finite_disjunction_single_equation {K : Type u} [Field K]
   · rintro ⟨p, hp, y, hy⟩
     exact ⟨y, (IntPoly.eval_productList_eq_zero_iff (stdAssign x y) ps).mpr
       ⟨p, hp, hy⟩⟩
-
-/-! ## Main undecidability assembly -/
-
-/-- Once §7 supplies a genuine Diophantine definition of `ℤ` inside `K`, the
-external DPRM theorem gives undecidability of Hilbert's tenth problem over `K`.
-This is the final logical assembly of Theorem `thm:main`. -/
-theorem main_undecidability_assembly (K : TotallyRealField)
-    (hGen : GenuineTotallyReal K)
-    (hZ : IsDiophantine (fun x : K.carrier =>
-      ∃ n : ℤ, x = algebraMap ℤ K.carrier n)) :
-    ¬ ComputablePred (HasFieldSolution K) :=
-  dprm_undecidability K hGen hZ
 
 end Stone1.Sec7_ParamElimination

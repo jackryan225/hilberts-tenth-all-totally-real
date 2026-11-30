@@ -20,51 +20,29 @@ import Stone1.Sec6_MultiplicationZ
 import Stone1.Sec7_NumeratorNorm
 import Stone1.Sec7_NativeIntegerP0
 import Stone1.Sec7_ParamElimination
+import Stone1.Sec7_NativePolynomial
+import Stone1.Sec7_IntegerReductionComputable
 
 set_option autoImplicit false
 
 /-!
-# Main Section Assembly (`paper/totally-real-h10.tex`, §§2–7)
+# Conditional consequences of the manuscript's arithmetic inputs
 
-This module imports all 20 section modules (`Sec2_*` through `Sec7_*`), the
-standalone axiom-free determinant-norm formalization (`EtaleNorm`), and the
-audited external-input interface (`ExternalInputs`).
-
-It exports the verified section-level milestones over any genuine totally real
-number field `K` (`GenuineTotallyReal K`):
-
-1. **§§2–3 (`Sec2_TerminalCarrier`, `Sec3_FrobeniusPrimes`)**: existence of the
-   universal marked rank-one carrier `E_B : y(y + B) = x^3` (`GenuineMarkedCarrier K E`,
-   `R`-rank `1`, exact `3`-torsion, `(1, 0, …, 0)` valuation mark above `p_*`)
-   together with a prime set `𝒫` of genuine positive relative upper density in
-   the primes consisting of Frobenius detecting primes.
-2. **§4 (`Sec4_TubeCase1`, `Sec4_TubeCase2`, `Sec4_ContactPullback`)**: uniform
-   existence of the pulled-back odd-contact height tube for every genuine
-   totally real field (covering both `√3 ∉ K` and `√3 ∈ K`).
-3. **§5 (`Sec5_EtaleAlgebra`, `Sec5_MahlerLift`, `Sec5_GatedNormSoundness`,
-   `Sec5_CommonShiftCompleteness`)**: arbitrarily long arithmetic progressions
-   of detecting primes supplying common rational shifts via Green–Tao.
-4. **§6 (`Sec6_HasseUnitPell`, `Sec6_MultiplicationZ`)**: ring-native
-   positive-existential definability of `ℤ` inside `EisensteinInt` (`ℤ[ζ_3]`).
-5. **§7 (`Sec7_NumeratorNorm`, `Sec7_NativeIntegerP0`, `Sec7_ParamElimination`)**:
-   undecidability of Hilbert's tenth problem (`¬ ComputablePred (HasFieldSolution K)`)
-   from any Diophantine definition of `ℤ ↪ K`.
-
-In addition, we include the regression theorem `toyFakeField_not_genuine` certifying
-that fabricated `TotallyRealField` records (such as `Place := Empty`, linear height
-`|q|`, constant `oddContactNorm := 1`) are rejected by `GenuineTotallyReal`.
+The section imports expose individual algebraic and local arguments. The
+infrastructure theorem takes the marked carrier and its detecting-prime set
+as a hypothesis. The final undecidability implication takes a definition of
+the native integers as a hypothesis. The construction of the defining
+polynomial for an arbitrary fixed totally real field is in the manuscript.
 -/
 
 namespace Stone1.MainTheorem
 
 open Stone1
 
-/-- Combined §§2–6 arithmetic infrastructure over any genuine totally real number
-field `K`: genuine marked rank-one carrier, positive-relative-density set of
-detecting primes, arbitrarily long detecting-prime arithmetic progressions,
-uniform pulled-back height tube, and ring-native definability of `ℤ ⊂ ℤ[ω]`. -/
+/-- Combine a supplied marked carrier with the height, prime-progression, and
+Eisenstein-integer inputs. -/
 theorem totally_real_infrastructure
-    (K : TotallyRealField) (hGen : GenuineTotallyReal K) (L : ℕ) :
+    (K : TotallyRealField) (hGen : GenuineTotallyReal K) (hCarrier : CarrierExistence K) (L : ℕ) :
     (∃ (E : MarkedCarrier K) (P : Set ℕ),
       GenuineMarkedCarrier K E ∧
       E.B ≠ 0 ∧ Nat.Prime E.pStar ∧ E.hasSinglePlaceMark ∧
@@ -75,7 +53,7 @@ theorem totally_real_infrastructure
     Nonempty (HeightTube K) ∧
     IsRingDiophantine (fun x : EisensteinInt => ∃ n : ℤ, x = (n : EisensteinInt)) := by
   obtain ⟨E, P, hGenE, hRank, hTors, hMark, hDens, hDet⟩ :=
-    Stone1.abhs_cft_chebotarev_marked_carrier K hGen
+    hCarrier
   obtain ⟨a, d, hd, hAP⟩ := Stone1.green_tao_ap P hDens L
   have hTube : Nonempty (HeightTube K) :=
     Stone1.Sec4_TubeCase2.uniform_heightTube_nonempty K hGen
@@ -85,15 +63,25 @@ theorem totally_real_infrastructure
   exact ⟨⟨E, P, hGenE, E.B_ne_zero, E.pStar_prime, hMark, hRank, hTors,
     hDens, hDet, a, d, hd, hAP⟩, hTube, hDL⟩
 
-/-- Final §7 assembly: given a genuine totally real number field `K` and a
-Diophantine definition of `ℤ ↪ K` (constructed on paper in §§2–7 from the
-verified section modules above), Hilbert's tenth problem over `K` is
-algorithmically undecidable. -/
+/-- Theorem 1.1's polynomial implies undecidability via an effective reduction
+from integer polynomials. The two hypotheses are the native-integer definition
+for this field and the classical negative solution of H10 over the integers. -/
 theorem hilbert_tenth_undecidable_of_diophantine_Z
     (K : TotallyRealField) (hGen : GenuineTotallyReal K)
-    (hZ : IsDiophantine (fun x : K.carrier => ∃ n : ℤ, x = algebraMap ℤ K.carrier n)) :
-    ¬ ComputablePred (HasFieldSolution K) :=
-  Stone1.Sec7_ParamElimination.main_undecidability_assembly K hGen hZ
+    {r : ℕ} {D : MvPolynomial (Fin (r + 1)) ℤ}
+    (hD : Sec7_IntegerReduction.DefinesNativeIntegers (K := K.carrier) D)
+    (hDPRM : ¬ ComputablePred Sec7_IntegerReduction.HasIntegerSolution) :
+    ¬ ComputablePred (HasFieldSolution K) := by
+  let _ := hGen.isNumberField
+  obtain ⟨v⟩ := (inferInstance : Nonempty (NumberField.InfinitePlace K.carrier))
+  let f := NumberField.InfinitePlace.embedding_of_isReal (hGen.totallyReal v)
+  let _ : LinearOrder K.carrier := LinearOrder.lift' f f.injective
+  let _ : IsStrictOrderedRing K.carrier := Function.Injective.isStrictOrderedRing
+    f f.map_zero f.map_one f.map_add f.map_mul (fun {_ _} => Iff.rfl) (fun {_ _} => Iff.rfl)
+  let d := Sec7_IntegerReduction.polynomialCode D
+  have hd : Sec7_IntegerReduction.DefinesIntegers K.carrier d :=
+    Sec7_IntegerReduction.polynomialCode_defines_integers hD
+  exact Sec7_IntegerReductionComputable.field_solvability_undecidable (K := K) d hd hDPRM
 
 /-- Consistency regression guard: a fabricated `TotallyRealField` record with
 `Place := Empty` and linear surrogate height `|q|` cannot inhabit
