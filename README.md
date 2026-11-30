@@ -1,6 +1,6 @@
 # A Diophantine definition of the integers in every fixed totally real number field
 
-Jack Ryan · November 29, 2026
+Jack Ryan · November 30, 2026
 
 This repository contains a manuscript and a partial Lean 4 formalization. The manuscript gives an argument for Theorem 1.1 assuming the odd-contact height estimates of Manvir Jaswal and the rational sufficiency direction of Bhargava–Burungale’s Lemma 2.2. The construction of the defining polynomial for an arbitrary totally real field is proved on paper. [Manuscript PDF](paper/totally-real-h10.pdf) · [LaTeX source](paper/totally-real-h10.tex)
 
@@ -14,6 +14,12 @@ x\in\mathbb Z \quad\Longleftrightarrow\quad
 $$
 
 The witnesses range over the field $K$. The theorem implies undecidability of Hilbert’s tenth problem over $K$ for input polynomials with integer coefficients.
+
+## For a first reading
+
+**The global rank step is Theorem 2.3.** Proposition 2.2 constructs a coefficient $\rho$ with a one-dimensional isogeny Selmer group while preserving its mark at $p_*$. In §2.4 the prime triple changes the local conditions at three fresh primes. Lemma 2.1 gives the upper bound of two, and the marked torsion point and the explicit point $P_*$ give two independent classes. This is the shortest part of the manuscript on which feedback from a descent specialist would bear directly on the all-fields claim.
+
+**The transfer to squaring is Theorem 6.2.** Proposition 5.2 supplies a passing group at each local component. The proof in §6.2 uses the two truncated-logarithm ratios to recover the CM indices modulo a prime power, then uses the height bound to force equality. Remark 3.2 gives a local computation over a non-Galois cubic field. Running `python3 examples/marked_cubic.py` checks the single-place mark and compares the predicted twist with independent point counts at all twelve places above 1249. The global Selmer calculation is a separate argument. [Reproducible computation](examples/marked_cubic.py)
 
 ## What Lean checks
 

@@ -33,44 +33,34 @@
 
 \title[Diophantine Definition of \texorpdfstring{$\mathbb{Z}$}{Z} in Totally Real Fields]{Diophantine Definition of the Integers in Every Fixed Totally Real Number Field}
 \author{Jack Ryan}
-\date{November 29, 2026}
+\date{November 30, 2026}
 
 \begin{document}
 
 \begin{abstract}
-Assume Jaswal's odd-contact height estimates
-(\cite[Theorems~1.6 and~10.2]{Jas26}) and the rational sufficiency direction
-of Bhargava--Burungale's witness criterion (\cite[Lemma~2.2]{BB26}).
-Under these assumptions, for every fixed totally real number field $K$ there exist an
-integer $r \ge 1$ and a polynomial $D_K \in \mathbb{Z}[X, Y_1, \dots, Y_r]$
-such that for all $x \in K$,
+Let $K$ be a fixed totally real number field. Assuming the odd-contact
+height estimates of Jaswal~\cite[Theorems~1.6 and~10.2]{Jas26} and the
+rational sufficiency criterion of Bhargava and Burungale~\cite[Lemma~2.2]{BB26},
+we prove that there are $r\geq1$ and $D_K\in\mathbb Z[X,Y_1,\ldots,Y_r]$
+such that, for all $x\in K$,
 \[
-  x \in \mathbb{Z}
-  \quad\Longleftrightarrow\quad
-  \exists\,\mathbf{y} \in K^r,\quad D_K(x, \mathbf{y}) = 0,
+  x\in\mathbb Z \quad\Longleftrightarrow\quad
+  \exists\,\mathbf y\in K^r,\quad D_K(x,\mathbf y)=0 .
 \]
-where the witnesses range over the field $K$. Consequently Hilbert's tenth
-problem for $K$ with integer input coefficients is undecidable. The argument allows arbitrary degree and class
-number, includes non-Galois fields, and treats both possibilities for
-$\sqrt{3}\in K$. The construction uses three steps:
-(i)~a CM elliptic curve $E_B : y(y + B) = x^3$ over $F = K(\sqrt{s}, \zeta_3)$
-(with $B \in \mathcal{O}_F \setminus \{0\}$ produced by an existence argument)
-having $\mathbb{Z}{[\zeta_3]}$-rank $1$, torsion $\mathbb{Z}/3\mathbb{Z}$, and
-single-place valuation mark $(1, 0, \dots, 0)$ over a completely split prime
-$p_*$, constructed uniformly via $3$-isogeny Selmer comparison and
-Alp\"oge--Bhargava--Ho--Shnidman~\cite[Proposition~3.1]{ABHS26};
-(ii)~an \'etale-algebra lift calculus on $\mathcal{A} = K \otimes_{\mathbb{Q}} F$
-combining the gated determinant norm $N_{\mathcal{A}/K}(1 - Z)$ with a
-Mahler-measure height bound for arbitrary (not assumed rational) lifts; and
-(iii)~a purely non-archimedean recognition of native integers
-$\mathbb{Z} \subset K$ at a single good completely split prime $p_0$ via
-formal-group multiplication and Daans's semilocal integrality, bypassing
-archimedean interval squeezing.
+This implies undecidability of Hilbert's tenth problem over $K$ for
+polynomials with integer coefficients. A $3$-isogeny descent constructs a
+CM elliptic curve of Eisenstein rank one over $F=K(\sqrt s,\zeta_3)$.
+Its coefficient has valuation one at a single place above a split prime
+and valuation zero at the other places above that prime. This mark gives
+primes that detect all conjugate cubic twists simultaneously. A determinant
+norm on $K\otimes_{\mathbb Q}F$ then enforces the local conditions for
+squaring. Finally, a height bound and formal multiplication at one
+completely split prime identify an element of $K$ with its integer index.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction, Main Theorem, Exact Attribution, and Novelty}
+\section{Introduction}
 
 \subsection{Main Theorem}
 
@@ -122,7 +112,7 @@ is undecidable.
 \end{enumerate}
 \end{remark}
 
-\subsection{Explicit Credit, Prior Work, and Concurrent Work}
+\subsection{Relation to earlier work}
 
 The height estimate and rational witness criterion come from two November
 2026 preprints. Other work from the same month gives definitions over
@@ -226,10 +216,18 @@ overlapping families of fields.
   $\mathbb{Q}(\sqrt{2}), \mathbb{Q}(\sqrt{3}), \mathbb{Q}(\sqrt{6})$,
   Theorem~\ref{thm:main} overlaps with~\cite{Sun26}, which gives explicit
   variable counts ($48$ and $24$). Outside these three fields, Theorem~\ref{thm:main} does not overlap
-  with~\cite{Sun26}; for $K = \mathbb{Q}$ it is the theorem of~\cite{BB26}, and
+  with~\cite{Sun26}; for $K = \mathbb{Q}$ earlier constructions include those of Glazer and collaborators~\cite{Gla26} and Bhargava--Burungale~\cite{BB26}, and
   for fields satisfying Jaswal's index-curve hypotheses~\textup{(I1)--(I3)} it
   is due to~\cite{Jas26}. (Jaswal's height bounds, which we import, adapt a tube height bound of
   Sun; see~\cite[abstract]{Jas26}.)
+
+  \item \textbf{Other conditional results over number fields.}
+  Pasten and Vidaux~\cite{PV26} obtain the same definability conclusion over
+  a number field $K$ assuming $abc$ over $K$ and a positive-rank elliptic
+  curve over $\mathbb Q$ whose rank stays constant over $K$. For quadratic
+  fields they require only $abc$ over $K$. The inputs of
+  Theorem~\ref{thm:main} are the height estimates and rational witness criterion specified
+  above, and the marked carrier is constructed over an extension of $K$.
 
   \item \textbf{Published and classical inputs used at designated steps:}
   \begin{itemize}
@@ -268,7 +266,7 @@ overlapping families of fields.
   \end{itemize}
 \end{itemize}
 
-\subsection{What Is New Beyond Prior Work}
+\subsection{Outline of the argument}
 
 \begin{remark}[Summary of the three new mechanisms closing the transfer for every totally real field]
 \label{rem:summary-mechanisms}
@@ -393,9 +391,9 @@ The $\phi$-isogeny Kummer map $\delta_\phi : E_A(F) \to F^\times/F^{\times 3}$ t
 \delta_\phi(O) = 1, \qquad \delta_\phi(0, 0) = [A]^{-1}, \qquad \delta_\phi(0, -A) = [A], \\
 \delta_\phi(x, y) = [y] \quad (y \notin \{0, -A\}).
 \end{gather*}
-Indeed, $\operatorname{div}(y) = 3(0,0) - 3O$, and evaluating $y$ gives the descent map for the dual kernel up to the same inversion across all fields (Schaefer~\cite[Theorem~2.3]{Sch96}; Fisher~\cite[Lemma~2.4]{Fis03}). At $O$, in the uniformizer $t = -x/y$, the curve equation gives $y = -t^{-3}(1 + \cdots)$, whose leading unit $-1 = (-1)^3$ is a cube; at $(0, 0)$, the identity $y/x^3 = 1/(y + A)$ gives the exceptional value $[A]^{-1}$; and at $(0, -A)$, $[-A] = [A]$. The same formulas hold over every completion $F_v$.
+Indeed, $\operatorname{div}(y) = 3(0,0) - 3O$, and evaluating $y$ gives the descent map for the dual kernel up to the same inversion across all fields (see the function evaluation in the proof of Fisher~\cite[Lemma~1.1]{Fis03}). At $O$, in the uniformizer $t = -x/y$, the curve equation gives $y = -t^{-3}(1 + \cdots)$, whose leading unit $-1 = (-1)^3$ is a cube; at $(0, 0)$, the identity $y/x^3 = 1/(y + A)$ gives the exceptional value $[A]^{-1}$; and at $(0, -A)$, $[-A] = [A]$. The same formulas hold over every completion $F_v$.
 
-Let $W_v(A) := \delta_\phi(E_A(F_v)) \subseteq F_v^\times / F_v^{\times 3}$ denote the local Kummer image at a place $v$ of $F$. Under the cubic Hilbert pairing $(\cdot, \cdot)_v : (F_v^\times/F_v^{\times 3}) \times (F_v^\times/F_v^{\times 3}) \to \mu_3$, local Tate duality implies that the local images of the dual isogenies $\phi$ and $\widehat{\phi}$ annihilate one another. Since $\widehat{\phi} = [-\zeta^2]\phi$ differs from $\phi$ by the $F$-automorphism $[-\zeta^2]$, we have $\widehat{\phi}(E_A(F_v)) = \phi(E_A(F_v))$, so $W_v(A)$ is \textbf{isotropic and self-annihilating} ($W_v(A)^\perp = W_v(A)$) at \emph{every} place $v$ of $F$, including all $v \mid 3$ and all complex places. Changing the global generator of the cyclic kernel $\ker\phi$ scales the Hilbert pairing uniformly by a nonzero element of $\mathbb{F}_3^\times$, preserving orthogonality.
+Let $W_v(A) := \delta_\phi(E_A(F_v)) \subseteq F_v^\times / F_v^{\times 3}$ denote the local Kummer image at a place $v$ of $F$. Under the cubic Hilbert pairing $(\cdot, \cdot)_v : (F_v^\times/F_v^{\times 3}) \times (F_v^\times/F_v^{\times 3}) \to \mu_3$, local Tate duality (Fisher~\cite[Lemma~2.4]{Fis03}) implies that the local images of the dual isogenies $\phi$ and $\widehat{\phi}$ annihilate one another. Since $\widehat{\phi} = [-\zeta^2]\phi$ differs from $\phi$ by the $F$-automorphism $[-\zeta^2]$, we have $\widehat{\phi}(E_A(F_v)) = \phi(E_A(F_v))$, so $W_v(A)$ is \textbf{isotropic and self-annihilating} ($W_v(A)^\perp = W_v(A)$) at \emph{every} place $v$ of $F$, including all $v \mid 3$ and all complex places. Changing the global generator of the cyclic kernel $\ker\phi$ scales the Hilbert pairing uniformly by a nonzero element of $\mathbb{F}_3^\times$, preserving orthogonality.
 
 \medskip\noindent\textbf{Local images at finite tame places ($v \nmid 3$).}
 At any finite place $v \nmid 3$ of $F$, $\mu_3 \subset F_v$ implies $\dim_{\mathbb{F}_3}(F_v^\times / F_v^{\times 3}) = 2$. On a sufficiently small formal subgroup $\widehat{E}_A(\mathfrak{m}_v^{k_v})$, $\phi$ has derivative $1 - \zeta \in \mathcal{O}_v^\times$, hence is invertible by Hensel's lemma; on the finite quotient $E_A(F_v)/\widehat{E}_A(\mathfrak{m}_v^{k_v})$, the kernel and cokernel of $\phi$ have equal order $\#\ker\phi(F_v) = 3$. By the snake lemma, $\#(E_A(F_v)/\phi E_A(F_v)) = 3$, so $\dim_{\mathbb{F}_3} W_v(A) = 1$. Moreover, scaling $A \mapsto Ac^3$ preserves $W_v(A)$ via the isomorphism $(x, y) \mapsto (c^2 x, c^3 y)$. Thus:
@@ -570,6 +568,36 @@ Let $M_{r_B} := T\bigl(\sqrt[3]{\tau(r_B)} : \tau : F \hookrightarrow T\bigr)$. 
 \end{proof}
 
 In \S4 we will omit finitely many rational primes from $\mathcal{P}$ without changing its density.
+
+\begin{remark}[A split-prime computation over a non-Galois cubic field]
+\label{rem:cubic-computation}
+Let $K=\mathbb Q(\alpha)$ with $\alpha^3-4\alpha+1=0$. The cubic has
+no rational root and has positive nonsquare discriminant $229$, so $K$
+is totally real and non-Galois. Put $F=K(\sqrt5,\zeta_3)$ and take
+$B=\alpha+\sqrt5+\zeta_3-7$. This example checks the local marking and
+the Frobenius twist used in \S6.2. The global rank assertion uses the
+separate choice of $B$ in Theorem~\ref{thm:carrier}.
+
+Both $241$ and $1249$ split completely in $F$ and are $1\bmod 24$.
+At $241$, exactly one residue triple $(\alpha,\sqrt5,\zeta_3)$ gives
+$B=0$, namely $(95,138,15)$. Its lift modulo $241^2$ is
+$(3951,39421,41226)$, where $B\equiv110\cdot241\bmod 241^2$.
+This gives the valuation pattern $(1,0,\ldots,0)$.
+
+At $\ell=1249$, the twelve triples are the Cartesian product
+\[
+ \{644,754,1100\}\times\{440,809\}\times\{93,1155\}.
+\]
+Each gives a noncube $r=\sigma(B)/B$ in $\mathbb F_\ell^\times$.
+For example, the triple $(644,440,93)$ gives $B=1170$, $\sigma(B)=290$,
+and $\mu=r^{2(\ell-1)/3}=93=\zeta_3$. Direct point counts give
+$\#E_B(\mathbb F_\ell)=1236$ and $\#E_{\sigma(B)}(\mathbb F_\ell)=1317$.
+Here $\pi=27+40\zeta_3$ has norm $1249$, trace $14$, and zero differential
+under $\zeta_3\mapsto93$. The predicted twisted trace is
+$\operatorname{Tr}(\mu\pi)=-67$, agreeing with $1249+1-1317$.
+The accompanying script checks the trace against point counts at all twelve
+places.
+\end{remark}
 
 \section{Height Tubes via Jaswal Theorems 1.6 and 10.2}
 
@@ -1674,6 +1702,11 @@ T.~Fisher,
 \emph{The Cassels--Tate pairing and the Platonic solids},
 J. Number Theory \textbf{98} (2003), no.~1, 105--155.
 
+\bibitem[Gla26]{Gla26}
+E.~Glazer and collaborators, \emph{$\mathbb Z$ is Diophantine in $\mathbb Q$},
+manuscript, version~14 (9 November 2026),
+\url{https://github.com/elliotglazer/diophantine-z-q}.
+
 \bibitem[GT08]{GT08}
 B.~Green and T.~Tao,
 \emph{The primes contain arbitrarily long arithmetic progressions},
@@ -1700,6 +1733,10 @@ English transl., Soviet Math. Dokl. \textbf{11} (1970), 354--357.
 J.~S.~Milne,
 \emph{Class Field Theory},
 course notes, \url{https://www.jmilne.org/math/CourseNotes/cft.html}.
+
+\bibitem[PV26]{PV26}
+H.~Pasten and X.~Vidaux, \emph{On Hilbert's tenth problem for number fields},
+preprint (18 November 2026), \url{https://arxiv.org/abs/2611.24748}.
 
 \bibitem[Sch96]{Sch96}
 E.~F.~Schaefer,
