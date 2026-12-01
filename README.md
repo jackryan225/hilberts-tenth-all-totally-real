@@ -1,6 +1,7 @@
 # A Diophantine definition of the integers in every fixed totally real number field
 
 Jack Ryan (`therealjackryan14@gmail.com`) · December 1, 2026  
+**DOI:** [10.5281/zenodo.24714354](https://doi.org/10.5281/zenodo.24714354) ([Zenodo record](https://zenodo.org/records/24714354))  
 **MSC 2020:** Primary 11U05; Secondary 11G05, 11R80, 03D35
 
 This repository contains a manuscript, reproducible computational examples, and a partial Lean 4 formalization. Building on the odd-contact height estimates of Manvir Jaswal (Hexagon 2611.01058v2, Thms. 1.6 & 10.2) and the rational sufficiency direction of Bhargava–Burungale’s Lemma 2.2 (arXiv:2611.16130v2), the manuscript proves Theorem 1.1 with no unproven conjectures. For an arbitrary totally real field, the manuscript supplies the full construction. The final Lean theorem takes a field-coefficient system defining the integers and formally verifies the parameter elimination and computable undecidability reduction from it. [Manuscript PDF](paper/totally-real-h10.pdf) · [LaTeX source](paper/totally-real-h10.tex)
