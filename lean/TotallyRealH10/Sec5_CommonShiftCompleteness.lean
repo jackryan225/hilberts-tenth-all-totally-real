@@ -22,22 +22,6 @@ theorem four_squares_nat (n : ℕ) :
     ∃ a b c d : ℕ, n = a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 :=
   TotallyRealH10.lagrange_four_squares n
 
-/-- A finite arithmetic progression in a set of primes.  Green--Tao supplies
-the progression; primality identifies the first term as positive. -/
-lemma green_tao_arithmetic_progression
-    (P : Set ℕ) (hPdens : TotallyRealH10.HasPositiveRelativePrimeDensity P)
-    (hPprime : ∀ p ∈ P, Nat.Prime p) (L : ℕ) :
-    ∃ b δ : ℕ, 0 < b ∧ 0 < δ ∧
-      ∀ j : ℕ, j ≤ L → b + δ * j ∈ P := by
-  obtain ⟨a, d, hd, hAP⟩ := TotallyRealH10.green_tao_ap P hPdens (L + 1)
-  have haP : a ∈ P := by
-    simpa using hAP ⟨0, by omega⟩
-  have ha2 : 2 ≤ a := (hPprime a haP).two_le
-  have ha : 0 < a := by omega
-  refine ⟨a, d, ha, hd, ?_⟩
-  intro j hj
-  simpa [Nat.mul_comm] using hAP ⟨j, by omega⟩
-
 /-- The common-shift identity
 `ξ₀ + α - θ = ℓ_{α,θ} / (D₀ δ)`, where
 `ξ₀ = (b + δJ₀)/(D₀δ)` and `ℓ_{α,θ} = b + δ j_{α,θ}`. -/
@@ -113,15 +97,18 @@ structure CommonShiftSetup where
   P_large : ∀ p ∈ P, D0 < p
   P_density : TotallyRealH10.HasPositiveRelativePrimeDensity P
 
-/-- Proposition: one common rational shift `ξ₀` realizes all offsets in `H`
-simultaneously.  The eight progression values at each offset are distinct
-primes, strictly larger than both `D₀` and `δ`, and the shift satisfies the
-rational tube condition. -/
+/-- Proposition: given any arithmetic progression `(b, δ)` of length `J₀ + H₀ + 1`
+inside the detecting prime set `P` (supplied in the paper by Green--Tao), one common
+rational shift `ξ₀ = (b + δ J₀)/(D₀ δ)` realizes all offsets in `H` simultaneously.
+The eight progression values at each offset are distinct primes, strictly larger than
+both `D₀` and `δ`, and the shift satisfies the rational tube condition. -/
 theorem common_rational_shift
     (S : CommonShiftSetup)
+    (b δ : ℕ) (hδpos : 0 < δ)
+    (hAP : ∀ j : ℕ, j ≤ S.J0 + S.H0 → b + δ * j ∈ S.P)
     (hSq : ∀ x : ℚ, RationalTubeArithmetic S.Q x →
       IsSumFourSquares (x - 2 * (S.Q : ℚ))) :
-    ∃ b δ : ℕ, 0 < b ∧ 0 < δ ∧
+    0 < b ∧
       ∃ ξ0 : ℚ,
         (∀ α ∈ S.H,
           RationalTube S.Q (ξ0 + α) ∧
@@ -135,13 +122,12 @@ theorem common_rational_shift
                 ((S.D0 : ℚ) * (δ : ℚ))) ∧
           (∀ θ₁ ∈ S.Theta, ∀ θ₂ ∈ S.Theta, θ₁ ≠ θ₂ →
             b + δ * S.index α θ₁ ≠ b + δ * S.index α θ₂)) := by
-  obtain ⟨b, δ, hbpos, hδpos, hAP⟩ :=
-    green_tao_arithmetic_progression S.P S.P_density S.P_prime
-      (S.J0 + S.H0)
+  have hbP : b ∈ S.P := by
+    simpa using hAP 0 (Nat.zero_le _)
+  have hbpos : 0 < b := lt_of_lt_of_le (by decide : 0 < 2) (S.P_prime b hbP).two_le
   let ξ0 : ℚ := ((b + δ * S.J0 : ℕ) : ℚ) /
     ((S.D0 : ℚ) * (δ : ℚ))
-  refine ⟨b, δ, hbpos, hδpos, ?_⟩
-  refine ⟨ξ0, ?_⟩
+  refine ⟨hbpos, ξ0, ?_⟩
   intro α hα
   refine ⟨?_, ?_, ?_⟩
   · have hθ0 : (0 : ℚ) ∈ S.Theta := S.zero_mem_Theta
@@ -199,49 +185,5 @@ theorem common_rational_shift
         Nat.add_left_cancel heq
       exact Nat.mul_left_cancel hδpos hsub
     exact hne (S.index_inj α hα θ₁ hθ₁ θ₂ hθ₂ hidxeq)
-
-/-- The five arithmetic hypotheses of Bhargava--Burungale v2, Lemma 2.2, for
-the rational number `c`. -/
-structure BBConditions (c : ℚ) : Prop where
-  pos : 0 < c
-  lt_one : c < 1
-  square_den : ∃ d : ℕ, c.den = d ^ 2
-  two_adic : ∃ k : ℕ, 3 ≤ k ∧ (2 ^ k : ℤ) ∣ c.num
-  squarefree_part : ∃ m : ℕ,
-    m % 8 = 7 ∧ ∃ r : ℚ, r ≠ 0 ∧ c = (m : ℚ) * r ^ 2
-
-/-- The Bhargava--Burungale conclusion `Φ(c)`. -/
-def BBPhi (c : ℚ) : Prop :=
-  ∃ s t z : ℚ,
-    (1 - c) * (s ^ 4 - c ^ 2) * (t ^ 4 - c ^ 2) = z ^ 2
-
-/-- Bhargava--Burungale v2, Lemma 2.2, in the form needed by the gated test. -/
-theorem bb_v2_lemma_2_2_from_conditions
-    {c : ℚ} (h : BBConditions c) : BBPhi c := by
-  rcases h with ⟨hpos, hlt, hden, htwo, hsqf⟩
-  exact TotallyRealH10.bb_v2_lemma_2_2 c hpos hlt hden htwo hsqf
-
-/-- The gated test evaluated at `c`. -/
-def GatedTest (c : ℚ) : Prop :=
-  BBPhi c
-
-theorem gated_test_of_bb_conditions
-    {c : ℚ} (h : BBConditions c) : GatedTest c :=
-  bb_v2_lemma_2_2_from_conditions h
-
-/-- Local valuation data at the eight selected primes packaged as exactly the
-arithmetic input required by Bhargava--Burungale Lemma 2.2. -/
-structure CompletenessData where
-  D : ℚ
-  u : ℚ
-  D_gt_fourteen : 14 < D
-  bb_for_c : BBConditions (2 * D / (D + u ^ 2) ^ 2)
-
-/-- Completeness of the gated test: once the local valuation computation has
-supplied the Bhargava--Burungale hypotheses for
-`c = 2D/(D+u²)²`, the rational witnesses `s,t,z` exist. -/
-theorem test_of_local_passing (X : CompletenessData) :
-    GatedTest (2 * X.D / (X.D + X.u ^ 2) ^ 2) :=
-  gated_test_of_bb_conditions X.bb_for_c
 
 end TotallyRealH10.Sec5_CommonShiftCompleteness

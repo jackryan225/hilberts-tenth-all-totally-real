@@ -329,13 +329,4 @@ theorem hasse_pell_integrality {K : Type*} [Field K] [CharZero K]
   exact ⟨hasse_unit_index_core σ m hσζ hζ6 hεσ hunit hunitrel,
          pell_solution_is_power_of_fundamental σ m hσζ hζ6 hεσ hunit hunitrel⟩
 
-/-! ## Existential definability of `ℤ` in `R = ℤ[ζ₃]`
-
-This is the Denef–Lipshitz consequence recorded in part (3) of the proposition. -/
-
-/-- `ℤ` is ring-natively positive-existentially definable in `ℤ[ζ₃]`. -/
-theorem eisenstein_integers_pe_definable :
-    TotallyRealH10.IsRingDiophantine (fun x : TotallyRealH10.EisensteinInt => ∃ n : ℤ, x = (n : TotallyRealH10.EisensteinInt)) :=
-  TotallyRealH10.denef_lipshitz_Z_in_Eisenstein
-
 end TotallyRealH10.Sec6_HasseUnitPell

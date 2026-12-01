@@ -1,5 +1,4 @@
 import TotallyRealH10.Sec5_LocalGate
-import TotallyRealH10.Sec5_EtaleAlgebra
 import TotallyRealH10.Sec6_TruncatedLog
 import TotallyRealH10.Sec6_SquaringSoundness
 import TotallyRealH10.Sec6_SquaringCompleteness
@@ -11,6 +10,11 @@ set_option autoImplicit false
 open scoped TensorProduct BigOperators
 
 namespace TotallyRealH10.Sec6_MarkedSquaring
+
+/-- The underlying tensor-product model `K ⊗_ℚ F` of the étale algebra `𝒜`. -/
+abbrev EtaleTensor (K : TotallyRealH10.TotallyRealField) (E : TotallyRealH10.MarkedCarrier K)
+    [Algebra ℚ K.carrier] [Algebra ℚ E.F] : Type :=
+  TensorProduct ℚ K.carrier E.F
 
 noncomputable section
 
@@ -99,36 +103,36 @@ section Tensor
 variable [CharZero E.F]
 
 /-- The multiplication projection `K ⊗_ℚ F → F`. -/
-def project : Sec5_EtaleAlgebra.EtaleTensor K E →ₐ[K.carrier] E.F :=
+def project : EtaleTensor K E →ₐ[K.carrier] E.F :=
   AlgHom.liftEquiv ℚ K.carrier E.F E.F (AlgHom.id ℚ E.F)
 
-def distinguished (y : E.F) : Sec5_EtaleAlgebra.EtaleTensor K E :=
+def distinguished (y : E.F) : EtaleTensor K E :=
   (1 : K.carrier) ⊗ₜ[ℚ] y
 
 @[simp] theorem project_distinguished (y : E.F) :
-    project (distinguished y : Sec5_EtaleAlgebra.EtaleTensor K E) = y := by
+    project (distinguished y : EtaleTensor K E) = y := by
   simp [project, distinguished]
 
 variable [Module.Finite ℚ E.F]
 
 /-- The characteristic polynomial of multiplication by an actual tensor lift. -/
-def characteristicPolynomial (X : Sec5_EtaleAlgebra.EtaleTensor K E) :
+def characteristicPolynomial (X : EtaleTensor K E) :
     Polynomial K.carrier :=
-  (Algebra.lmul K.carrier (Sec5_EtaleAlgebra.EtaleTensor K E) X).charpoly
+  (Algebra.lmul K.carrier (EtaleTensor K E) X).charpoly
 
 /-- Nonleading coefficients, indexed from constant term upward. -/
-def nonleadingCoefficient (X : Sec5_EtaleAlgebra.EtaleTensor K E)
+def nonleadingCoefficient (X : EtaleTensor K E)
     (i : Fin (Module.finrank ℚ E.F)) : K.carrier :=
   (characteristicPolynomial X).coeff i.val
 
 theorem characteristicPolynomial_distinguished (y : E.F) :
-    characteristicPolynomial (distinguished y : Sec5_EtaleAlgebra.EtaleTensor K E) =
+    characteristicPolynomial (distinguished y : EtaleTensor K E) =
       (Algebra.lmul ℚ E.F y).charpoly.map (algebraMap ℚ K.carrier) := by
   rw [characteristicPolynomial, distinguished, ← Algebra.baseChange_lmul,
     LinearMap.charpoly_baseChange]
 
 theorem nonleadingCoefficient_distinguished (y : E.F) (i : Fin (Module.finrank ℚ E.F)) :
-    nonleadingCoefficient (distinguished y : Sec5_EtaleAlgebra.EtaleTensor K E) i =
+    nonleadingCoefficient (distinguished y : EtaleTensor K E) i =
       algebraMap ℚ K.carrier ((Algebra.lmul ℚ E.F y).charpoly.coeff i.val) := by
   simp [nonleadingCoefficient, characteristicPolynomial_distinguished]
 
@@ -138,7 +142,7 @@ def contact (T : HeightTube K) (ξ : K.carrier) : K.carrier :=
 
 /-- The gated norm before introducing the rational-field witness equation. -/
 def gatedNorm {I J : Type} [Fintype I] [Fintype J]
-    (D : K.carrier) (Yinv : I → J → Sec5_EtaleAlgebra.EtaleTensor K E) : K.carrier :=
+    (D : K.carrier) (Yinv : I → J → EtaleTensor K E) : K.carrier :=
   Sec5_LocalGate.gatedNorm D Yinv
 
 /-- The §5 test with arbitrary tensor lifts and explicit inverses even when
@@ -146,7 +150,7 @@ the tensor has zero divisors. -/
 def GatedTest {I J : Type} [Fintype I] [Fintype J]
     (T : HeightTube K) (ξ : K.carrier) (input : I → J → E.F) : Prop :=
   T.inTube ξ ∧
-    ∃ Y Yinv : I → J → Sec5_EtaleAlgebra.EtaleTensor K E,
+    ∃ Y Yinv : I → J → EtaleTensor K E,
     (∀ i j, project (Y i j) = input i j) ∧
     (∀ i j, (algebraMap K.carrier _ (contact T ξ) + Y i j ^ 2) * Yinv i j = 1) ∧
     let D := contact T ξ
@@ -207,7 +211,7 @@ def Sq (T : HeightTube K) (e M0 : ℕ) (P0 P1 P2 : E.points) : Prop :=
   (P1 ∈ Lambda E ∧ P2 ∈ Lambda E ∧ P1 ≠ 0 ∧ P2 ≠ 0 ∧
     let Ps : Fin 2 → E.points := ![P1, P2]
     let P : Fin 3 → E.points := ![P0, P1, P2]
-    ∃ X : Fin 2 → Sec5_EtaleAlgebra.EtaleTensor K E,
+    ∃ X : Fin 2 → EtaleTensor K E,
       (∀ j, project (X j) = xCoord (M0 • Ps j)) ∧
       ∃ ξ : K.carrier, SqTest e P T ξ ∧
         ∀ j i, SqTest e P T (ξ + nonleadingCoefficient (X j) i))

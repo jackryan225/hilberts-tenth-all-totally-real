@@ -1,4 +1,4 @@
-import TotallyRealH10.Sec3_FrobeniusPrimes
+import TotallyRealH10.ExternalInputs
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.FieldTheory.KummerExtension
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
@@ -16,8 +16,30 @@ normal overfield.
 
 namespace TotallyRealH10.Sec3_MarkedDetection
 
-open IsDedekindDomain Sec3_FrobeniusPrimes
+open IsDedekindDomain
 open scoped WithZero Classical
+
+/-- If the valuation matrix of `n` classes over `𝔽₃` is `-I_n`, those classes are
+linearly independent over `𝔽₃`. -/
+theorem linearIndependent_of_valuationMatrix
+    (n : ℕ) (b : Fin n → (Fin n → ZMod 3))
+    (h : ∀ i j : Fin n, b i j = if i = j then (-1 : ZMod 3) else 0) :
+    LinearIndependent (ZMod 3) b := by
+  rw [Fintype.linearIndependent_iff]
+  intro g hsum i
+  have hcoord : (∑ j : Fin n, g j • b j) i = 0 := by
+    rw [hsum]
+    rfl
+  have hsingle : (∑ j : Fin n, g j • b j) i = g i * (-1 : ZMod 3) := by
+    rw [Finset.sum_apply, Finset.sum_eq_single i]
+    · simp [h i i]
+    · intro j _ hji
+      simp [h j i, hji]
+    · intro hi
+      exact (hi (Finset.mem_univ i)).elim
+  rw [hsingle] at hcoord
+  have hneg : -(g i) = 0 := by simpa using hcoord
+  exact neg_eq_zero.mp hneg
 
 /-- The additive cube-class group of a field. -/
 abbrev CubeClass (F : Type) [Field F] :=

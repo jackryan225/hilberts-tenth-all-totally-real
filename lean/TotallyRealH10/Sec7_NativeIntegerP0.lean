@@ -336,14 +336,6 @@ theorem native_integer_completeness {K : TotallyRealField}
     (S : NativeIntegerSetup K) (n : ℤ) : NatK S ((n : K.carrier)) :=
   natK_complete S n
 
-/-- Daans' theorem gives existential definability of the semilocal valuation
-ring `O_{K,p₀} = ⋂_{w | p₀} O_{K,w}`. -/
-theorem p0_semilocal_diophantine (K : TotallyRealField) (hGen : GenuineTotallyReal K)
-    (S : NativeIntegerSetup K) :
-    TotallyRealH10.IsDiophantine
-      (fun x : K.carrier => ∀ w ∈ S.p0Places, 0 ≤ K.val w x) :=
-  TotallyRealH10.daans_semilocal_ring K hGen S.p0Places
-
 /-! ## The split quartic characteristic-polynomial criterion
 
 When `p₀` splits completely in the quartic field `F`, the characteristic

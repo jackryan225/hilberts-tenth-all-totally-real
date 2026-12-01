@@ -1,68 +1,25 @@
-import TotallyRealH10.Sec7_IntegerCoefficients
 import EtaleNorm
 import TotallyRealH10.ExternalInputs
-import TotallyRealH10.Sec2_FieldSetup
-import TotallyRealH10.Sec2_KummerLocal
-import TotallyRealH10.Sec2_SelmerComparison
-import TotallyRealH10.Sec2_TerminalCarrier
-import TotallyRealH10.Sec3_FrobeniusPrimes
-import TotallyRealH10.Sec4_TubeCase1
-import TotallyRealH10.Sec4_TubeCase2
-import TotallyRealH10.Sec4_ContactPullback
-import TotallyRealH10.Sec5_EtaleAlgebra
-import TotallyRealH10.Sec5_MahlerLift
-import TotallyRealH10.Sec5_GatedNormSoundness
-import TotallyRealH10.Sec5_CommonShiftCompleteness
-import TotallyRealH10.Sec6_TruncatedLog
-import TotallyRealH10.Sec6_SquaringSoundness
-import TotallyRealH10.Sec6_SquaringCompleteness
-import TotallyRealH10.Sec6_HasseUnitPell
-import TotallyRealH10.Sec6_MultiplicationZ
-import TotallyRealH10.Sec7_NumeratorNorm
-import TotallyRealH10.Sec7_NativeIntegerP0
-import TotallyRealH10.Sec7_ParamElimination
+import TotallyRealH10.Sec7_IntegerCoefficients
 import TotallyRealH10.Sec7_NativePolynomial
 import TotallyRealH10.Sec7_IntegerReductionComputable
 
 set_option autoImplicit false
 
 /-!
-# Formalized infrastructure and final undecidability reduction for Theorem 1.1
+# Final integer-coefficient reduction and undecidability transfer for Theorem 1.1
 
-The section imports expose individual algebraic and local arguments. The
-infrastructure theorem takes the marked carrier and its detecting-prime set
-as a hypothesis. The final implication constructs the integer-coefficient
-polynomial and derives undecidability from a field-coefficient system defining
-the native integers. Producing that system for arbitrary K is a paper step.
+This module assembles the final step of the companion formalization with zero
+custom axioms: from any positive-existential definition of `ℤ` over a genuine
+totally real number field `K` (the output of the manuscript's §§2–7 construction),
+it produces a single multivariate polynomial with `ℤ`-coefficients defining `ℤ`
+in `K` (`Sec7_IntegerCoefficients`) and transfers the undecidability of Hilbert's
+Tenth Problem from `ℤ` to `K` (`Sec7_IntegerReductionComputable`).
 -/
 
 namespace TotallyRealH10.MainTheorem
 
 open TotallyRealH10
-
-/-- Combine a supplied marked carrier with the height, prime-progression, and
-Eisenstein-integer inputs. -/
-theorem totally_real_infrastructure
-    (K : TotallyRealField) (hGen : GenuineTotallyReal K) (hCarrier : CarrierExistence K) (L : ℕ) :
-    (∃ (E : MarkedCarrier K) (P : Set ℕ),
-      GenuineMarkedCarrier K E ∧
-      E.B ≠ 0 ∧ Nat.Prime E.pStar ∧ E.hasSinglePlaceMark ∧
-      E.rRank = 1 ∧ E.torsOrder = 3 ∧
-      HasPositiveRelativePrimeDensity P ∧
-      (∀ p ∈ P, E.isDetectingPrime p) ∧
-      (∃ a d : ℕ, 0 < d ∧ ∀ j : Fin L, a + j.val * d ∈ P)) ∧
-    Nonempty (HeightTube K) ∧
-    IsRingDiophantine (fun x : EisensteinInt => ∃ n : ℤ, x = (n : EisensteinInt)) := by
-  obtain ⟨E, P, hGenE, hRank, hTors, hMark, hDens, hDet⟩ :=
-    hCarrier
-  obtain ⟨a, d, hd, hAP⟩ := TotallyRealH10.green_tao_ap P hDens L
-  have hTube : Nonempty (HeightTube K) :=
-    TotallyRealH10.Sec4_TubeCase2.uniform_heightTube_nonempty K hGen
-  have hDL :
-      IsRingDiophantine (fun x : EisensteinInt => ∃ n : ℤ, x = (n : EisensteinInt)) :=
-    TotallyRealH10.Sec6_MultiplicationZ.denef_lipshitz_standard_Z
-  exact ⟨⟨E, P, hGenE, E.B_ne_zero, E.pStar_prime, hMark, hRank, hTors,
-    hDens, hDet, a, d, hd, hAP⟩, hTube, hDL⟩
 
 /-- Theorem 1.1's polynomial implies undecidability via an effective reduction
 from integer polynomials. The two hypotheses are the native-integer definition

@@ -1,5 +1,4 @@
 import TotallyRealH10.ExternalInputs
-import TotallyRealH10.Sec4_ContactPullback
 import Mathlib.Tactic
 
 set_option autoImplicit false

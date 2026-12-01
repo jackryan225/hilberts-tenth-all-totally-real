@@ -1,4 +1,4 @@
-import TotallyRealH10.Sec2_TerminalCarrier
+import TotallyRealH10.ExternalInputs
 import Mathlib.Algebra.Ring.Action.End
 import Mathlib.Tactic
 
@@ -15,7 +15,57 @@ good-reduction model once a cube root of the coefficient is supplied.
 namespace TotallyRealH10.Sec2_MarkedCurvePoints
 
 open WeierstrassCurve WeierstrassCurve.Affine
-open TotallyRealH10.Sec2_TerminalCarrier
+open TotallyRealH10
+
+/-- The terminal prime triple `(m₁, n₁, l₁)`, the auxiliary element `ρ`, and
+the constant `C = 54 p_* |N(ρ)|` from §2.4, satisfying `l₁ = β m₁ - n₁` with
+`β = C³ ρ` and `B = ρ m₁ n₁ l₁`. -/
+structure TerminalPrimeTriple (K : TotallyRealField) (E : MarkedCarrier K) where
+  C : ℕ
+  C_pos : 0 < C
+  three_dvd_C : 3 ∣ C
+  six_dvd_C : 6 ∣ C
+  rho : E.F
+  rho_ne_zero : rho ≠ 0
+  beta : E.F
+  beta_eq : beta = (C : E.F) ^ 3 * rho
+  m1 : E.F
+  n1 : E.F
+  l1 : E.F
+  m1_ne_zero : m1 ≠ 0
+  n1_ne_zero : n1 ≠ 0
+  l1_ne_zero : l1 ≠ 0
+  linear_relation : l1 = beta * m1 - n1
+  curve_coeff : E.B = rho * m1 * n1 * l1
+
+/-- The explicit point `P_* = (C ρ m₁ n₁, ρ m₁ n₁²)` from §2.4. -/
+def TerminalPrimeTriple.point {K : TotallyRealField} {E : MarkedCarrier K}
+    (T : TerminalPrimeTriple K E) : E.F × E.F :=
+  ((T.C : E.F) * T.rho * T.m1 * T.n1, T.rho * T.m1 * T.n1 ^ 2)
+
+/-- The point `P_*` lies on `E_B : y(y + B) = x³`. -/
+theorem terminal_point_curve_identity {K : TotallyRealField} {E : MarkedCarrier K}
+    (T : TerminalPrimeTriple K E) :
+    T.point.2 * (T.point.2 + E.B) = T.point.1 ^ 3 := by
+  have hrelC : T.n1 + T.l1 = (T.C : E.F) ^ 3 * T.rho * T.m1 := by
+    rw [T.linear_relation, T.beta_eq]
+    ring
+  change (T.rho * T.m1 * T.n1 ^ 2) * (T.rho * T.m1 * T.n1 ^ 2 + E.B) =
+    ((T.C : E.F) * T.rho * T.m1 * T.n1) ^ 3
+  rw [T.curve_coeff]
+  calc
+    (T.rho * T.m1 * T.n1 ^ 2) * (T.rho * T.m1 * T.n1 ^ 2 + T.rho * T.m1 * T.n1 * T.l1)
+        = (T.rho * T.m1 * T.n1 ^ 2) * (T.rho * T.m1 * T.n1) * (T.n1 + T.l1) := by ring
+    _ = (T.rho * T.m1 * T.n1 ^ 2) * (T.rho * T.m1 * T.n1) * ((T.C : E.F) ^ 3 * T.rho * T.m1) := by
+          rw [hrelC]
+    _ = ((T.C : E.F) * T.rho * T.m1 * T.n1) ^ 3 := by ring
+
+/-- Nonvanishing of `B = ρ m₁ n₁ l₁`. -/
+theorem terminal_B_ne_zero {K : TotallyRealField} {E : MarkedCarrier K}
+    (T : TerminalPrimeTriple K E) : E.B ≠ 0 := by
+  rw [T.curve_coeff]
+  exact mul_ne_zero (mul_ne_zero (mul_ne_zero T.rho_ne_zero T.m1_ne_zero) T.n1_ne_zero)
+    T.l1_ne_zero
 
 /-- The Weierstrass model `y(y+B) = x³`. -/
 def model {R : Type*} (B : R) [Zero R] : WeierstrassCurve R :=

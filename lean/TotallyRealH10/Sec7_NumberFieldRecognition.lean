@@ -1,4 +1,4 @@
-import TotallyRealH10.Sec7_NativeIntegerP0
+import TotallyRealH10.ExternalInputs
 
 set_option autoImplicit false
 

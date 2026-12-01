@@ -28,13 +28,14 @@ import Mathlib.GroupTheory.Torsion
 import Mathlib.NumberTheory.Padics.PadicNumbers
 
 /-!
-# Arithmetic hypotheses and data used by the section lemmas
+# Number-field and marked-curve interfaces
 
-This module defines the number-field and marked-curve data and declares the
-analytic and arithmetic inputs used by the companion formalization.
-`CarrierExistence` expresses the manuscript's combined §§2–3 hypothesis.
-The `HeightTube` inputs include the §4 pullback of Jaswal's estimates.
-The full construction of the native-integer polynomial is in the manuscript.
+This module defines the Mathlib-backed interfaces (`TotallyRealField`,
+`GenuineTotallyReal`, `MarkedCarrier`, `GenuineMarkedCarrier`, `HeightTube`,
+`EisensteinInt`, `HasPositiveRelativePrimeDensity`) and records Mathlib's
+`Nat.sum_four_squares` as `lagrange_four_squares`. It introduces zero custom
+axioms; every theorem in this repository depends only on Lean's standard
+foundations (`propext`, `Classical.choice`, `Quot.sound`).
 -/
 
 namespace TotallyRealH10
@@ -574,58 +575,7 @@ structure EtaleLiftSetup (K : TotallyRealField) (E : MarkedCarrier K) where
 
 attribute [instance] EtaleLiftSetup.commRingA EtaleLiftSetup.algKA EtaleLiftSetup.algFA
 
-/-- External Cited Input 1: Bhargava–Burungale v2 (`arXiv:2611.16130v2`), Lemma 2.2
-(rational sufficiency for `(1 - c)(s^4 - c^2)(t^4 - c^2) = z^2`). -/
-axiom bb_v2_lemma_2_2 :
-  ∀ c : ℚ, 0 < c → c < 1 →
-    (∃ d : ℕ, c.den = d ^ 2) →
-    (∃ k : ℕ, 3 ≤ k ∧ (2 ^ k : ℤ) ∣ c.num) →
-    (∃ m : ℕ, m % 8 = 7 ∧ ∃ r : ℚ, r ≠ 0 ∧ c = (m : ℚ) * r ^ 2) →
-    ∃ s t z : ℚ, (1 - c) * (s ^ 4 - c ^ 2) * (t ^ 4 - c ^ 2) = z ^ 2
-
-/-- External Cited Input 2a: Jaswal v2 (`Hexagon 2611.01058v2`), Theorem 1.6 (`√3 ∉ K`),
-combined with the pullback `z = 1 + Q/ξ` of §4.3. Gated on `GenuineTotallyReal K`. -/
-axiom jaswal_v2_thm_1_6 (K : TotallyRealField) (hGen : GenuineTotallyReal K)
-    (h : K.hasSqrtThree = false) :
-  Nonempty (HeightTube K)
-
-/-- External Cited Input 2b: Jaswal v2 (`Hexagon 2611.01058v2`), Theorem 10.2 (`√3 ∈ K`),
-combined with the two-prime pullback `z = 1 + Q/ξ` of §4.3. Gated on `GenuineTotallyReal K`. -/
-axiom jaswal_v2_thm_10_2 (K : TotallyRealField) (hGen : GenuineTotallyReal K)
-    (h : K.hasSqrtThree = true) :
-  Nonempty (HeightTube K)
-
-/-- Explicit paper-level hypothesis for the §§2–3 arithmetic construction.
-
-ABHS Proposition 3.1 supplies prime triples. Deducing this carrier, its rank and
-torsion, and its detecting-prime density from those triples is the manuscript's
-argument. Until that construction is formalized, section-level Lean theorems
-take this proposition as an explicit hypothesis. -/
-def CarrierExistence (K : TotallyRealField) : Prop :=
-  ∃ (E : MarkedCarrier K) (P : Set ℕ),
-    GenuineMarkedCarrier K E ∧
-    E.rRank = 1 ∧ E.torsOrder = 3 ∧ E.hasSinglePlaceMark ∧
-    HasPositiveRelativePrimeDensity P ∧ ∀ p ∈ P, E.isDetectingPrime p
-
-/-- External Cited Input 4: Green–Tao (2008), Theorem 1.2 — arbitrarily long
-arithmetic progressions inside any subset of the primes of positive relative upper density. -/
-axiom green_tao_ap (P : Set ℕ) (hDens : HasPositiveRelativePrimeDensity P) (L : ℕ) :
-  ∃ a d : ℕ, 0 < d ∧ ∀ j : Fin L, a + j.val * d ∈ P
-
-/-- External Cited Input 5: Daans (2021), Theorem 5.1 & Lemma 5.2 — existential
-definability of semilocal valuation rings `𝒪_{K, S}` for any finite set `S` of finite places
-of a genuine totally real number field `K`. -/
-axiom daans_semilocal_ring (K : TotallyRealField) (hGen : GenuineTotallyReal K)
-    (S : Finset K.Place) :
-  IsDiophantine (fun x : K.carrier => ∀ w ∈ S, 0 ≤ K.val w x)
-
-/-- External Cited Input 6: Denef (1975) & Denef–Lipshitz (1978) — ring-native
-positive-existential definability of `ℤ` inside the Eisenstein ring `R = ℤ[ω]`. -/
-axiom denef_lipshitz_Z_in_Eisenstein :
-  IsRingDiophantine (fun x : EisensteinInt => ∃ n : ℤ, x = (n : EisensteinInt))
-
-/-- Lagrange's four-square theorem over `ℕ` (proved directly from Mathlib's `Nat.sum_four_squares`,
-NOT an axiom). -/
+/-- Lagrange's four-square theorem over `ℕ` (proved directly from Mathlib's `Nat.sum_four_squares`). -/
 theorem lagrange_four_squares (n : ℕ) :
     ∃ a b c d : ℕ, n = a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 := by
   obtain ⟨a, b, c, d, h⟩ := Nat.sum_four_squares n
