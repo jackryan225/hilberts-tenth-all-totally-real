@@ -1,5 +1,5 @@
-name = "stone1"
-defaultTargets = ["EtaleNorm", "Stone1"]
+name = "totally_real_h10"
+defaultTargets = ["EtaleNorm", "TotallyRealH10"]
 
 [leanOptions]
 autoImplicit = false
@@ -14,4 +14,4 @@ name = "EtaleNorm"
 roots = ["NormBaseChange", "LocalNorm", "QuadraticComparison", "EtaleNorm"]
 
 [[lean_lib]]
-name = "Stone1"
+name = "TotallyRealH10"

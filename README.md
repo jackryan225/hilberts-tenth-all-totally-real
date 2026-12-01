@@ -1,6 +1,7 @@
 # A Diophantine definition of the integers in every fixed totally real number field
 
-Jack Ryan · November 30, 2026
+Jack Ryan (`therealjackryan14@gmail.com`) · December 1, 2026  
+**MSC 2020:** Primary 11U05; Secondary 11G05, 11R80, 03B25
 
 This repository contains a manuscript and a partial Lean 4 formalization. The manuscript gives an argument for Theorem 1.1 assuming the odd-contact height estimates of Manvir Jaswal and the rational sufficiency direction of Bhargava–Burungale’s Lemma 2.2. For an arbitrary totally real field, the manuscript supplies the construction. The final Lean theorem assumes a field-coefficient system defining the integers and proves the last reduction from that assumption. [Manuscript PDF](paper/totally-real-h10.pdf) · [LaTeX source](paper/totally-real-h10.tex)
 
@@ -26,13 +27,13 @@ For the base field $K=\mathbb Q$, an explicit example checks the rank over the e
 ## What Lean checks
 
 - **Determinant norms.** The norm library proves base change and local product identities, including divisibility from one component of an everywhere integral tuple. These results use standard Lean foundations. [Norm theorems](lean/EtaleNorm.lean)
-- **Marked curve and rank (§2).** On the actual group of points of $y^2+By=x^3$, Lean builds the Eisenstein-integer action from the CM rotation and counts the three points in the kernel of $1-\zeta_3$. It derives additive rank two from a Selmer upper bound and the two terminal valuation vectors. The construction of the global descent map, the bound on its target, and the arithmetic realization of those vectors remain paper steps. [Isogeny and rank proof](lean/Stone1/Sec2_CyclotomicDescent.lean)
-- **Detecting primes and heights (§§3–4).** Lean derives cubic-class independence from separated marked valuations. At a place where the required rational differences are units, it proves that every positive odd contact in Jaswal’s source coordinate gives positive odd valuation of the pullback polynomial. The assembled infrastructure still takes the positive-density set and the pulled-back height tube as inputs. [Cubic classes](lean/Stone1/Sec3_MarkedDetection.lean) · [Contact pullback](lean/Stone1/Sec4_NumberFieldPullback.lean)
-- **Determinant gate and squaring (§§5–6).** Given a local tensor decomposition and compatible valuations, the square equation forces a passing group in each factor. The development defines the squaring test on curve points with its actual tensor norm, and proves how to expand finite-extension equations in base-field coordinates. The equivalence between this test and squaring of the CM indices remains a paper argument. [Local gate](lean/Stone1/Sec5_GateNormAssembly.lean) · [Curve predicate](lean/Stone1/Sec6_MarkedSquaring.lean) · [Coordinate equations](lean/Stone1/Sec6_FieldRestriction.lean)
-- **Native integers (§7.1–2).** Lean proves the split-prime height squeeze over number fields and constructs nonzero simultaneous witnesses in a finite family of finite-index subgroups of a supplied marked curve. A rational instance of the abstract recognition test accepts $0$ and $1$ and rejects $1/2$. Producing all elliptic and Diophantine certificates for arbitrary $K$ remains open in Lean. [Height squeeze](lean/Stone1/Sec7_NumberFieldRecognition.lean) · [Simultaneous multiples](lean/Stone1/Sec7_MarkedWitnesses.lean) · [Rational instance](lean/Stone1/Sec7_NativeIntegerExample.lean)
-- **The defining polynomial and undecidability (§7.3).** Given a finite field-coefficient system defining the native integers, Lean produces a single integer-coefficient polynomial $D_K$ with at least one witness variable. A primitive element removes the field parameters even when $K$ is non-Galois. Sums of squares and denominator clearing give the final equation. The verified polynomial compiler then transfers classical integer undecidability to $K$. The remaining hypothesis in this chain is the existence of the initial field-coefficient system. [Parameter elimination](lean/Stone1/Sec7_NumberFieldParameters.lean) · [Integer coefficients](lean/Stone1/Sec7_IntegerCoefficients.lean) · [Computable reduction](lean/Stone1/Sec7_IntegerReductionComputable.lean)
+- **Marked curve and rank (§2).** On the actual group of points of $y^2+By=x^3$, Lean builds the Eisenstein-integer action from the CM rotation and counts the three points in the kernel of $1-\zeta_3$. It derives additive rank two from a Selmer upper bound and the two terminal valuation vectors. The construction of the global descent map, the bound on its target, and the arithmetic realization of those vectors remain paper steps. [Isogeny and rank proof](lean/TotallyRealH10/Sec2_CyclotomicDescent.lean)
+- **Detecting primes and heights (§§3–4).** Lean derives cubic-class independence from separated marked valuations. At a place where the required rational differences are units, it proves that every positive odd contact in Jaswal’s source coordinate gives positive odd valuation of the pullback polynomial. The assembled infrastructure still takes the positive-density set and the pulled-back height tube as inputs. [Cubic classes](lean/TotallyRealH10/Sec3_MarkedDetection.lean) · [Contact pullback](lean/TotallyRealH10/Sec4_NumberFieldPullback.lean)
+- **Determinant gate and squaring (§§5–6).** Given a local tensor decomposition and compatible valuations, the square equation forces a passing group in each factor. The development defines the squaring test on curve points with its actual tensor norm, and proves how to expand finite-extension equations in base-field coordinates. The equivalence between this test and squaring of the CM indices remains a paper argument. [Local gate](lean/TotallyRealH10/Sec5_GateNormAssembly.lean) · [Curve predicate](lean/TotallyRealH10/Sec6_MarkedSquaring.lean) · [Coordinate equations](lean/TotallyRealH10/Sec6_FieldRestriction.lean)
+- **Native integers (§7.1–2).** Lean proves the split-prime height squeeze over number fields and constructs nonzero simultaneous witnesses in a finite family of finite-index subgroups of a supplied marked curve. A rational instance of the abstract recognition test accepts $0$ and $1$ and rejects $1/2$. Producing all elliptic and Diophantine certificates for arbitrary $K$ remains open in Lean. [Height squeeze](lean/TotallyRealH10/Sec7_NumberFieldRecognition.lean) · [Simultaneous multiples](lean/TotallyRealH10/Sec7_MarkedWitnesses.lean) · [Rational instance](lean/TotallyRealH10/Sec7_NativeIntegerExample.lean)
+- **The defining polynomial and undecidability (§7.3).** Given a finite field-coefficient system defining the native integers, Lean produces a single integer-coefficient polynomial $D_K$ with at least one witness variable. A primitive element removes the field parameters even when $K$ is non-Galois. Sums of squares and denominator clearing give the final equation. The verified polynomial compiler then transfers classical integer undecidability to $K$. The remaining hypothesis in this chain is the existence of the initial field-coefficient system. [Parameter elimination](lean/TotallyRealH10/Sec7_NumberFieldParameters.lean) · [Integer coefficients](lean/TotallyRealH10/Sec7_IntegerCoefficients.lean) · [Computable reduction](lean/TotallyRealH10/Sec7_IntegerReductionComputable.lean)
 
-The aggregate declarations and their hypotheses can be inspected in [MainTheorem.lean](lean/Stone1/MainTheorem.lean).
+The aggregate declarations and their hypotheses can be inspected in [MainTheorem.lean](lean/TotallyRealH10/MainTheorem.lean).
 
 ## Inputs and related work
 
@@ -40,6 +41,35 @@ The aggregate declarations and their hypotheses can be inspected in [MainTheorem
 - Bhargava and Burungale’s Lemma 2.2 supplies rational witnesses for the completeness direction in §5.4. [Bhargava–Burungale, arXiv:2611.16130v2](https://arxiv.org/html/2611.16130v2#S2)
 - Jaswal’s separate November 28 preprint gives the conclusion for every real quadratic field and a family of biquadratic fields. The present manuscript treats totally real fields of arbitrary degree, including non-Galois fields. [Jaswal, *ℤ is Diophantine in every real quadratic field*](https://doi.org/10.5281/zenodo.24619052)
 
-## Build
+## Build & Verify
 
-From the repository root, run `cd lean && lake build` to check the Lean project using its pinned Lean and Mathlib revisions. Run `cd paper && tectonic -X compile totally-real-h10.tex` to rebuild the PDF.
+From the repository root:
+
+- **Rebuild the manuscript PDF:**
+  ```bash
+  cd paper && tectonic -X compile totally-real-h10.tex
+  ```
+- **Run the reproducible computational examples:**
+  ```bash
+  python3 examples/marked_cubic.py
+  gp -q examples/marked_rank_one.gp
+  ```
+- **Build the Lean 4 formalization** (46 files, 11,233 lines, 540 theorems/lemmas, zero `sorry`, using the pinned Lean `v4.34.1` and Mathlib revisions):
+  ```bash
+  cd lean && lake build
+  ```
+- **One-command Lean axiom audit** (verifies `EtaleNorm` and `polynomial_and_undecidability_of_native_definition` depend only on standard Lean foundations, and prints exact axioms):
+  ```bash
+  cd lean && lake env lean --stdin <<'EOF'
+  import EtaleNorm
+  import TotallyRealH10
+  #print axioms EtaleNorm.norm_at_place_congr_one
+  #print axioms TotallyRealH10.MainTheorem.polynomial_and_undecidability_of_native_definition
+  #print axioms TotallyRealH10.MainTheorem.totally_real_infrastructure
+  EOF
+  ```
+
+## License
+
+- Lean 4 formalization (`lean/`) and computational examples (`examples/`): **MIT License** (see [`LICENSE`](LICENSE)).
+- Manuscript (`paper/`): **CC BY 4.0** (see [`LICENSE`](LICENSE)).

@@ -115,3 +115,4 @@ run() = {
   );
 };
 iferr(run(),err,print(err);quit(1));
+quit;

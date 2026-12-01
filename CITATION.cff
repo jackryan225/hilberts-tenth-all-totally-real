@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or reference this manuscript, computational examples, or companion Lean 4 formalization, please cite it as below."
+type: software
+title: "Diophantine Definition of the Integers in Every Fixed Totally Real Number Field"
+authors:
+  - family-names: "Ryan"
+    given-names: "Jack"
+    email: "therealjackryan14@gmail.com"
+date-released: 2026-12-01
+repository-code: "https://github.com/jackryan225/hilberts-tenth-all-totally-real"
+url: "https://github.com/jackryan225/hilberts-tenth-all-totally-real"
+license: MIT
+keywords:
+  - "Hilbert's tenth problem"
+  - "totally real number fields"
+  - "Diophantine definability"
+  - "elliptic curves"
+  - "complex multiplication"
+  - "Lean 4"

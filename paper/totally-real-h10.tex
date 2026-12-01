@@ -1,6 +1,9 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{microtype}
+\usepackage{xurl}
 \usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=1.5em
 
 % Cyrillic Sha macro
 \DeclareFontFamily{U}{wncy}{}
@@ -33,7 +36,10 @@
 
 \title[Diophantine Definition of \texorpdfstring{$\mathbb{Z}$}{Z} in Totally Real Fields]{Diophantine Definition of the Integers in Every Fixed Totally Real Number Field}
 \author{Jack Ryan}
-\date{November 30, 2026}
+\email{therealjackryan14@gmail.com}
+\date{December 1, 2026}
+\subjclass[2020]{Primary 11U05; Secondary 11G05, 11R80, 03B25}
+\keywords{Hilbert's tenth problem, totally real number fields, Diophantine definability, elliptic curves, complex multiplication, \'etale algebras}
 
 \begin{document}
 
@@ -231,7 +237,7 @@ overlapping families of fields.
 
   \item \textbf{Published and classical inputs used at designated steps:}
   \begin{itemize}
-    \item \textbf{Alp\"oge--Bhargava--Ho--Shnidman}~\cite[Proposition~3.1]{ABHS26}:
+    \item \textbf{Alp\"oge--Bhargava--Ho--Shnidman} \cite[Proposition~3.1]{ABHS26}:
     supplies prime elements $(m_1, n_1, l_1)$ in a linear relation over the
     totally complex field $F$ with prescribed congruences (\S2.4).
     \item \textbf{Denef}~\cite{Den75} and \textbf{Denef--Lipshitz}~\cite{DL78}:
@@ -250,8 +256,8 @@ overlapping families of fields.
     arithmetic progressions inside positive-density subsets of the rational
     primes, used to build a single rational shift $\xi_0$ covering all offsets
     simultaneously (\S5.4).
-    \item \textbf{Davis--Putnam--Robinson}~\cite{DPR61} and
-    \textbf{Matiyasevich}~\cite{Mat70} (DPRM): undecidability of
+    \item \textbf{Davis--Putnam--Robinson} \cite{DPR61} and
+    \textbf{Matiyasevich} \cite{Mat70} (DPRM): undecidability of
     $\mathrm{H10}(\mathbb{Z})$ (both scopes of Remark~\ref{rem:scopes}) and
     existential definability of the computable index relation on $\mathbb{Z}^6$
     in \S7.2 (native $\mathbb{Z} \subset K$ only).
@@ -286,7 +292,7 @@ Theorem~\ref{thm:main} for every fixed totally real number field $K$:
   \]
   (with $B \in \mathcal{O}_F \setminus \{0\}$ produced by an existence
   argument) having $\mathbb{Z}{[\zeta_3]}$-rank \textbf{exactly $1$}, exact
-  torsion $E_B(F)_{\mathrm{tors}} = \{O, (0,0), (0,-B)\} \cong \mathbb{Z}/3\mathbb{Z}$,
+  torsion $E_B(F)_{\mathrm{tors}} = \allowbreak \{O, (0,0), (0,-B)\} \cong \mathbb{Z}/3\mathbb{Z}$,
   and a single-place valuation mark
   $(v_{\mathfrak{a}}(B), v_{\mathfrak{a}'}(B)) = (1, 0, \dots, 0)$ over a
   rational prime $p_*$ split completely in the normal closure $T$ of
@@ -335,8 +341,11 @@ Theorem~\ref{thm:main} for every fixed totally real number field $K$:
 \subsection{Scope and Boundary with Complex Fields}
 
 Sections~2--7 give the manuscript proof of Theorem~\ref{thm:main} relative
-to the cited inputs. The companion Lean development verifies selected
-lemmas. The construction of $D_K$ for arbitrary $K$ is a paper result.
+to the cited inputs. A companion Lean~4 development and reproducible
+computational examples are available at
+\url{https://github.com/jackryan225/hilberts-tenth-all-totally-real}; the
+Lean development verifies selected algebraic, local, and parameter-elimination
+lemmas, while the construction of $D_K$ for arbitrary $K$ is a paper result.
 
 \begin{remark}[Boundary with non-totally-real fields ($r_2 > 0$); not used in the proof]
 \label{rem:complex-boundary}
@@ -989,7 +998,7 @@ For part~(3), fix $\alpha \in \mathcal{H}$ and put $L_0 := D_0\delta$, $\Pi_\alp
 
 At each $\ell = \ell_{\alpha, \theta}$ and each $\mathfrak{P} \mid \ell$, the passing group $i$ has $v_{\mathfrak{P}}(y_{ij}) \ge 1$ for all $j$, so $D/(D + y_{ij}^2) = (1 + y_{ij}^2/D)^{-1} \equiv 1 \pmod{\mathfrak{P}}$ (as $v_{\mathfrak{P}}(y_{ij}^2/D) \ge 1$), whence $W_i \equiv 1 \pmod{\mathfrak{P}}$; every other $1 - W_{i'}$ is $\mathfrak{P}$-integral by odd-valuation parity. Hence $Z = 1 \otimes Z_F$ with $Z_F \in \mathfrak{P}\mathcal{O}_{F,\mathfrak{P}}$ at every $\mathfrak{P} \mid \ell$, i.e., $Z_F \in \ell(\mathcal{O}_F \otimes_{\mathbb{Z}} \mathbb{Z}_{(\ell)})$. By scalar extension of the multiplication matrix, $u = N_{\mathcal{A}/K}(1 - Z) = N_{F/\mathbb{Q}}(1 - Z_F) \in \mathbb{Q}$, and reducing the multiplication matrix of $1 - Z_F$ on $\mathcal{O}_F \otimes_{\mathbb{Z}} \mathbb{Z}_{(\ell)}$ modulo $\ell$ gives $u \equiv 1 \pmod{\ell}$ (in particular $v_\ell(u) = 0$). Also $D + u^2 \ge D > 14 > 0$ is invertible.
 
-Finally, we check all hypotheses of Bhargava--Burungale~\cite[Lemma~2.2]{BB26} on $c = 2D/(D + u^2)^2 \in \mathbb{Q}$:
+Finally, we check all hypotheses of Bhargava--Burungale \cite[Lemma~2.2]{BB26} on $c = 2D/(D + u^2)^2 \in \mathbb{Q}$:
 \begin{itemize}
   \item $0 < c \le 2/D < 1/7 < 1$.
   \item At each $\ell = \ell_{\alpha, \theta}$: $v_\ell(D) = 1$ and $v_\ell(u) = 0$ give $v_\ell(c) = 1$.
@@ -1045,7 +1054,7 @@ both $\log_{\widehat{E}_B}$ and $\log_{\widehat{E}^\sigma}$ are
 $R$-equivariant homomorphisms on their respective formal subgroups. Let
 \[
   f_e(t) := t + \sum_{j=2}^e \frac{\omega_{j-1}}{j}\,t^j \in \mathbb{Q}[B][t],
-  \qquad
+  \quad
   f_e^\sigma(t) := t + \sum_{j=2}^e \frac{\sigma(\omega_{j-1})}{j}\,t^j
   \in \mathbb{Q}[\sigma(B)][t]
 \]
@@ -1139,8 +1148,8 @@ $\Lambda \times \Lambda$ as the disjunction of:
 
 \begin{theorem}[Existential definition of squaring on $\Lambda$]
 \label{thm:squaring}
-Assume Jaswal~\cite[Theorems~1.6 and~10.2]{Jas26} and
-Bhargava--Burungale~\cite[Lemma~2.2]{BB26}. For all $P_1 = [n_1]P_0$ and
+Assume Jaswal \cite[Theorems~1.6 and~10.2]{Jas26} and
+Bhargava--Burungale \cite[Lemma~2.2]{BB26}. For all $P_1 = [n_1]P_0$ and
 $P_2 = [n_2]P_0$ in $\Lambda$ ($n_1, n_2 \in R$),
 \[
   \operatorname{Sq}(P_1, P_2) \quad\Longleftrightarrow\quad n_2 = n_1^2.
