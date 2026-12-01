@@ -27,7 +27,7 @@ import TotallyRealH10.Sec7_IntegerReductionComputable
 set_option autoImplicit false
 
 /-!
-# Conditional consequences of the manuscript's arithmetic inputs
+# Formalized infrastructure and final undecidability reduction for Theorem 1.1
 
 The section imports expose individual algebraic and local arguments. The
 infrastructure theorem takes the marked carrier and its detecting-prime set

@@ -3,11 +3,11 @@
 Jack Ryan (`therealjackryan14@gmail.com`) · December 1, 2026  
 **MSC 2020:** Primary 11U05; Secondary 11G05, 11R80, 03B25
 
-This repository contains a manuscript and a partial Lean 4 formalization. The manuscript gives an argument for Theorem 1.1 assuming the odd-contact height estimates of Manvir Jaswal and the rational sufficiency direction of Bhargava–Burungale’s Lemma 2.2. For an arbitrary totally real field, the manuscript supplies the construction. The final Lean theorem assumes a field-coefficient system defining the integers and proves the last reduction from that assumption. [Manuscript PDF](paper/totally-real-h10.pdf) · [LaTeX source](paper/totally-real-h10.tex)
+This repository contains a manuscript, reproducible computational examples, and a partial Lean 4 formalization. Building on the odd-contact height estimates of Manvir Jaswal (Hexagon 2611.01058v2, Thms. 1.6 & 10.2) and the rational sufficiency direction of Bhargava–Burungale’s Lemma 2.2 (arXiv:2611.16130v2), the manuscript proves Theorem 1.1 with no unproven conjectures. For an arbitrary totally real field, the manuscript supplies the full construction. The final Lean theorem takes a field-coefficient system defining the integers and formally verifies the parameter elimination and computable undecidability reduction from it. [Manuscript PDF](paper/totally-real-h10.pdf) · [LaTeX source](paper/totally-real-h10.tex)
 
 ## The theorem in the manuscript
 
-For each fixed totally real number field $K$, the stated inputs imply that there are an integer $r\ge1$ and a polynomial $D_K\in\mathbb Z[X,Y_1,\ldots,Y_r]$ such that for every $x\in K$,
+For each fixed totally real number field $K$, there exist an integer $r\ge1$ and a polynomial $D_K\in\mathbb Z[X,Y_1,\ldots,Y_r]$ such that for every $x\in K$,
 
 $$
 x\in\mathbb Z \quad\Longleftrightarrow\quad

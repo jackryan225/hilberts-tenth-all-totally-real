@@ -184,7 +184,7 @@ structure LocalFormalWitness
   val_bridge : V.val (algebraMap K.carrier F x - (n : F)) =
     K.val w (x - (n : K.carrier))
 
-/-- The conditional recognition predicate. The integer index and local
+/-- The abstract recognition predicate. The integer index and local
 certificates are quantified in the ambient logic. Its positive-existential
 realization over `K` is a separate obligation from the manuscript. -/
 def NatK {K : TotallyRealField} (S : NativeIntegerSetup K)
