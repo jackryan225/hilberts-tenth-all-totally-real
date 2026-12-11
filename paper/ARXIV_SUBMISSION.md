@@ -20,7 +20,7 @@ Prepared 11 December 2026. Nothing has been submitted. Jack submits after review
 
 ## Comments field (suggested, edit as needed)
 
-> 40 pages. v1 posted 1 December 2026 as Hexagon 2612.00096v1 (doi:10.5281/zenodo.24714354). This version adds Corollary 1.3 (degree four, all unital subrings, via Bhargava-Burungale arXiv:2612.08971 Prop. 4.3), Theorem 1.4 and Section 8 (an alternative deduction from Bhargava-Burungale's height bound), a comparison with arXiv:2612.08971, and minor corrections. Lean 4 companion: https://github.com/jackryan225/hilberts-tenth-all-totally-real
+> 41 pages. v1 posted 1 December 2026 as Hexagon 2612.00096v1 (doi:10.5281/zenodo.24714354). This version adds Corollary 1.3 (degree four, all unital subrings, via Bhargava-Burungale arXiv:2612.08971 Prop. 4.3), Theorem 1.4 and Section 8 (an alternative deduction from Bhargava-Burungale's height bound), a comparison with arXiv:2612.08971, and minor corrections. Lean 4 companion: https://github.com/jackryan225/hilberts-tenth-all-totally-real
 
 ## Before uploading
 
@@ -28,7 +28,8 @@ Prepared 11 December 2026. Nothing has been submitted. Jack submits after review
 - [ ] Upload only `totally-real-h10.tex`, since the bibliography is inline (no `.bib` or `.bbl` needed). Do not upload the technical note in the same submission.
 - [ ] **Jaswal 30 November citation** `[Jas26c]`: the exact title is not recorded in the hub. Fill it in from the Zenodo record `10.5281/zenodo.24674014`. The current entry reads "preprint on totally real cubic fields and their Galois closures".
 - [ ] **Use of AI section:** consider naming the specific tools (as on the Hexagon record of v1) and the roles they played. The current text is accurate but generic.
-- [ ] **Lean status:** before submitting, check that the six modules named in §1.5 still build with no `sorry` and no custom axioms (`Sec2_SelmerLinearAlgebra`, `Sec4_TubeArithmetic`, `Sec5_BBGateCertificate`, `Sec6_ZinEisenstein`, `Sec7_NumeratorIdealNorm`, `Sec7_DegreeFourAndSubrings`). Add any module finished later only after it builds. `Sec5_MahlerLiftGenuine` and `External.lean` were still in progress on 11 December and are not claimed.
+- [ ] **Lean status (§1.5, checked 11 December 2026 on `formalization-dec2026`, Wave 4):** 51 modules (47 `TotallyRealH10` + 4 `EtaleNorm`), 19,545 lines, 991 theorems/lemmas, 3,114 kernel declarations. `lake build`: 8,976 jobs, exit 0, no errors, no `sorry`. `lake env lean Check/AxiomsSweep.lean`: 3,114 declarations checked, axioms used `{propext, Classical.choice, Quot.sound}`, 0 violations. `lake env leanchecker TotallyRealH10`: exit 0 (88 s); `EtaleNorm`, `NormBaseChange`, `LocalNorm`, `QuadraticComparison`: exit 0. Before submitting, re-run these three commands and update §1.5 if any number changes.
+- [ ] **Lean scope wording:** §1.5 says that `theorem_1_1_master` derives the Lean statement of Theorem 1.1 from `External.ExternalInputs` (frozen) and `ResidualClassicalGlue K` (rank-one CM basis of Theorem 2.3, premises of Theorems 6.2 and 7.1), and that the development does not by itself give a machine-checked proof. Keep this wording if the README or note changes.
 - [ ] Theorem 1.1 must not be called "conditional" anywhere (in the abstract, comments or listing). It is not.
 - [ ] Commit `paper/` (tex, pdf, this file, the technical note) on `formalization-dec2026` after review. The commit has not been made.
 
@@ -49,3 +50,4 @@ Prepared 11 December 2026. Nothing has been submitted. Jack submits after review
   - `K = Q` by descent.
 - Bibliography additions: `[BB26b]` arXiv:2612.08971, `[BB26c]` (BBph), `[Jas26c]`, `[KMMSY]`, `[KP27]` Koymans–Pagano JAMS, `[OAI26]` (conjugate-curve comparison, credited together with Sun as in BB-Q §1).
 - New sections: Lean status (honest scope), revision note, Use of AI.
+- Wave 4 Lean sync: §1.5 lists the pure-Mathlib modules, the `Wave3_*` derivations from `ExternalInputs`, `Wave4_FinalAssembly` (master theorems, Prop. 4.1 tube from `ExternalInputs` alone) and the axiom sweep / `leanchecker` results. The technical note's Lean paragraph matches (still 4 pages).

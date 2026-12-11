@@ -43,4 +43,5 @@ import TotallyRealH10.Wave3_CarrierAndFrobenius
 import TotallyRealH10.Wave3_FormalLogAndHeight
 import TotallyRealH10.Wave3_SquaringAndRecognition
 import TotallyRealH10.Wave3_TubeAndGate
+import TotallyRealH10.Wave4_FinalAssembly
 import TotallyRealH10.MainTheorem

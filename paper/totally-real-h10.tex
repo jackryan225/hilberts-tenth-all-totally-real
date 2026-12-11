@@ -437,40 +437,83 @@ companion Lean~4 development are available at
 \url{https://github.com/jackryan225/hilberts-tenth-all-totally-real}.
 
 \medskip\noindent\emph{What the Lean development does and does not verify.}
-It does \emph{not} prove Theorem~\ref{thm:main}, even conditionally on the
-imported theorems: its end-to-end theorem takes as a hypothesis a
-field-coefficient Diophantine definition of $\mathbb{Z}$ in $K$ (the content of
-\S\S2--7) and derives from it the single integer-coefficient polynomial $D_K$,
-the elimination of $K$-parameters for non-Galois $K$, and a computable
-reduction proving undecidability. The \S\S2--7 modules verify components; the
-height bounds, the prime-triple theorem, Chebotarev, Green--Tao, Daans's
-theorem and the arithmetic realization of the descent enter as explicit
-hypotheses or remain paper arguments. As of this revision the following
-modules, among others, compile against Mathlib with no \texttt{sorry} and no
-axioms beyond Lean's standard ones:
+The development consists of $51$ modules ($47$ in the library
+\texttt{TotallyRealH10}, $4$ in the determinant-norm library
+\texttt{EtaleNorm}; about $19{,}500$ lines). It compiles against Mathlib with
+no \texttt{sorry}, no \texttt{native\_decide} and no axioms beyond Lean's
+standard ones (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}). An automated sweep (\texttt{lean/\allowbreak Check/\allowbreak AxiomsSweep.lean})
+applies \texttt{Lean.collectAxioms} to each of the $3{,}114$ declarations of
+these modules and finds no other axiom, and the compiled library was
+re-checked by Lean's independent kernel checker \texttt{leanchecker}.
+
+The development does not by itself give a machine-checked proof of
+Theorem~\ref{thm:main}. Its final theorem,
+\texttt{Wave4\_FinalAssembly.\allowbreak theorem\_1\_1\_master}, derives the Lean statement
+of Theorem~\ref{thm:main} (the polynomial $D_K$ and the undecidability of
+Hilbert's tenth problem over $K$), and
+\texttt{theorem\_1\_1\_degree\_\allowbreak four\_subrings\_master} derives
+Corollary~\ref{cor:quartic}, for every totally real number field $K$ in
+Mathlib's sense, from exactly two hypotheses, each a Lean structure:
 \begin{itemize}
-  \item \texttt{Sec2\_SelmerLinearAlgebra}: the $\mathbb{F}_3$-linear algebra of
-  the Selmer comparison (Lemma~\ref{lem:selmer-comp}), the Kummer map
-  values and CM cube-class algebra of \S2.2, and Eisenstein polarization;
-  \item \texttt{Sec4\_TubeArithmetic}: the rational functions $x_q, g_q$ and
-  their contact discriminants, total positivity on $(1, 3/2)$, rational four
-  squares, the quaternion ramification arithmetic of \S\S4.1--4.2, and
-  Proposition~\ref{prop:height-pullback} over a genuine number field, with
-  Jaswal's estimate as an explicit hypothesis;
-  \item \texttt{Sec5\_BBGateCertificate}: the valuation analysis of
-  $c = 2D/(D + u^2)^2$ in Proposition~\ref{prop:common-shift}(3), i.e.\ every
-  hypothesis of~\cite[Lemma~2.2]{BB26} at a progression shift;
-  \item \texttt{Sec6\_ZinEisenstein}: the Pell argument showing that $\mathbb{Z}$
-  is positive-existentially definable in $\mathbb{Z}[\zeta_3]$
-  (Proposition~\ref{prop:denef-lipshitz});
-  \item \texttt{Sec7\_NumeratorIdealNorm}: the numerator-ideal norm $A(P')$ and
-  the one-input height bound of \S7.1, over genuine number fields;
-  \item \texttt{Sec7\_DegreeFourAndSubrings}: the reduction to total degree at
-  most four and~\cite[Proposition~4.3]{BBtr} (all unital subrings, integer
-  witnesses), giving Corollary~\ref{cor:quartic} from any native definition.
+  \item \texttt{External.ExternalInputs}, a frozen interface: the statements
+  used from the cited papers (DPRM and its corollary for $\mathbb{Z}$,
+  Green--Tao, \cite[Lemma~2.2]{BB26} in the converse direction, Daans's
+  Theorem~5.1 and Lemma~5.2, \cite[Proposition~3.1]{ABHS26}, and Jaswal's
+  Theorems~1.6 and~10.2 with Lemmas~3.1 and~10.3), and classical theorems
+  absent from Mathlib (Chebotarev density, primes in ray classes,
+  Mordell--Weil, N\'eron--Tate heights, the $3$-isogeny Kummer map, local
+  duality, cubic Hilbert reciprocity, and integrality of the formal
+  logarithm);
+  \item \texttt{ResidualClassicalGlue}~$K$: three steps of \S\S2--7 that are
+  not yet derived in Lean from \texttt{ExternalInputs}, stated for one marked
+  carrier $E_B/F$. They are the explicit $\mathbb{Z}$-basis
+  $P, [\zeta]P$ of $[3]E_B(F)$ in Theorem~\ref{thm:carrier}; the premises of
+  Theorem~\ref{thm:squaring} (a Diophantine presentation over $K$ of the
+  squaring test, its soundness away from the identity, and the common-shift
+  single tests); and the premises of Theorem~\ref{thm:nat-recognition} (the
+  local part of $\mathrm{Nat}_K$, Diophantine over $K$, with its
+  numerator-norm certificate and its completeness at every integer).
 \end{itemize}
-Other modules are under development and are not claimed here; the repository
-README records the current status.
+The following modules prove their results from Mathlib alone, with no
+hypothesis from either structure:
+\texttt{Sec2\_FieldSetup\allowbreak Genuine} (\S2.1: the prime $s$, the field
+$F = K(\sqrt{s}, \zeta_3)$ with $[F:K] = 4$, the involution $\sigma$ and the
+single-place mark by the Chinese remainder theorem);
+\texttt{Sec2\_Selmer\allowbreak LinearAlgebra} (the $\mathbb{F}_3$-linear algebra of
+Lemma~\ref{lem:selmer-comp}, the Kummer values and CM cube classes of \S2.2);
+\texttt{Sec4\_Quaternion\allowbreak Ramification} (the local symbol $(-1, b)_w = -1$ of
+\S\S4.1--4.2 at places of norm $p \equiv 3 \pmod 4$);
+\texttt{Sec4\_TubeArithmetic} (Jaswal's contact functions, positivity, four
+squares and Proposition~\ref{prop:height-pullback}, with Jaswal's estimate as
+an explicit hypothesis of that one statement);
+\texttt{Sec5\_BBGate\allowbreak Certificate} (every hypothesis of~\cite[Lemma~2.2]{BB26}
+for $c$ at a progression shift);
+\texttt{Sec5\_Mahler\allowbreak LiftGenuine} (the \'etale-algebra lifts of \S5.1 and a
+Mahler-measure height bound for arbitrary lifts, with coefficient~$1$ on
+$h(x)$ in place of the factor $[F:K]$ of Lemma~\ref{lem:mahler-lift});
+\texttt{Sec6\_ZinEisenstein} (Proposition~\ref{prop:denef-lipshitz});
+\texttt{Sec6\_Elliptic\allowbreak Diophantine} (the group law of $E_B$, the CM action and
+$[3]E_B(F)$ are Diophantine, restriction of scalars to $K$, and the
+interpretation of $(\mathbb{Z}, +, \cdot)$ from a CM basis and a Diophantine
+squaring relation); \texttt{Sec7\_Numerator\allowbreak IdealNorm} (the numerator-ideal norm
+$A(P')$, the one-input height bound and the squeeze of \S\S7.1--7.2); and
+\texttt{Sec7\_DegreeFour\allowbreak AndSubrings} (\cite[Proposition~4.3]{BBtr}).
+The modules \texttt{Wave3\_*} derive from \texttt{ExternalInputs}:
+Proposition~\ref{prop:height-pullback} on the Daans tube (in
+\texttt{Wave4\_FinalAssembly.\allowbreak prop\_4\_1\_tube\_\allowbreak unconditional}, whose only
+hypothesis is \texttt{ExternalInputs}); the common rational shift and
+the rational witnesses of~\cite[Lemma~2.2]{BB26} in
+Proposition~\ref{prop:common-shift}; Step~1 of Theorem~\ref{thm:carrier}, and
+$\operatorname{rank}_{\mathbb{Z}} E_B(F) = 2$ from the Selmer bound of
+Lemma~\ref{lem:selmer-comp} and Proposition~\ref{prop:ray-class} taken as a
+hypothesis; Proposition~\ref{prop:frob-primes} from a split-fibre input at
+$p_*$ and a Kummer--Chebotarev datum taken as hypotheses (the final theorem
+does not use this statement); the CM scaling of the canonical height and the
+height contradiction of Theorem~\ref{thm:squaring}; the formal-group depth
+estimates of Theorem~\ref{thm:nat-recognition}; and the transfer of every
+recursively enumerable relation to the interpreted copy of $\mathbb{Z}$. The
+repository README records the current status.
 
 \begin{remark}[Fields with complex embeddings]\label{rem:complex-boundary}
 Parts of the algebraic framework of this paper (the marked rank-one carrier,

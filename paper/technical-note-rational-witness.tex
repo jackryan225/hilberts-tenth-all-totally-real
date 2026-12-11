@@ -368,26 +368,24 @@ Other number fields & not treated & Thm.~B; Cor.~1.4 under $abc$ \\
 \end{center}
 
 \noindent\textbf{Lean~4 companion}
-(\url{https://github.com/jackryan225/hilberts-tenth-all-totally-real}). The
-development does not prove the main theorem; its end-to-end statement takes a
-field-coefficient definition of $\Z$ in $K$ as a hypothesis and derives the
-integer polynomial, non-Galois parameter elimination and undecidability.
-Height bounds, ABHS, Chebotarev, Green--Tao and Daans enter as explicit
-hypotheses or remain on paper. The following modules compile against Mathlib
-with no \texttt{sorry} and no axioms beyond Lean's standard ones:
-\texttt{Sec2\_SelmerLinearAlgebra} ($\mathbb{F}_3$-linear algebra of the Selmer
-comparison, Kummer values, CM cube classes);
-\texttt{Sec4\_TubeArithmetic} (Jaswal's contact functions, positivity,
-quaternion ramification, R.4.1 with the height estimate as a hypothesis);
-\texttt{Sec5\_BBGateCertificate} (every hypothesis of~\cite[Lemma~2.2]{BBQ} for
-$c$ at a progression shift);
-\texttt{Sec6\_ZinEisenstein} ($\Z$ positive-existential in $\Z[\zeta_3]$ via
-Pell); \texttt{Sec7\_NumeratorIdealNorm} (numerator-ideal norm and the
-one-input height bound); and \texttt{Sec7\_DegreeFourAndSubrings}, which
-formalizes~\cite[Proposition~4.3]{BBtr}: a native definition of $\Z$ in a
-number field with a real embedding yields one of degree at most four valid
-over every unital subring, with integer witnesses. Other modules are in
-progress and are not claimed.
+(\url{https://github.com/jackryan225/hilberts-tenth-all-totally-real}). Its
+$51$ modules compile against Mathlib with no \texttt{sorry}, no
+\texttt{native\_decide} and no axioms beyond Lean's standard ones, as an axiom
+sweep of all $3{,}114$ declarations and the kernel checker
+\texttt{leanchecker} confirm. It does not by itself verify the main theorem:
+\texttt{theorem\_1\_1\_master} derives R.1.1, and its degree-four,
+all-subrings form, from two explicit hypotheses. These are
+\texttt{ExternalInputs} (the cited theorems, among them \cite{GT},
+\cite[Lemma~2.2]{BBQ}, \cite{Daa}, \cite{ABHS} and \cite{Jas}, and classical
+theorems absent from Mathlib such as Chebotarev, Mordell--Weil and
+N\'eron--Tate heights) and \texttt{ResidualClassicalGlue} (the rank-one CM
+basis of R.2.3 and the premises of R.6.2 and R.7.1). Mathlib alone proves,
+among others, the field setup $F = K(\sqrt{s}, \zeta_3)$, the local symbol
+$(-1, b)_w = -1$, every hypothesis of~\cite[Lemma~2.2]{BBQ} for $c$ at a
+progression shift, $\Z$ positive-existential in $\Z[\zeta_3]$, the
+Diophantine group law of $E_B$, the numerator-ideal norm bound
+and~\cite[Proposition~4.3]{BBtr}; from \texttt{ExternalInputs} alone it
+derives R.4.1 on the Daans tube.
 
 \medskip\noindent\textbf{Provenance.} This note and~\cite{Rya} were written
 with substantial assistance from AI systems; the author takes responsibility
