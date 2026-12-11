@@ -1,0 +1,425 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\Nm}{\operatorname{N}}
+
+\title{A rational-witness route to Hilbert's tenth problem over totally real fields}
+\author{Jack Ryan}
+\date{11 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+This note isolates the part of~\cite{Rya} (Hexagon \texttt{2612.00096v1},
+1~December 2026) that differs from Bhargava--Burungale~\cite{BBtr}
+(\texttt{arXiv:2612.08971}). From a height bound for parameters with
+prescribed contacts, \cite{Rya} defines $\Z$ in a totally real field $K$ with
+every completeness witness that enters an analytic or combinatorial input
+lying in $\Q$. Section~1 states the resulting criterion and its inputs; \S\S2--3
+give the two devices it rests on; \S4 proves that the height bound
+of~\cite[Proposition~2.1]{BBtr} can replace the one~\cite{Rya} imports from
+Jaswal~\cite{Jas}; \S5 gives a dictionary and the status of the Lean~4
+companion. Numbering ``R.$n$'' refers to~\cite{Rya}.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Setting.} $K$ is totally real of degree $d$;
+$F = K(\sqrt{s}, \zeta_3)$ with $s \equiv 5 \bmod 12$ a prime unramified in
+$K$, so $[F:K] = 4$ and $m := [F:\Q] = 4d$; $\sigma \in \operatorname{Aut}(F/K(\zeta_3))$
+negates $\sqrt{s}$; $T$ is the normal closure of $F(\zeta_8)/\Q$. The carrier
+is $E_B : y(y + B) = x^3$ over $F$, of $\Z[\zeta_3]$-rank one (R.2.3), and
+$r_B := \sigma(B)/B$. We write $\cA := K \otimes_\Q F$, with $K$-structure from
+the left factor and multiplication map $\pi : \cA \to F$. A \emph{lift} of
+$y \in F$ is any $Y \in \cA$ with $\pi(Y) = y$; the \emph{distinguished lift}
+is $1 \otimes y$. For a finite $\Theta \subset \Q$ put
+$G(X) := \prod_{\theta \in \Theta}(X - \theta)$ and, for a finite set $S$ of
+places of $K$ (always full fibres over a set $S_{\mathrm{rat}}$ of rational
+primes), $M_S(T) := \prod Nw$ over $w \notin S$ with $v_w(G(T))$ positive and
+odd.
+
+\section{The criterion and its inputs}
+
+\noindent\textbf{Hypothesis (Ht).} There are a finite $\Theta \subset \Q$ with
+$0 \in \Theta$ and $|\Theta| \ge 2$ even, a finite Galois $H/K$, $\kappa > 0$ and a finite set $S_0$ of
+rational primes such that for every finite $S_{\mathrm{rat}} \supseteq S_0$
+there are a Diophantine set $\mathcal{T} \subseteq K$ and constants
+$C, T_0 > 0$, $b \ge 1$ with:
+\begin{enumerate}
+\item[(a)] $h(T) \le C\, M_S(T)^\kappa$ for all $T \in \mathcal{T}$ with
+$G(T) \ne 0$ such that every place counted in $M_S(T)$ splits completely in $H$;
+\item[(b)] every rational $T > T_0$ with $v_p(T) \le -b$ for all
+$p \in S_{\mathrm{rat}}$ lies in $\mathcal{T}$.
+\end{enumerate}
+
+\begin{theorem}[Rational-witness criterion]\label{thm:R}
+If $K$ is totally real and satisfies \textup{(Ht)}, then $\Z$ is Diophantine
+in $K$. The deduction uses only: Alp\"oge--Bhargava--Ho--Shnidman's prime
+triples~\cite[Proposition~3.1]{ABHS}, Fisher and Schaefer's local Kummer
+theory, class field theory and Chebotarev, Green--Tao over
+$\Q$~\cite[Theorem~1.2]{GT}, Lagrange's four-square theorem, Daans's
+definition of semilocal rings~\cite{Daa}, the rational criterion
+\cite[Lemma~2.2]{BBQ} (sufficiency direction), and DPRM. It does not use
+constellations of prime elements in $\cO_K$~\cite{KMMSY}, Siegel's four-square
+theorem, or the predicate of~\cite[Theorem~A]{BBph}.
+\end{theorem}
+
+The proof is R.\S\S2--7 with the modifications of \S4 (where $H$ is
+nontrivial, choosing $D_0$ divisible by $14 \prod_{p \in S_{\mathrm{rat}}} p^{\max(b,2)}$
+so $v_2(c) \ge 3$ holds even if $|\Theta|=2$ and $b=1$, and using $|\Theta|m$
+gate groups in R.\S6.1). Two instances: \emph{(i)} $H = K$, $|\Theta| = 8$, $\mathcal{T}$
+the $q$-adic tube of R.\S4 and~(a) from Jaswal~\cite[Theorems~1.6
+and~10.2]{Jas} via the pullback R.4.1; this is R.1.1. \emph{(ii)}
+$H \ni \sqrt{-1}$, $|\Theta| = 6$, $\mathcal{T}$ the deep-pole set of \S4
+and~(a) from~\cite[Proposition~2.1]{BBtr}; this is Theorem~\ref{thm:F}.
+Theorem~\ref{thm:R} is the rational-mark analogue, for totally real $K$, of
+\cite[Theorem~B]{BBtr}; the difference is in the list of inputs, not in the
+strength of the conclusion. In~\cite{BBtr} the shifts lie in $K$, which is what
+calls for~\cite{KMMSY}, Siegel and~\cite{BBph}. Here the shift, the offsets,
+the gate norm $u$, the parameter $c$ and the quartic witnesses
+$\mathsf{s}, \mathsf{t}, \mathsf{z}$ are all rational. The curve points and
+their lifts are of course not rational.
+
+\section{The gated determinant norm}
+
+For $D \in K^\times$ and groups $(y_{ij})$ in $F$ with arbitrary lifts
+$Y_{ij} \in \cA$, put
+\[
+W_i = \prod_j \frac{D}{D + Y_{ij}^2},\qquad Z = \prod_i (1 - W_i),\qquad
+u = \Nm_{\cA/K}(1 - Z),\qquad c = \frac{2D}{(D + u^2)^2},
+\]
+and let $\Phi(c)$ be: $\exists\, \mathsf{s}, \mathsf{t}, \mathsf{z} \in K$,
+$(1 - c)(\mathsf{s}^4 - c^2)(\mathsf{t}^4 - c^2) = \mathsf{z}^2$ (the quartic
+of~\cite[(2.1)]{BBQ}). Here $\Nm_{\cA/K} = \det$ of multiplication on the
+$K$-space $\cA$.
+
+\begin{lemma}[R.5.2]\label{lem:gate}
+Let $w$ be a finite place of $K$ above a prime unramified in $F$, with
+$A := v_w(D) > 0$ odd. If $\Phi(c)$ holds, then at every component $J$ of
+$\cA \otimes_K K_w$ (in particular at every place $\fP \mid w$ of $F$) some
+group $i$ has $v_J(Y_{ij}) \ge 1$ for all $j$. If $D \in \Q$, then on
+distinguished lifts $u = \Nm_{F/\Q}(1 - Z_F) \in \Q$, where
+$Z_F := \pi(Z)$.
+\end{lemma}
+
+\begin{proof}
+Each $J$ is unramified over $K_w$, so $v_J(D) = A$ is odd and
+$v_J\bigl(D/(D + Y^2)\bigr) = \max(0, A - 2v_J(Y)) \ge 0$ for every $Y$
+(if $Y_J = 0$ the gate equals $1$). So all $W_i, Z, 1 - Z$ are integral in
+every $J$. If in some $J_0$ every group has an entry with $v_{J_0}(Y_{ij}) \le 0$,
+then $v_{J_0}(W_i) \ge A$ for all $i$, so $Z \equiv 1 \bmod \varpi_w^A$ in
+$J_0$ and $\Nm_{J_0/K_w}((1 - Z)_{J_0}) \in \varpi_w^{A[J_0:K_w]}\cO_{K_w}$.
+Since $u = \prod_J \Nm_{J/K_w}((1 - Z)_J)$ and the other factors are integral,
+$v_w(u) \ge A$ (also if $u = 0$). Then $v_w(D + u^2) = A$, $v_w(c) = -A$ is odd,
+$v_w(1 - c) = -A$, and $\mathsf{s}^4 - c^2$ has valuation
+$\min(4v_w(\mathsf{s}), -2A)$, which is even and finite because
+$4v_w(\mathsf{s}) \not\equiv -2A \bmod 4$ (likewise for $\mathsf{t}$). The left
+side of $\Phi$ is therefore nonzero of odd valuation, so it is not a square.
+For the last claim: if $D \in \Q$ then $D + (1 \otimes y)^2 = 1 \otimes (D + y^2)$,
+so $Z = 1 \otimes Z_F$ and $\operatorname{mult}_{1 \otimes (1 - Z_F)}$ is the
+base change to $K$ of the $\Q$-matrix of $1 - Z_F$ on $F$.
+\end{proof}
+
+\noindent\textbf{Why not $1 - \Nm(Z)$ (R.5.3).} If $d > 1$ then
+$\cA = F \times \cA'$ with $\cA' \ne 0$. For one input $y = 1$, the lift
+$Y = (1, 0)$ gives $Z = (1/(D + 1), 0)$, so $1 - \Nm_{\cA/K}(Z) = 1$ and the
+test would accept at a progression shift although $v_\fP(y) = 0$ everywhere;
+whereas $\Nm_{\cA/K}(1 - Z) = (D/(D + 1))^4$ has $v_w \ge A$ and is rejected.
+This concerns only arbitrary lifts in $K \otimes_\Q F$; the use of $1 - \Nm(Z)$
+in~\cite{BBQ} over $\Q$ involves no such lifts.
+
+\noindent\textbf{Dictionary with~\cite[Lemma~A.3]{BBtr}.} There one forms
+$G(Y, T) = \Nm_{F/\Q}(1 + a(Y)a(T))$, $a(Y) = \sum_j \omega_j Y_j$, ``before
+specialization'', and specializes $Y$ to an arbitrary $y \in F^n$; the
+$u_\sigma = \sum_j \sigma(\omega_j) y_j$ ``need not be conjugates of $u$, but
+$u_1 = u$''. Writing $U := \sum_j y_j \otimes \omega_j \in F \otimes_\Q F$
+(left $F$-structure), $U$ is an arbitrary lift of $u$ along multiplication,
+its components in $F^{\mathrm{gal}} \otimes_\Q F \cong \prod_\sigma F^{\mathrm{gal}}$
+are the $u_\sigma$, and $y \in \Q^n$ is exactly $U = 1 \otimes u$. So:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \cite[Lemma~A.3]{BBtr} & Lemma~\ref{lem:gate} (R.\S5) \\
+\midrule
+base field, algebra & $F$, \ $F \otimes_\Q F$ & $K$, \ $K \otimes_\Q F$ \\
+quantity tested & coefficients of $\Nm(1 + U \cdot a(T))$ in $\Phi_{\mathrm{BBph}}$ & $c(\Nm_{\cA/K}(1 - Z))$ in $\Phi_{\mathrm{BBQ}}$ \\
+soundness, every lift & ordered valuations of the $u_\sigma$ & gate integrality and valuation parity \\
+completeness & $1 \otimes u$ ($y \in \Z^n$) & $1 \otimes y$ (rational $u$, $c$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The full-fibre mark}
+
+Rational contact primes split in $F$, so the conjugate curves must be
+nontrivial cubic twists at \emph{every} place above them, not at one.
+Choose $p_*$ split completely in $T$ and a place $\mathfrak{a} \mid p_*$ of
+$F$, and impose $v_{\mathfrak{a}}(B) = 1$, $v_{\mathfrak{a}'}(B) = 0$ for the
+other $\mathfrak{a}' \mid p_*$. In R.\S2 this is one CRT condition in the
+ray-class step, preserved because every later twist is $\equiv 1$ modulo the
+modulus.
+
+\begin{proposition}[R.3.1]\label{prop:mark}
+The primes $\ell$ that split completely in $T$ and have $r_B \notin
+(F_\fP^\times)^3$ at every $\fP \mid \ell$ contain a set of natural density
+$(2/3)^{m/2}/[T:\Q] = (2/3)^{2d}/[T:\Q]$.
+\end{proposition}
+
+\begin{proof}
+Fix $\mathfrak{Q} \mid p_*$ in $T$; $\eta \mapsto \eta^{-1}(\mathfrak{Q})$
+is a bijection from embeddings $F \hookrightarrow T$ to places of $F$ above
+$p_*$, with $T_\mathfrak{Q} = \Q_{p_*}$. Choosing $\mathfrak{Q}_\tau$ over
+$\tau(\mathfrak{a})$ gives $v_{\mathfrak{Q}_\tau}(\eta(B)) = \delta_{\eta\tau}$.
+As $[\tau\sigma(r_B)] = -[\tau(r_B)]$, one $\tau$ from each pair
+$\{\tau, \tau\sigma\}$ gives valuation matrix $-I_{m/2}$, so the
+$[\tau(r_B)]$ span an $m/2$-dimensional subspace of $T^\times/T^{\times 3}$.
+Let $M := T(\sqrt[3]{\tau(r_B)} : \tau)$, Galois over $\Q$ with
+$\operatorname{Gal}(M/T) \cong \mathbb{F}_3^{m/2}$. The $2^{m/2}$ elements
+nontrivial on every radical form a subset stable under
+$\operatorname{Gal}(M/\Q)$ (which permutes the pairs and acts on $\mu_3$ by
+$\pm 1$). Chebotarev gives the density, and for such $\ell$ each
+$\tau : F_{\tau^{-1}(\mathfrak{Q})} \cong T_\mathfrak{Q} = \Q_\ell$ shows
+$r_B$ is a noncube at all $m$ places.
+\end{proof}
+
+\section{The height bound of \texorpdfstring{\cite{BBtr}}{[BBtr]} as input}
+
+\begin{theorem}\label{thm:F}
+Let $K$ be totally real with $d \ge 2$. Then \textup{(Ht)} holds with the data
+of~\cite[Proposition~2.1]{BBtr}. Hence $\Z$ is Diophantine in $K$ using only
+\cite[Proposition~2.1]{BBtr} and the inputs listed in Theorem~\ref{thm:R}; by
+descent from $\Q(\sqrt{2})$ the same holds for $K = \Q$.
+\end{theorem}
+
+\noindent\textbf{Imported bound.} By~\cite[Definitions~1.2--1.3,
+Proposition~2.1]{BBtr} there are five rational marks $\Theta_{\mathrm{BB}} \ni 0$,
+a finite Galois $H/K$ with $\sqrt{-1} \in H$, a finite set $S_{\mathrm{BB}}$ of
+places, pole bounds $b_v$ on $S_{\mathrm p} \subseteq S_{\mathrm{BB}}$, and
+$C_{\mathrm{BB}}$ with $h(T) \le C_{\mathrm{BB}} D(T)^{24}$ for admissible $T$:
+$T \gg 0$, $v(T) \le -b_v$ on $S_{\mathrm p}$, and every \emph{contact} $v$
+(i.e.\ $v \notin S_{\mathrm{BB}}$, $v(T - \theta)$ odd $> 0$ for some
+$\theta \in \Theta_{\mathrm{BB}}$) splits completely in $H$; $D(T)$ is the
+product of the norms of the contacts. Put $\Theta := \Theta_{\mathrm{BB}} \cup
+\{\theta_6\}$ with $\theta_6 \in \Q \setminus \Theta_{\mathrm{BB}}$, so
+$\deg G = 6$.
+
+\noindent\textbf{The entry $f(y)$.} Let $H'$ be the Galois closure of
+$H/\Q$, $\theta_H$ an integral primitive element of $H'$, $f \in \Z[X]$ its
+monic minimal polynomial, $S_f$ the primes dividing $\operatorname{disc} f$.
+
+\begin{lemma}\label{lem:f}
+\textup{(a)} If $w \nmid S_f$ is a finite place of $K$, $y \in K$ and
+$v_w(f(y)) \ge 1$, then $w$ splits completely in $H$. \textup{(b)} If
+$\ell \notin S_f$ splits completely in $H'$, then $f$ has a root mod $\ell$.
+\end{lemma}
+
+\begin{proof}
+(a) $f$ monic gives $v_w(y) \ge 0$; $\bar y$ is a simple root of $\bar f$, so
+Hensel gives a root in $K_w$, hence $H' \hookrightarrow K_w$ and, $H'$ being
+normal, $H'K_w = K_w$. So $w$ splits completely in the Galois extension
+$H'K = H' \supseteq H$ of $K$. (b) Dedekind--Kummer, since
+$\ell \nmid [\cO_{H'} : \Z[\theta_H]]$.
+\end{proof}
+
+\noindent\textbf{Modified prime set.} Let $T' := TH'$ and choose $p_*$ split
+completely in $T'$ (R.2.3 needs only splitting in $T$). The proof of
+Proposition~\ref{prop:mark} with $T'$ in place of $T$ gives a set $\cP'$ of
+density $(2/3)^{2d}/[T':\Q]$ of primes split completely in $T'$ (so in $F$,
+in $H'$, and $\equiv 1 \bmod 24$) at which $r_B$ is a noncube at every place:
+places of $T'$ above the $\mathfrak{Q}_\tau$ restrict to $v_{\mathfrak{Q}_\tau}$
+because $p_*$ is unramified in $T'$, so the matrix is still $-I_{m/2}$.
+(If $p_*$ were split only in $T$, ramification of index $3$ in $T'/T$ could
+break this.)
+
+\noindent\textbf{Deep-pole set and test.} Given $S_{\mathrm{rat}}$ containing
+$S_0 :=$ $\{2, 3, 7\}$, the primes below $S_{\mathrm{BB}}$, those at which some
+nonzero $\theta \in \Theta$ or some difference $\theta - \theta'$ ($\theta \ne \theta'$) is a nonunit, those ramified in $T'$, and
+$S_f$, fix $b \ge 2$ with $b \ge b_v$ and $b > -v_p(\theta)$ for all
+$\theta \in \Theta$, $p \in S_{\mathrm{rat}}$. Let $\mathcal{T}$ be the set of
+$T \in K$ with (P1) $T$ a nonzero sum of four squares, (P2)
+$1/(p^bT) \in \bigcap_{w \mid p}\cO_{K,w}$ for each $p \in S_{\mathrm{rat}}$, and (P3) $G(T) \ne 0$
+(Diophantine by Daans~\cite[Theorem~5.1, Lemma~5.2]{Daa}, with two quaternion
+algebras over $K$ split at the real places whose common finite ramification
+is the fibre over $p$, as in R.\S7.2; witnesses need not be rational). (P2)
+gives $v_w(T) \le -b\,e_w < v_w(\theta)$ for $w \mid p$, so $T$ has no contact
+at any place of $S$; this is the device of~\cite[\S3.3]{BBtr}.
+$\operatorname{Test}^H(T; (y_{ij}))$ is R.(5) with $\mathcal{T}$ as tube,
+$D := 14G(T)$, and one more variable $y \in K$ whose value $f(y)$ is appended
+to \emph{every} group (lifts arbitrary).
+
+\begin{proposition}[Soundness, giving (Ht)(a)]\label{prop:Fsound}
+If $\operatorname{Test}^H(T; (y_{ij}))$ holds, then Lemma~\ref{lem:gate} holds
+at every $w$ counted in $M_S(T)$, each such $w$ splits completely in $H$, $T$
+is admissible, and $h(T) \le C_{\mathrm{BB}}\, M_S(T)^{24}$.
+\end{proposition}
+
+\begin{proof}
+$w \notin S$ is unramified in $T' \supseteq F$ and $v_w(D) = v_w(G(T))$ is odd
+($2, 7 \in S_{\mathrm{rat}}$), so Lemma~\ref{lem:gate} applies to the enlarged
+groups; at $\fP \mid w$ the passing group contains $f(y)$, so
+$v_w(f(y)) = v_\fP(f(y)) \ge 1$ and Lemma~\ref{lem:f}(a) applies. Admissibility:
+$T \gg 0$ by (P1); poles on $S_{\mathrm p}$ by (P2). If $v$ is a contact for
+$\theta \in \Theta_{\mathrm{BB}}$, then $v \notin S$ by (P2); outside $S$ the
+marks are integral with distinct reductions, so $v(G(T)) = v(T - \theta)$ is
+odd and positive, $v$ is counted in $M_S(T)$, and $v$ splits in $H$. The same
+argument gives $D(T) \le M_S(T)$.
+\end{proof}
+
+\begin{proposition}[Completeness at rational shifts, giving (Ht)(b)]\label{prop:Fcomp}
+Let $\mathcal{H} \subset \Q$ be finite, $0 \in \mathcal{H}$. There are
+$D_0, \delta \ge 1$ and $\xi_0 \in \Q$ such that for each $\alpha \in \mathcal{H}$
+and $T_\alpha := \xi_0 + \alpha$: $T_\alpha \in \mathcal{T}$;
+$T_\alpha - \theta = \ell_{\alpha,\theta}/(D_0\delta)$ with six distinct primes
+$\ell_{\alpha,\theta} \in \cP'$ exceeding $\max(D_0, \delta)$; and if at each
+$\ell_{\alpha,\theta}$ and each $\fP \mid \ell_{\alpha,\theta}$ some group lies
+in $\fP$, then $\operatorname{Test}^H(T_\alpha; (y_{ij}))$ holds with the lifts
+$1 \otimes y_{ij}$, $y \in \Z$, and $u, c, \mathsf{s}, \mathsf{t}, \mathsf{z} \in \Q$.
+\end{proposition}
+
+\begin{proof}
+Take $D_0$ divisible by $14\prod_{p \in S_{\mathrm{rat}}} p^b$ and by the
+denominators of $\Theta \cup \mathcal{H}$; $H_0 := \max|D_0(\alpha - \theta)|$,
+$J_0 := H_0 + D_0$. Green--Tao in $\cP' \setminus \{\ell \le D_0\}$ gives
+$b', \delta$ with $b' + \delta j \in \cP'$, $> D_0$, for $0 \le j \le J_0 + H_0$;
+put $\xi_0 := (b' + \delta J_0)/(D_0\delta)$ and
+$\ell_{\alpha,\theta} := b' + \delta(J_0 + D_0(\alpha - \theta))$. Then
+$T_\alpha - \theta \ge 1$, $T_\alpha > 0$ is a sum of four rational squares,
+and $v_p(T_\alpha) = -v_p(D_0\delta) \le -b$ for $p \in S_{\mathrm{rat}}$ (as
+$p \le D_0 < \ell_{\alpha,0}$), so $T_\alpha \in \mathcal{T}$; enlarging $J_0$
+gives $T_\alpha > T_0$ for any prescribed $T_0$. By Lemma~\ref{lem:f}(b) and CRT
+over $\Z$ choose $y \in \Z$ with $\ell_{\alpha,\theta} \mid f(y)$ for all six
+$\theta$; the entry $f(y)$ then joins the passing group at every
+$\fP \mid \ell_{\alpha,\theta}$, and $1 \otimes f(y) = f(y) \otimes 1$. With
+$L_0 := D_0\delta$, $\Pi := \prod_\theta \ell_{\alpha,\theta}$ and
+$D = 14\Pi/L_0^6 > 14$: all gate inputs are $1 \otimes x$, so
+$u = \Nm_{F/\Q}(1 - Z_F) \in \Q$ (Lemma~\ref{lem:gate}); at each $\ell = \ell_{\alpha,\theta}$
+every $\fP \mid \ell$ has a passing group, so $Z_F \in \ell(\cO_F \otimes \Z_{(\ell)})$ and
+$u \equiv 1 \bmod \ell$. For $c = 2D/(D + u^2)^2$, with $a_p := v_p(L_0)$
+($a_2, a_7 \ge 2$): $v_\ell(c) = 1$; $v_2(c) \in \{6a_2\} \cup [2 + 6a_2, \infty)$
+is even; $v_7(c) \in \{6a_7 - 1\} \cup [1 + 6a_7, \infty)$ is odd (equality
+$2v_p(u) = v_p(D)$ is excluded by parity); $v_p(c)$ is even elsewhere. So
+$0 < c \le 2/D < 1/7$, the reduced denominator is a square, $v_2(c) \ge 3$,
+and $\operatorname{sqf}(c) = 7\Pi \equiv 7 \bmod 8$ since every
+$\ell \equiv 1 \bmod 8$; \cite[Lemma~2.2]{BBQ} gives rational
+$\mathsf{s}, \mathsf{t}, \mathsf{z}$.
+\end{proof}
+
+\noindent\emph{Why $f \in \Z[X]$ and $y \in \Z$.} For $f(y) \in K \setminus \Q$
+the lift $f(y) \otimes 1$ makes $u \notin \Q$ in general (one input gives
+$u = (D/(D + f(y)^2))^{4d}$). With $y \in \Z$ the two lifts coincide and no
+$K$-parameters enter $f$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+Fix, in order: the data of~\cite[Proposition~2.1]{BBtr}; $H', f, S_f$;
+$s, F, T'$; $p_*$; $B$ (R.2.3); $\cP'$; $e := 24d$; $S_{\mathrm{rat}}$ (R's
+list: $S_0$, primes $\le e + 1$, primes supporting $B$ and its conjugates, and
+$p_0$ split in $T'$); $b$; then $C_1, M_0$ (R.\S6) and $C_2, t_0$ (R.\S7).
+Propositions~\ref{prop:Fsound} and~\ref{prop:Fcomp} are exactly what R.\S\S6--7
+use from R.4.1, R.5.2 and R.5.4: soundness needs $h(T) \le C M_S(T)^\kappa$ at
+the shifts and the gate conclusion at the counted places; completeness needs
+rational shifts and offsets, distinguished lifts and rational
+$u, c, \mathsf{s}, \mathsf{t}, \mathsf{z}$. The $\sqrt{3}$ case split of R.\S4
+disappears. For $K = \Q$: if $D(X, \mathbf{Y})$ defines $\Z$ in $\Q(\sqrt{2})$,
+write $Y_i = a_i + b_i\sqrt{2}$ and $D = P_1 + \sqrt{2}P_2$ with
+$P_1, P_2 \in \Z[X, \mathbf{A}, \mathbf{B}]$; then for $x \in \Q$,
+$x \in \Z \iff \exists\, \mathbf{a}, \mathbf{b} \in \Q^n:\ P_1^2 + P_2^2 = 0$.
+\end{proof}
+
+\section{Dictionary and formal status}
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.33\linewidth}p{0.33\linewidth}@{}}
+\toprule
+Step & Ryan~\cite{Rya} (Dec.~1) & Bhargava--Burungale~\cite{BBtr} (Dec.~5) \\
+\midrule
+Carrier & $y(y + B) = x^3$ over $K(\sqrt{s}, \zeta_3)$; R.2.1--2.3 & $y^2 = x^3 + a^2$, $a = B/2$, over $K(\zeta_3, \sqrt{p})$; Lem.~3.3, A.1--A.2 \\
+Terminal step & ABHS Prop.~3.1, vectors $(1,1,1),(1,2,0)$ & ABHS Prop.~3.1, vectors $(1,1,1),(1,0,2)$ \\
+Mark & $(1,0,\dots,0)$ on the whole $p_*$-fibre & one place $w_*$ \\
+Twist primes & rational, all places (R.3.1) & one place of $M$ (Lem.~3.8) \\
+Cubic-twist identity & R.\S6.2, $a + b = 3$ & (3.4), $c + d' = 3$ \\
+Odd-place predicate & gated norm on $K \otimes F$ (R.5.2) & Lem.~3.10 via Lem.~A.3, \cite[Thm.~A]{BBph} \\
+Prime supply & Green--Tao in $\Z$ (R.5.4) & constellations in $\cO_K$~\cite{KMMSY} (Lem.~3.9) \\
+Positivity & Lagrange & Siegel \\
+Height & Jaswal, pulled back (R.4.1); or Thm.~\ref{thm:F} & Prop.~2.1, $\kappa = 24$ \\
+Integer recognition & all places over $p_0$ (R.7.1) & one place (Prop.~4.2) \\
+Degree $\le 4$, subrings & via~\cite[Prop.~4.3]{BBtr} & Prop.~4.3, Cor.~1.1 \\
+Other number fields & not treated & Thm.~B; Cor.~1.4 under $abc$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Lean~4 companion}
+(\url{https://github.com/jackryan225/hilberts-tenth-all-totally-real}). The
+development does not prove the main theorem; its end-to-end statement takes a
+field-coefficient definition of $\Z$ in $K$ as a hypothesis and derives the
+integer polynomial, non-Galois parameter elimination and undecidability.
+Height bounds, ABHS, Chebotarev, Green--Tao and Daans enter as explicit
+hypotheses or remain on paper. The following modules compile against Mathlib
+with no \texttt{sorry} and no axioms beyond Lean's standard ones:
+\texttt{Sec2\_SelmerLinearAlgebra} ($\mathbb{F}_3$-linear algebra of the Selmer
+comparison, Kummer values, CM cube classes);
+\texttt{Sec4\_TubeArithmetic} (Jaswal's contact functions, positivity,
+quaternion ramification, R.4.1 with the height estimate as a hypothesis);
+\texttt{Sec5\_BBGateCertificate} (every hypothesis of~\cite[Lemma~2.2]{BBQ} for
+$c$ at a progression shift);
+\texttt{Sec6\_ZinEisenstein} ($\Z$ positive-existential in $\Z[\zeta_3]$ via
+Pell); \texttt{Sec7\_NumeratorIdealNorm} (numerator-ideal norm and the
+one-input height bound); and \texttt{Sec7\_DegreeFourAndSubrings}, which
+formalizes~\cite[Proposition~4.3]{BBtr}: a native definition of $\Z$ in a
+number field with a real embedding yields one of degree at most four valid
+over every unital subring, with integer witnesses. Other modules are in
+progress and are not claimed.
+
+\medskip\noindent\textbf{Provenance.} This note and~\cite{Rya} were written
+with substantial assistance from AI systems; the author takes responsibility
+for the contents. Theorem~\ref{thm:F} was checked against the statements
+of~\cite{BBtr} and~\cite{BBQ}; neither the height proof of~\cite{BBtr} nor
+that of~\cite{Jas} is re-proved here.
+
+\begin{thebibliography}{KMMSY}\small
+\bibitem[ABHS]{ABHS} L.~Alp\"oge, M.~Bhargava, W.~Ho, A.~Shnidman,
+\emph{Rank stability in quadratic extensions and Hilbert's tenth problem for
+the ring of integers of a number field}, Invent. Math. \textbf{243} (2026),
+1129--1139.
+\bibitem[BBQ]{BBQ} M.~Bhargava, A.~Burungale, \emph{A Diophantine definition
+of $\Z$ in $\Q$}, arXiv:2611.16130v2.
+\bibitem[BBtr]{BBtr} M.~Bhargava, A.~Burungale, \emph{Hilbert's tenth problem
+over totally real number fields}, arXiv:2612.08971 (5 December 2026).
+\bibitem[BBph]{BBph} M.~Bhargava, A.~Burungale, \emph{Hilbert's tenth problem,
+Pheidas predicates and congruent number elliptic curves}, manuscript
+(November 2026), cited in~\cite{BBtr}.
+\bibitem[Daa]{Daa} N.~Daans, \emph{Universally defining finitely generated
+subrings of global fields}, Doc. Math. \textbf{26} (2021), 1851--1869;
+arXiv:1812.04372v5.
+\bibitem[GT]{GT} B.~Green, T.~Tao, \emph{The primes contain arbitrarily long
+arithmetic progressions}, Ann. of Math. \textbf{167} (2008), 481--547.
+\bibitem[Jas]{Jas} M.~Jaswal, \emph{Diophantine definitions of $\Z$ in totally
+real fields from rank-one elliptic curves}, Hexagon 2611.01058v2 (27 November
+2026).
+\bibitem[KMMSY]{KMMSY} W.~Kai, M.~Mimura, A.~Munemasa, S.~Seki, K.~Yoshino,
+\emph{Constellations in prime elements of number fields}, arXiv:2012.15669v2.
+\bibitem[Rya]{Rya} J.~Ryan, \emph{Diophantine definition of the integers in
+every fixed totally real number field}, Hexagon 2612.00096v1 (1 December
+2026), doi:10.5281/zenodo.24714354; revised 11 December 2026.
+\end{thebibliography}
+
+\end{document}

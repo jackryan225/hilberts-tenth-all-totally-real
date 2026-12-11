@@ -9,46 +9,43 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
 \title[Diophantine Definition of \texorpdfstring{$\mathbb{Z}$}{Z} in Totally Real Fields]{Diophantine Definition of the Integers in Every Fixed Totally Real Number Field}
 \author{Jack Ryan}
 \email{therealjackryan14@gmail.com}
-\date{December 1, 2026}
+\date{1 December 2026 (revised 11 December 2026)}
 \subjclass[2020]{Primary 11U05; Secondary 11G05, 11R80, 03D35}
 \keywords{Hilbert's tenth problem, totally real number fields, Diophantine definability, elliptic curves, complex multiplication, \'etale algebras}
 
 \begin{document}
 
 \begin{abstract}
-Let $K$ be a fixed totally real number field. Building on the odd-contact
-height estimates of Jaswal~\cite[Theorems~1.6 and~10.2]{Jas26} and the
-rational sufficiency criterion of Bhargava and Burungale~\cite[Lemma~2.2]{BB26},
-we prove that there exist an integer $r \ge 1$ and a polynomial
-$D_K \in \mathbb{Z}[X, Y_1, \dots, Y_r]$ such that, for every $x \in K$,
-\[
-  x \in \mathbb{Z} \quad\Longleftrightarrow\quad
-  \exists\,\mathbf{y} \in K^r,\quad D_K(x, \mathbf{y}) = 0.
-\]
-Consequently, Hilbert's tenth problem over $K$ for polynomials with integer
-coefficients is undecidable.
-
-The proof proceeds in three steps. First, a $3$-isogeny descent over
-$F = K(\sqrt{s}, \zeta_3)$ constructs a CM elliptic curve
-$E_B : y(y + B) = x^3$ of $\mathbb{Z}[\zeta_3]$-rank one and exact torsion
-$\mathbb{Z}/3\mathbb{Z}$ whose parameter $B \in \mathcal{O}_F \setminus \{0\}$
-has valuation one at a single place above a completely split prime and
-valuation zero at all other places above that prime; this single-place mark
-supplies a positive-density set of rational primes simultaneously detecting
-all conjugate cubic twists of $E_B$. Second, working in the \'etale $K$-algebra
-$\mathcal{A} = K \otimes_{\mathbb{Q}} F$ with a gated determinant norm
-$N_{\mathcal{A}/K}(1 - Z)$ and a Mahler-measure height bound for arbitrary
-lifts enforces the local congruences needed to define squaring on $[3]E_B(F)$,
-while keeping completeness lifts rational for Green--Tao progressions. Finally,
-a one-input height bound and formal-group multiplication at a single completely
-split prime $p_0$ identify each element $x \in K$ with its integer index
-without archimedean interval squeezing.
+Let $K$ be a fixed totally real number field. We prove that $\mathbb{Z}$ is
+Diophantine in $K$: there are $r \ge 1$ and
+$D_K \in \mathbb{Z}[X, Y_1, \dots, Y_r]$ such that $x \in \mathbb{Z}$ if and
+only if $D_K(x, \mathbf{y}) = 0$ for some $\mathbf{y} \in K^r$. Hence Hilbert's
+tenth problem over $K$ is undecidable. The argument is organized around a
+rational-witness route: on the completeness side the shifts, offsets, gate
+norms and quartic witnesses all lie in $\mathbb{Q}$, so the only additive-combinatorial, positivity and square-denominator inputs are the
+Green--Tao theorem over $\mathbb{Q}$, Lagrange's four-square theorem, and the
+rational criterion of Bhargava--Burungale (arXiv:2611.16130, Lemma~2.2). Two
+devices make this possible. A CM curve $y(y + B) = x^3$ of
+$\mathbb{Z}[\zeta_3]$-rank one over $F = K(\sqrt{s}, \zeta_3)$, with $B$ of
+valuations $(1, 0, \dots, 0)$ along a split prime fibre, yields a
+positive-density set of rational primes at which all conjugate cubic twists
+are detected simultaneously. A gated determinant norm
+$N_{\mathcal{A}/K}(1 - Z)$ on $\mathcal{A} = K \otimes_{\mathbb{Q}} F$ is sound
+for arbitrary lifts and rational on distinguished lifts. The odd-contact
+height bound is imported from Jaswal (Hexagon 2611.01058v2). We show that the
+height bound of Bhargava--Burungale (arXiv:2612.08971, Proposition~2.1) can be
+used instead, giving a second deduction that uses neither Jaswal's preprints,
+nor constellation theorems for prime elements of $\mathcal{O}_K$, nor Siegel's
+four-square theorem, nor unpublished manuscripts. By Proposition~4.3 of
+Bhargava--Burungale, the definition may be taken of total degree at most four,
+uniformly over all unital subrings of $K$, with integer witnesses.
 \end{abstract}
 
 \maketitle
@@ -61,19 +58,29 @@ or field. Over $\mathbb{Z}$, a negative answer was established by
 Davis--Putnam--Robinson~\cite{DPR61} and Matiyasevich~\cite{Mat70}, who proved
 that every recursively enumerable subset of $\mathbb{Z}^n$ is Diophantine. For
 rings of integers $\mathcal{O}_K$ of arbitrary number fields $K$, undecidability
-was settled unconditionally by Koymans--Pagano and
+was settled unconditionally by Koymans--Pagano~\cite{KP27} and
 Alp\"oge--Bhargava--Ho--Shnidman~\cite{ABHS26}. Over number \emph{fields} $K$,
 however, defining $\mathbb{Z}$ existentially requires controlling denominators
 divisible only by arbitrarily large primes. In November~2026, Bhargava and
-Burungale~\cite{BB26} (and independently Glazer and collaborators~\cite{Gla26})
-proved that $\mathbb{Z}$ is Diophantine in $\mathbb{Q}$, while Sun~\cite{Sun26}
-and Jaswal~\cite{Jas26,Jas26Q} extended this conclusion to families of totally
-real number fields satisfying rank-stability hypotheses for explicit index
-curves.
+Burungale~\cite{BB26} proved that $\mathbb{Z}$ is Diophantine in $\mathbb{Q}$
+(the manuscript of Glazer and collaborators~\cite{Gla26} also claims this), while
+Sun~\cite{Sun26} and Jaswal~\cite{Jas26,Jas26Q,Jas26C} extended this conclusion
+to families of totally real number fields.
 
 In this paper we remove all index-curve, Galois, degree, and class-number
 restrictions, establishing a Diophantine definition of $\mathbb{Z}$ in every
-fixed totally real number field.
+fixed totally real number field. The first version of this paper was posted on
+1~December 2026 (Hexagon~\texttt{2612.00096v1}; archived as
+\href{https://doi.org/10.5281/zenodo.24714354}{doi:10.5281/zenodo.24714354}).
+On 5~December 2026, Bhargava and Burungale~\cite{BBtr} independently posted a
+proof of the same theorem, with a self-contained height bound, a height
+criterion valid over arbitrary number fields, and a corollary conditional on
+the $abc$ conjecture; they state that they learned of the present paper after
+completing theirs. The two proofs share several independently found steps
+(\S\ref{sec:rational-witness} and Remark~\ref{rem:convergence}). The present
+revision keeps the proof of Theorem~\ref{thm:main} as posted, with the
+corrections listed in the revision note at the end of the paper, and adds
+Corollary~\ref{cor:quartic} and Theorem~\ref{thm:BB-height}.
 
 \subsection{Main theorem}
 
@@ -95,7 +102,8 @@ results, it builds directly on two November~2026 preprints---specifically
 Jaswal~\cite{Jas26} (Theorem~1.6 with Lemmas~3.1--3.2 when $\sqrt{3} \notin K$,
 and Theorem~10.2 with Definition~10.1, Lemmas~10.3--10.4, and \S3.4 as
 modified in \S10 when $\sqrt{3} \in K$) and the rational sufficiency direction
-of Bhargava--Burungale~\cite[Lemma~2.2]{BB26}---as detailed in \S1.2.
+of Bhargava--Burungale~\cite[Lemma~2.2]{BB26}---as detailed in
+\S\ref{subsec:relation}.
 
 \begin{remark}[Logical scopes and ineffectivity]\label{rem:scopes}
 \leavevmode
@@ -120,11 +128,118 @@ of Bhargava--Burungale~\cite[Lemma~2.2]{BB26}---as detailed in \S1.2.
   \item \emph{Ineffectivity.} The polynomial $D_K$, the variable count $r$,
   the carrier data $(B, P_0)$, and the auxiliary constants
   $(H_J, \kappa, e, C_H, C_1, C_2, M_0, t_0)$ depend on the fixed field $K$
-  and are not numerically evaluated here.
+  and are not numerically evaluated here. By~\cite[Remark~4.4]{BBtr}, the
+  definition cannot be chosen independently of $K$.
 \end{enumerate}
 \end{remark}
 
+Bhargava and Burungale~\cite[Proposition~4.3]{BBtr} show that any Diophantine
+definition of $\mathbb{Z}$ in a number field with a real embedding can be
+converted into one of total degree at most four that works over every unital
+subring. Applied to Theorem~\ref{thm:main}, this gives the following.
+
+\begin{corollary}[{Bhargava--Burungale~\cite[Proposition~4.3 and Corollary~1.1]{BBtr}}]
+\label{cor:quartic}
+For every totally real number field $K$ there are $m \ge 1$ and
+$F_K \in \mathbb{Z}[X, W_1, \dots, W_m]$ of total degree at most four such that,
+for every subring $R \subseteq K$ containing $1$ and every $x \in R$,
+\[
+  x \in \mathbb{Z}
+  \quad\Longleftrightarrow\quad
+  \exists\,\mathbf{w} \in R^m,\quad F_K(x, \mathbf{w}) = 0 ,
+\]
+and for $x \in \mathbb{Z}$ the witnesses may be taken in $\mathbb{Z}^m$.
+Consequently Hilbert's tenth problem is undecidable over every such $R$
+(for instance $\mathcal{O}_K$, a ring of $S$-integers, or $K$).
+\end{corollary}
+
+\begin{proof}
+\cite[Proposition~4.3]{BBtr} takes as its only hypothesis that $K$ has a real
+embedding and that $\mathbb{Z}$ is Diophantine in $K$; Theorem~\ref{thm:main}
+supplies the latter. The undecidability statement is deduced from the first
+part exactly as in~\cite[proof of Corollary~1.1(2)]{BBtr}.
+\end{proof}
+
+The implication ``$\mathbb{Z}$ Diophantine in $K$ $\Rightarrow$ the conclusion of
+Corollary~\ref{cor:quartic}'' (for any number field with a real embedding) is
+formalized in the companion Lean~4 development
+(\texttt{Sec7\_DegreeFourAndSubrings.lean}) using Mathlib only, with no
+\texttt{sorry} and no axioms beyond Lean's standard ones; see
+\S\ref{subsec:companion}.
+
+The height input is the only place where the proof uses Jaswal's
+preprint. The rational-witness mechanism of \S\S5--7 also accepts the height
+bound of Bhargava--Burungale~\cite[Proposition~2.1]{BBtr}, which yields a second
+deduction of Theorem~\ref{thm:main} with a different list of inputs.
+
+\begin{theorem}[Robustness to the height input]
+\label{thm:BB-height}
+Let $K$ be a totally real number field. The conclusion of
+Theorem~\ref{thm:main} can also be deduced from the following inputs only,
+together with the textbook material used throughout (Silverman, class field
+theory): the
+height bound of Bhargava--Burungale~\cite[Proposition~2.1]{BBtr}, the
+construction of \S\S2--3 (which uses Alp\"oge--Bhargava--Ho--Shnidman~\cite[Proposition~3.1]{ABHS26},
+Fisher, Schaefer, class field theory and Chebotarev),
+Green--Tao~\cite[Theorem~1.2]{GT08} over $\mathbb{Q}$, Lagrange's four-square
+theorem, Daans's existential definitions of semilocal rings~\cite{Daa21}, the
+rational sufficiency criterion~\cite[Lemma~2.2]{BB26}, and DPRM. This
+deduction uses neither Jaswal's preprints, nor constellation theorems for prime
+elements of number fields~\cite{KMMSY}, nor Siegel's four-square theorem, nor
+the unpublished manuscript~\cite[Theorem~A]{BBph}.
+\end{theorem}
+
+The proof is given in \S\ref{sec:BB-height}. It replaces the tube of \S4 by a
+deep-pole condition above the exceptional set (a device taken
+from~\cite[\S3.3]{BBtr}) and appends one entry $f(y)$, with $f \in \mathbb{Z}[X]$
+fixed and $y \in \mathbb{Z}$ on the completeness side, to every gate group.
+
+\subsection{The rational-witness route}
+\label{sec:rational-witness}
+
+The proofs in~\cite{BBtr} and in this paper share the same carrier (a
+$j = 0$ curve of $\mathbb{Z}[\zeta_3]$-rank one over a quartic extension
+of $K$ containing $\zeta_3$, built by $(1 - \zeta_3)$-descent and the prime-triple
+theorem of~\cite{ABHS26}) and the same cubic-twist identity. They differ in how
+the completeness witnesses are produced. In~\cite{BBtr} the shifts lie in $K$,
+so the supply of contact primes comes from a constellation theorem for prime
+elements of $\mathcal{O}_K$~\cite{KMMSY}, total positivity from Siegel's
+theorem, and the odd-place predicate from~\cite[Theorem~A]{BBph}. In this
+paper every completeness witness that enters an analytic or combinatorial
+input---the shift, the offsets, the norm $u$, the gate parameter $c$, and the
+witnesses $\mathsf{s}, \mathsf{t}, \mathsf{z}$---is a rational number (the
+curve points and their lifts are of course not). This is what allows the inputs to be Green--Tao over
+$\mathbb{Q}$, Lagrange, and~\cite[Lemma~2.2]{BB26}. Two devices make it
+possible.
+\begin{enumerate}
+  \item \emph{The gated determinant norm (\S5).} Gate inputs are lifted
+  arbitrarily to $\mathcal{A} = K \otimes_{\mathbb{Q}} F$, and the test uses
+  $u = N_{\mathcal{A}/K}(1 - Z)$. Soundness holds for every lift
+  (Proposition~\ref{prop:soundness-test}); on distinguished lifts $1 \otimes y$
+  the norm equals $N_{F/\mathbb{Q}}(1 - Z_F) \in \mathbb{Q}$.
+  \item \emph{The full-fibre mark (\S\S2--3).} Rational contact primes split
+  in $F$, so the twist $\sigma(B)/B$ must be a noncube at \emph{every} place
+  above them. The valuations $(1, 0, \dots, 0)$ of $B$ along the whole
+  $p_*$-fibre make all conjugate twist classes independent, and Chebotarev
+  gives such primes with density $(2/3)^{2d}/[T:\mathbb{Q}]$
+  (Proposition~\ref{prop:frob-primes}).
+\end{enumerate}
+
+\begin{remark}[An independent convergence]
+\label{rem:convergence}
+Lemma~A.3 of~\cite{BBtr} forms $\operatorname{N}_{F/\mathbb{Q}}(1 + a(Y)a(T))$
+before specializing $Y$ to an arbitrary $y \in F^n$, so the components
+$u_\sigma = \sum_j \sigma(\omega_j) y_j$ need not be conjugates of
+$u = a(y)$. In the language of \S5.1 this is an arbitrary lift
+$\sum_j y_j \otimes \omega_j \in F \otimes_{\mathbb{Q}} F$ of $u$ along
+multiplication, sound for every lift and complete on the distinguished lift
+$1 \otimes u$ (rational coordinates). Section~5 uses the same structural device
+over $K$ in place of $F$, with a different soundness mechanism (gating and
+valuation parity rather than ordering the valuations of the components).
+\end{remark}
+
 \subsection{Relation to earlier work and imported inputs}
+\label{subsec:relation}
 
 Theorem~\ref{thm:main} builds on two November~2026 preprints and overlaps with
 several concurrent results over restricted families of totally real fields. To
@@ -148,7 +263,32 @@ arbitrary witnesses $(\mathsf{s}, \mathsf{t}, \mathsf{z}) \in K^3$ is proved
 directly in \S5.3 by an elementary local valuation-parity argument. The shape
 of our gate predicate~\eqref{eq:gated-test} is likewise adapted
 from~\cite[\S5.2]{BB26}, replacing $1 - N(Z)$ by the gated determinant norm
-$u = N_{\mathcal{A}/K}(1 - Z)$ (see Remark~\ref{rem:norm-order}).
+$u = N_{\mathcal{A}/K}(1 - Z)$ (see Remark~\ref{rem:norm-order}). The
+comparison of an elliptic curve with its Galois conjugate, which underlies
+\S3 and \S6, originates in OpenAI's manuscript~\cite{OAI26} on $\mathbb{Q}$, and
+the local alternatives and height comparison of~\cite{BB26} are based on
+Sun's constructions~\cite{Sun26}; both attributions are made
+in~\cite[\S1]{BB26}, and we follow them.
+
+\medskip\noindent\emph{Bhargava--Burungale~\cite{BBtr} (\texttt{arXiv:2612.08971}, 5~December 2026).}
+This paper proves Theorem~\ref{thm:main} independently. It proves its own
+height bound~\cite[Proposition~2.1]{BBtr} (five rational marks, exponent
+$\kappa = 24$, contact primes required to split in a fixed extension
+containing $\sqrt{-1}$), isolates a height criterion valid over any number
+field~\cite[Theorem~B]{BBtr}, deduces that $\mathbb{Z}$ is Diophantine in
+every number field under the $abc$ conjecture~\cite[Corollary~1.4]{BBtr},
+proves that the defining equations cannot be chosen uniformly in
+$K$~\cite[Remark~4.4]{BBtr}, and states the degree-four and subring
+refinements recorded here as Corollary~\ref{cor:quartic}. On the
+Diophantine side it uses the same $j = 0$ carrier and $(1 - \zeta_3)$-descent,
+the same application of~\cite[Proposition~3.1]{ABHS26}, the same cubic-twist
+identity, and $p$-adic recognition of integers at one finite place; its supply
+of primes comes from a constellation theorem for prime elements of
+$\mathcal{O}_K$~\cite{KMMSY}, and its odd-place predicate from the manuscript
+\cite[Theorem~A]{BBph}. It is the stronger paper in scope. We do not use any
+of its results in the proof of Theorem~\ref{thm:main}; we use its
+Proposition~4.3 for Corollary~\ref{cor:quartic} and its Proposition~2.1 for
+Theorem~\ref{thm:BB-height}.
 
 \medskip\noindent\emph{Jaswal~\cite{Jas26,Jas26Q}.}
 In~\cite{Jas26} (\texttt{Hexagon 2611.01058v2}, 27~November~2026),\footnote{All
@@ -178,8 +318,10 @@ mechanisms of \S\S2--3 and \S\S5--7. In a separate preprint dated
 28~November~2026~\cite{Jas26Q}, Jaswal proves that $\mathbb{Z}$ is Diophantine
 in every real quadratic field and in the biquadratic fields
 $\mathbb{Q}(\sqrt{5a}, \sqrt{13b})$ for positive odd squarefree $a, b$ coprime
-to $65$; Theorem~\ref{thm:main} overlaps those conclusions and extends them to
-totally real fields of arbitrary degree, including non-Galois fields.
+to $65$. In a further preprint dated 30~November 2026~\cite{Jas26C}, Jaswal
+treats every totally real cubic field and its Galois closure, and certain
+quartic fields. Theorem~\ref{thm:main} overlaps those conclusions and extends
+them to totally real fields of arbitrary degree, including non-Galois fields.
 
 \medskip\noindent\emph{Sun~\cite{Sun26} and Pasten--Vidaux~\cite{PV26}.}
 Concurrently in November~2026, Z.-W.~Sun~\cite{Sun26}
@@ -203,8 +345,11 @@ quadratic fields, assuming only $abc$ over $K$).
 Beyond~\cite{Jas26} and~\cite{BB26}, our proof relies only on published and
 classical results: Alp\"oge--Bhargava--Ho--Shnidman~\cite[Proposition~3.1]{ABHS26}
 for prime triples in linear relations over totally complex fields (\S2.4);
-Fisher~\cite[Lemmas~1.1 and~2.4]{Fis03} (and Schaefer~\cite[Theorem~2.3]{Sch98})
-for explicit $3$-isogeny Kummer maps and local Tate self-annihilation (\S2.2);
+Fisher~\cite[Lemma~2.4]{Fis03} (the general local theorem for an isogeny of
+elliptic curves over a local field) and Schaefer~\cite[Theorem~2.3]{Sch98}
+for $3$-isogeny Kummer maps and local Tate self-annihilation (\S2.2), with
+Fisher's computation for his families $D_\lambda$~\cite[Lemma~1.1]{Fis03}
+serving only as a comparison;
 Daans~\cite[Theorem~5.1 and Lemma~5.2]{Daa21} (numbering as in
 \texttt{arXiv:1812.04372v5}) for existential definability of semilocal
 valuation rings via nonreal quaternion algebras (\S4.3 and \S7.2);
@@ -249,8 +394,9 @@ criterion of~\cite{BB26}, the proof rests on three mechanisms:
   acyclically (\S4), we lift curve parameters to the \'etale $K$-algebra
   $\mathcal{A} = K \otimes_{\mathbb{Q}} F$ along $\pi : \mathcal{A} \to F$.
   Replacing $1 - N(Z)$ by the gated determinant norm
-  $u = N_{\mathcal{A}/K}(1 - Z)$ (avoiding an obstruction where $1 - N(Z)$
-  fails whenever $[K:\mathbb{Q}] > 1$; see Remark~\ref{rem:norm-order}) forces
+  $u = N_{\mathcal{A}/K}(1 - Z)$ (for $[K:\mathbb{Q}] > 1$ the expression
+  $1 - N_{\mathcal{A}/K}(Z)$ is unsound for arbitrary lifts in
+  $K \otimes_{\mathbb{Q}} F$; see Remark~\ref{rem:norm-order}) forces
   a passing input group at every local component above each unramified
   odd-contact place $w \notin S$ (Proposition~\ref{prop:soundness-test}),
   while a Mahler-measure inequality bounds $4h(\pi(X))$ by the characteristic
@@ -273,34 +419,72 @@ criterion of~\cite{BB26}, the proof rests on three mechanisms:
   $p_0$ using the integral formal multiplication series
   $[n]_{\mathcal{F}}(t) = nt + t^2 g_n(t)$ and Daans's semilocal ring
   $\mathcal{O}_{K, p_0}$. The product formula forces $x = n \in \mathbb{Z}$
-  (Theorem~\ref{thm:nat-recognition}). Finally, quantifying a root $\vartheta'$
+  (Theorem~\ref{thm:nat-recognition}); the same mechanism, in a lighter form at
+  one place, appears independently in~\cite[Proposition~4.2]{BBtr}. Finally,
+  quantifying a root $\vartheta'$
   of the minimal polynomial of a primitive element $\vartheta$ of $K/\mathbb{Q}$
   eliminates all $K$-parameters even when $K$ is non-Galois, and sums of
   squares produce the single equation $D_K(x, \mathbf{y}) = 0$.
 \end{enumerate}
 
 \subsection{Companion materials and fields with complex embeddings}
+\label{subsec:companion}
 
 Sections~2--7 give the complete manuscript proof of Theorem~\ref{thm:main}
-relative to the cited inputs. Reproducible computational examples and a
-companion Lean~4 development formalizing selected algebraic, local, and
-parameter-elimination lemmas are available at
-\url{https://github.com/jackryan225/hilberts-tenth-all-totally-real}; the
-construction of $D_K$ for arbitrary $K$ is carried out on paper below.
+relative to the cited inputs, and \S\ref{sec:BB-height} proves
+Theorem~\ref{thm:BB-height}. Reproducible computational examples and a
+companion Lean~4 development are available at
+\url{https://github.com/jackryan225/hilberts-tenth-all-totally-real}.
+
+\medskip\noindent\emph{What the Lean development does and does not verify.}
+It does \emph{not} prove Theorem~\ref{thm:main}, even conditionally on the
+imported theorems: its end-to-end theorem takes as a hypothesis a
+field-coefficient Diophantine definition of $\mathbb{Z}$ in $K$ (the content of
+\S\S2--7) and derives from it the single integer-coefficient polynomial $D_K$,
+the elimination of $K$-parameters for non-Galois $K$, and a computable
+reduction proving undecidability. The \S\S2--7 modules verify components; the
+height bounds, the prime-triple theorem, Chebotarev, Green--Tao, Daans's
+theorem and the arithmetic realization of the descent enter as explicit
+hypotheses or remain paper arguments. As of this revision the following
+modules, among others, compile against Mathlib with no \texttt{sorry} and no
+axioms beyond Lean's standard ones:
+\begin{itemize}
+  \item \texttt{Sec2\_SelmerLinearAlgebra}: the $\mathbb{F}_3$-linear algebra of
+  the Selmer comparison (Lemma~\ref{lem:selmer-comp}), the Kummer map
+  values and CM cube-class algebra of \S2.2, and Eisenstein polarization;
+  \item \texttt{Sec4\_TubeArithmetic}: the rational functions $x_q, g_q$ and
+  their contact discriminants, total positivity on $(1, 3/2)$, rational four
+  squares, the quaternion ramification arithmetic of \S\S4.1--4.2, and
+  Proposition~\ref{prop:height-pullback} over a genuine number field, with
+  Jaswal's estimate as an explicit hypothesis;
+  \item \texttt{Sec5\_BBGateCertificate}: the valuation analysis of
+  $c = 2D/(D + u^2)^2$ in Proposition~\ref{prop:common-shift}(3), i.e.\ every
+  hypothesis of~\cite[Lemma~2.2]{BB26} at a progression shift;
+  \item \texttt{Sec6\_ZinEisenstein}: the Pell argument showing that $\mathbb{Z}$
+  is positive-existentially definable in $\mathbb{Z}[\zeta_3]$
+  (Proposition~\ref{prop:denef-lipshitz});
+  \item \texttt{Sec7\_NumeratorIdealNorm}: the numerator-ideal norm $A(P')$ and
+  the one-input height bound of \S7.1, over genuine number fields;
+  \item \texttt{Sec7\_DegreeFourAndSubrings}: the reduction to total degree at
+  most four and~\cite[Proposition~4.3]{BBtr} (all unital subrings, integer
+  witnesses), giving Corollary~\ref{cor:quartic} from any native definition.
+\end{itemize}
+Other modules are under development and are not claimed here; the repository
+README records the current status.
 
 \begin{remark}[Fields with complex embeddings]\label{rem:complex-boundary}
-The algebraic framework of this paper---the marked rank-one carrier over
-$K(\sqrt{s}, \zeta_3)$, the prime set $\mathcal{P}$, the gated determinant
-norm $N_{\mathcal{A}/K}(1 - Z)$, the ideal-norm descent
-$M(\xi)^e \le |\Delta|^d$, the finite-place squeeze at $p_0$, and (when
-$r_1 = 0$) conjunction encoding via the anisotropic form $X^2 - sY^2$ in place
-of sums of squares---adapts naturally to arbitrary number fields, though we do
-not develop that generalization here. Extending Theorem~\ref{thm:main} to
-number fields with complex embeddings ($r_2 > 0$) remains open: the analytic
-triad consisting of an existentially definable tube $\operatorname{Tube}(\xi)$,
-a uniform polynomial odd-contact height bound $h(\xi) \le C_H M(\xi)^\kappa$,
-and rational common-shift completeness on $\operatorname{Tube}(\xi)$ is
-currently available only for totally real fields via Jaswal~\cite{Jas26}.
+Parts of the algebraic framework of this paper (the marked rank-one carrier,
+the prime set $\mathcal{P}$, the gated determinant norm, the ideal-norm
+descent and the finite-place squeeze at $p_0$) may adapt to number fields with
+complex places, but not verbatim. For instance, if $\zeta_3 \in K$ then
+$K(\sqrt{s}, \zeta_3)/K$ has degree~$2$ rather than~$4$ (e.g.\ for
+$K = \mathbb{Q}(\zeta_3)$), so the degree count $m = 4d$ and the four-coefficient
+test of \S7 must be adjusted; positivity clauses and the sums-of-squares
+encoding also use total reality. We do not develop this. Bhargava and
+Burungale~\cite[Theorem~B and Corollary~1.4]{BBtr} give a height criterion over
+arbitrary number fields and deduce that $\mathbb{Z}$ is Diophantine in every
+number field under the $abc$ conjecture. All statements of this paper assume
+that $K$ is totally real.
 \end{remark}
 
 \section{Universal Marked Rank-One Carrier \texorpdfstring{$E_B$}{E\_B}}
@@ -365,7 +549,8 @@ showing that $g := (y - \zeta^2 A)/((1 - \zeta)x)$ generates the degree-$3$
 Kummer extension $F(E_A)/\phi^*F(E_A)$ and that evaluating $y$ computes the
 connecting homomorphism $\delta_\phi$ up to a uniform inversion across all
 fields containing $\mu_3$ (compare Schaefer~\cite[Theorem~2.3]{Sch98} and
-Fisher~\cite[Lemma~1.1]{Fis03}). At $O$, in the uniformizer $t = -x/y$, the
+the analogous computation for Fisher's families in~\cite[Lemma~1.1]{Fis03};
+the specialization to $E_A$ is the identity above). At $O$, in the uniformizer $t = -x/y$, the
 curve equation yields $y = -t^{-3}(1 + \cdots)$ with leading unit
 $-1 = (-1)^3$; at $(0, 0)$, the identity $y/x^3 = 1/(y + A)$ gives the
 exceptional value $[A]^{-1}$; and at $(0, -A)$, $[-A] = [A]$. The same formulas
@@ -1111,8 +1296,10 @@ $(1 - Z)_{J_0} = \varpi_w^{A_w} b_0$ for some $b_0 \in \mathcal{O}_{J_0}$. By
 base change of the determinant norm,
 $u = \prod_J N_{J/K_w}((1 - Z)_J)$. Since every factor $J \neq J_0$ has
 integral norm and
-$N_{J_0/K_w}((1 - Z)_{J_0}) \in \varpi_w^{A_w [J_0:K_w]}\mathcal{O}_{K,w}$,
-we obtain $v_w(u) \ge A_w$ (allowing $v_w(u) = +\infty$ when $u = 0$).
+$N_{J_0/K_w}((1 - Z)_{J_0}) \in \varpi_w^{A_w [J_0:K_w]}\mathcal{O}_{K_w}$
+(here $\mathcal{O}_{K_w}$ is the valuation ring of the completion $K_w$; the
+individual component norms need not lie in $K$, but their product is
+$u \in K$), we obtain $v_w(u) \ge A_w$ (allowing $v_w(u) = +\infty$ when $u = 0$).
 
 Hence $v_w(u^2) \ge 2A_w > A_w = v_w(D)$, so $v_w(D + u^2) = A_w$ and
 $v_w(c) = v_w(2D) - 2v_w(D + u^2) = -A_w < 0$ is odd. It follows that
@@ -1132,13 +1319,17 @@ $\mathsf{z} = 0$).
 When $[K:\mathbb{Q}] > 1$, $\mathcal{A} = F \times \mathcal{A}'$ with
 $\mathcal{A}' \neq 0$. For a one-input test on $y = 1$, the arbitrary lift
 $Y = (1, 0)$ yields $W = (D/(D+1), 1)$ and $Z = (1/(D+1), 0)$.
-Bhargava--Burungale's original expression $1 - N_{\mathcal{A}/K}(Z)$ would
-equal $1$ (since $Z$ vanishes on $\mathcal{A}' \neq 0$) and admit rational
-witnesses at a progression shift even though $v_{\mathfrak{P}}(y) = 0$
-everywhere. In contrast, the gated determinant
+The ordering $1 - N_{\mathcal{A}/K}(Z)$, i.e.\ the expression
+of~\cite[\S5.2]{BB26} transported to arbitrary lifts in
+$K \otimes_{\mathbb{Q}} F$, would equal $1$ (since $Z$ vanishes on
+$\mathcal{A}' \neq 0$) and admit rational witnesses at a progression shift
+even though $v_{\mathfrak{P}}(y) = 0$ everywhere. In contrast, the gated
+determinant
 $u = N_{\mathcal{A}/K}(1 - Z) = N_{F/K}(D/(D+1))\cdot N_{\mathcal{A}'/K}(1) = (D/(D+1))^4$
 satisfies $v_w(u) = 4A_w \ge A_w$ at every odd-contact place $w \notin S$,
-forcing $v_w(c) = -A_w$ and rejecting the failing input.
+forcing $v_w(c) = -A_w$ and rejecting the failing input. This concerns only
+arbitrary lifts in $K \otimes_{\mathbb{Q}} F$; the use of $1 - N(Z)$
+in~\cite{BB26} over $\mathbb{Q}$ involves no such lifts and is unaffected.
 \end{remark}
 
 \subsection[One Common Rational Shift and Completeness]{One Common Rational Shift via Green--Tao and Completeness via Bhargava--Burungale\texorpdfstring{~\cite[Lemma~2.2]{BB26}}{}}
@@ -1866,7 +2057,7 @@ and $W \in \widehat{E}_B(\mathfrak{m}_{\mathfrak{l}})$ with
 $v_{\mathfrak{l}}(t_E(W)) \ge t_0 H \ge 1$. On the integral formal group
 $\mathcal{F} = \widehat{E}_B$ over $\mathcal{O}_{F,\mathfrak{l}}$,
 multiplication by any signed integer $n \in \mathbb{Z}$ satisfies
-(Silverman~\cite[Ch.~IV, Prop.~2.3(b) and Ch.~VII, Prop.~2.2]{Sil09})
+(Silverman~\cite[Ch.~IV, Prop.~2.3(a) and Ch.~VII, Prop.~2.2]{Sil09})
 \begin{align*}
   t_E(W') = t_E([n]W)
   &= [n]_{\mathcal{F}}\bigl(t_E(W)\bigr) \\
@@ -2017,7 +2208,254 @@ undecidability of $\mathrm{H10}(K)$ directly from \S\S2--6 and the
 undecidability of $\mathrm{H10}(\mathbb{Z})$.
 \end{remark}
 
-\begin{thebibliography}{ABHS26}
+\section{Bhargava--Burungale's height bound as the height input}
+\label{sec:BB-height}
+
+In this section we prove Theorem~\ref{thm:BB-height}. Sections~2, 3, 5, 6
+and~7 are used unchanged except for the substitutions listed in
+\S\ref{subsec:BB-run}; \S4 is replaced. Assume first $d = [K:\mathbb{Q}] \ge 2$.
+
+\subsection{The imported bound}
+For a finite set $\Theta \subset K$ of marks containing $0$, a finite Galois
+extension $H/K$, and a finite set $S_0$ of finite places outside which the
+marks are integral with distinct reductions, a \emph{contact prime} of
+$T \in K \setminus \Theta$ is a finite place $v \notin S_0$ with
+$v(T - \theta)$ positive and odd for some $\theta \in \Theta$, and
+$D_\Theta(T) := \prod_{v \text{ contact}} Nv$. Given $S_{\mathrm p} \subseteq S_0$
+and integers $b_v \ge 1$ ($v \in S_{\mathrm p}$), $T$ is \emph{admissible} if
+(i) $T$ is totally positive, (ii) $v(T) \le -b_v$ for $v \in S_{\mathrm p}$,
+and (iii) every contact prime of $T$ splits completely in $H$
+\cite[Definitions~1.2 and~1.3]{BBtr}. By~\cite[Proposition~2.1]{BBtr}, since
+$K$ is totally real of degree $d \ge 2$, there are data
+$\Theta_{\mathrm{BB}} \subset \mathbb{Q}$ (five rational marks, $0 \in \Theta_{\mathrm{BB}}$),
+$H \ni \sqrt{-1}$, $S_0$, $S_{\mathrm p}$, $(b_v)$ and a constant
+$C_{\mathrm{BB}}$ such that
+\begin{equation}\label{eq:BB-height}
+  h(T) \le C_{\mathrm{BB}}\, D_{\Theta_{\mathrm{BB}}}(T)^{24}
+  \qquad (T \text{ admissible}).
+\end{equation}
+We fix these data.
+
+\subsection{The splitting entry and the modified prime set}
+Let $H'$ be the Galois closure of $H/\mathbb{Q}$ (so $K \subseteq H \subseteq H'$),
+let $\theta_H$ be an algebraic integer with $\mathbb{Q}(\theta_H) = H'$, let
+$f \in \mathbb{Z}[X]$ be its monic minimal polynomial, and let $S_f$ be the set of
+primes dividing $\operatorname{disc}(f)$.
+
+\begin{lemma}\label{lem:split-entry}
+\textup{(a)} Let $w$ be a finite place of $K$ not above $S_f$, and let
+$y \in K$ with $v_w(f(y)) \ge 1$. Then $w$ splits completely in $H$.
+\textup{(b)} If $\ell \notin S_f$ splits completely in $H'$, then $f$ has a root
+modulo $\ell$.
+\end{lemma}
+
+\begin{proof}
+(a) Since $f$ is monic, $v_w(y) \ge 0$, and the residue $\bar y$ is a root of
+$\bar f$, which is separable modulo $w$. By Hensel's lemma $f$ has a root in
+$K_w$, so there is a $\mathbb{Q}$-embedding $H' \hookrightarrow K_w$; as
+$H'/\mathbb{Q}$ is normal, $H' K_w = K_w$. Hence $w$ has local degree $1$ in
+the Galois extension $H'K/K$, so it splits completely in $H'K = H' \supseteq H$.
+(b) As $\ell \nmid \operatorname{disc}(f)$, $\ell$ does not divide
+$[\mathcal{O}_{H'} : \mathbb{Z}[\theta_H]]$, and Dedekind--Kummer shows that
+$f \bmod \ell$ factors as the residue degrees of the primes above $\ell$
+dictate, i.e.\ into distinct linear factors.
+\end{proof}
+
+Put $T' := T H'$ (Galois over $\mathbb{Q}$, containing $\zeta_3$ and
+$\zeta_8$). In \S2.1 choose $p_*$ to split completely in $T'$ (rather than
+only in $T$); Theorem~\ref{thm:carrier} is unaffected. Let
+$M' := T'\bigl(\sqrt[3]{\tau(r_B)} : \tau : F \hookrightarrow T'\bigr)$.
+
+\begin{proposition}\label{prop:frob-primes-prime}
+The set $\mathcal{P}'$ of rational primes $\ell$ unramified in $M'$ whose
+Frobenius class lies in the subset of $\operatorname{Gal}(M'/T')$ acting
+nontrivially on every radical has natural density
+$(2/3)^{m/2}/[T':\mathbb{Q}] > 0$. Every $\ell \in \mathcal{P}'$ splits
+completely in $T'$ (so in $F$ and in $H'$, and $\ell \equiv 1 \pmod{24}$) and
+satisfies $r_B \notin (F_{\mathfrak{P}}^\times)^3$ at every place
+$\mathfrak{P} \mid \ell$ of $F$.
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition~\ref{prop:frob-primes} applies with $T'$ in place of
+$T$. The only point to check is the valuation matrix: for each $\tau$ choose a
+place $\mathfrak{Q}'_\tau$ of $T'$ above $\mathfrak{Q}_\tau$; because $p_*$
+splits completely in $T'$, $v_{\mathfrak{Q}'_\tau}$ restricts to
+$v_{\mathfrak{Q}_\tau}$ on $T$, so the matrix is again $-I_{m/2}$ and the
+classes $[\tau(r_B)]$ are independent in $T'^\times/T'^{\times 3}$. (Were
+$p_*$ only split in $T$, ramification of index divisible by $3$ in $T'/T$
+could destroy this.)
+\end{proof}
+
+\subsection{The deep-pole tube and the test \texorpdfstring{$\operatorname{Test}^H$}{TestH}}
+Fix $\theta_6 \in \mathbb{Q} \setminus \Theta_{\mathrm{BB}}$, put
+$\Theta := \Theta_{\mathrm{BB}} \cup \{\theta_6\}$ (six rational marks) and
+$G(X) := \prod_{\theta \in \Theta}(X - \theta)$, of even degree~$6$. Let
+$S_{\mathrm{rat}}$ be a finite set of rational primes containing: $2, 3, 7$; the
+primes below $S_0$; the primes at which some nonzero $\theta \in \Theta$ or some
+difference $\theta - \theta'$ ($\theta \ne \theta'$) is not a unit; the primes
+ramified in $T'$; $S_f$; all primes $\le e + 1$ where $e := 24d$; the primes
+supporting $B$ or a conjugate of $B$; and a prime $p_0$ as in \S4.3, chosen to
+split completely in $T'$ and to lie outside the preceding primes. Let $S$ be the
+set of places of $K$ above $S_{\mathrm{rat}}$, and delete $S_{\mathrm{rat}}$
+from $\mathcal{P}'$. Fix an integer $b \ge 2$ with $b \ge b_v$ for all
+$v \in S_{\mathrm p}$ and $b > -v_p(\theta)$ for all $\theta \in \Theta$ and
+$p \in S_{\mathrm{rat}}$.
+
+Let $\operatorname{Tube}'(T)$ be the conjunction of: (P1) $T$ is a nonzero sum
+of four squares in $K$; (P2) for every $p \in S_{\mathrm{rat}}$,
+$1/(p^b T) \in \bigcap_{w \mid p} \mathcal{O}_{K,w}$; (P3) $G(T) \ne 0$.
+Condition (P2) is existential by Daans~\cite[Theorem~5.1 and Lemma~5.2]{Daa21},
+using two quaternion algebras over $K$, split at all real places, whose common
+finite ramification is the fibre above $p$; they exist by
+Albert--Brauer--Hasse--Noether exactly as in \S7.2. The witnesses for (P2) need
+not be rational. Condition (P2) gives $v_w(T) \le -b\,e_w$ at every
+$w \mid p$, $p \in S_{\mathrm{rat}}$, where $e_w = v_w(p)$; since
+$v_w(\theta) > -b\,e_w$, it follows that $v_w(T - \theta) = v_w(T) < 0$, so
+$T$ has \emph{no} contact at any place of $S$. This is the device
+of~\cite[\S3.3]{BBtr}.
+
+Define $\operatorname{Test}^H(T; (y_{ij}))$ as $\operatorname{Test}$
+in~\eqref{eq:gated-test} with $\operatorname{Tube}'$ in place of
+$\operatorname{Tube}$, $D := 14G(T)$ with the sextic $G$, and with one more
+existential variable $y \in K$ whose value $f(y) \in K \subseteq F$ is appended
+as an extra entry to \emph{every} group $i$ (all lifts remain arbitrary). Put
+$M(T) := \prod Nw$ over $w \notin S$ with $v_w(G(T))$ positive and odd.
+
+\begin{proposition}[Soundness]\label{prop:BB-soundness}
+If $\operatorname{Test}^H(T; (y_{ij}))$ holds, then the conclusion of
+Proposition~\ref{prop:soundness-test} holds at every $w$ counted in $M(T)$,
+every such $w$ splits completely in $H$, $T$ is admissible, and
+$h(T) \le C_{\mathrm{BB}}\, M(T)^{24}$.
+\end{proposition}
+
+\begin{proof}
+Appending entries to a group only strengthens ``for all $j$'', and the proof of
+Proposition~\ref{prop:soundness-test} uses only that $w \notin S$ is
+unramified in $T' \supseteq F$ and that $v_w(D) = v_w(G(T))$ is odd ($2, 7 \in
+S_{\mathrm{rat}}$). So at each place $\mathfrak{P} \mid w$ of $F$ some group
+passes, and in particular $v_{\mathfrak{P}}(f(y)) \ge 1$; since $w$ is
+unramified in $F$, $v_w(f(y)) \ge 1$, and Lemma~\ref{lem:split-entry}(a)
+shows that $w$ splits completely in $H$. Admissibility: (i) holds by (P1),
+(ii) by (P2) since $b \ge b_v$. For (iii), let $v \notin S_0$ and
+$\theta \in \Theta_{\mathrm{BB}}$ with $v(T - \theta)$ positive and odd. By
+(P2), $v \notin S$. Outside $S$ the marks are integral with distinct
+reductions, so every other factor of $G(T)$ is a $v$-unit and
+$v(G(T)) = v(T - \theta)$; thus $v$ is counted in $M(T)$ and splits completely
+in $H$. The same argument shows $D_{\Theta_{\mathrm{BB}}}(T) \le M(T)$, and
+\eqref{eq:BB-height} gives the height bound.
+\end{proof}
+
+\begin{proposition}[Completeness at rational shifts]\label{prop:BB-completeness}
+Let $\mathcal{H} \subset \mathbb{Q}$ be finite with $0 \in \mathcal{H}$. There
+are $D_0, \delta \in \mathbb{Z}_{>0}$ and $\xi_0 \in \mathbb{Q}$ such that for
+every $\alpha \in \mathcal{H}$, with $T_\alpha := \xi_0 + \alpha$:
+\textup{(1)} $\operatorname{Tube}'(T_\alpha)$ holds;
+\textup{(2)} $T_\alpha - \theta = \ell_{\alpha,\theta}/(D_0\delta)$ for six
+pairwise distinct primes $\ell_{\alpha,\theta} \in \mathcal{P}'$ exceeding
+$\max(D_0, \delta)$; and \textup{(3)} if at every $\ell_{\alpha,\theta}$ and every
+$\mathfrak{P} \mid \ell_{\alpha,\theta}$ of $F$ some group $i$ has
+$v_{\mathfrak{P}}(y_{ij}) \ge 1$ for all $j$, then
+$\operatorname{Test}^H(T_\alpha; (y_{ij}))$ holds with the distinguished lifts
+$1 \otimes y_{ij}$, with $y \in \mathbb{Z}$, and with $u, c, \mathsf{s},
+\mathsf{t}, \mathsf{z} \in \mathbb{Q}$.
+\end{proposition}
+
+\begin{proof}
+Let $D_0$ be divisible by $14$, by $\prod_{p \in S_{\mathrm{rat}}} p^b$, and by
+the denominators of $\Theta \cup \mathcal{H}$; put
+$H_0 := \max |D_0(\alpha - \theta)|$ and $J_0 := H_0 + D_0$. Green--Tao applied
+to $\mathcal{P}'$ minus the primes $\le D_0$ gives $b', \delta \ge 1$ with
+$b' + \delta j \in \mathcal{P}'$ and $b' + \delta j > D_0$ for
+$0 \le j \le J_0 + H_0$; set $\xi_0 := (b' + \delta J_0)/(D_0\delta)$. With
+$j_{\alpha,\theta} := J_0 + D_0(\alpha - \theta) \in [D_0, J_0 + H_0]$, the
+primes $\ell_{\alpha,\theta} := b' + \delta j_{\alpha,\theta}$ are as in (2),
+and $T_\alpha - \theta > j_{\alpha,\theta}/D_0 \ge 1$. Hence $T_\alpha > 0$ is
+a sum of four rational squares (Lagrange), $G(T_\alpha) > 1$, and for
+$p \in S_{\mathrm{rat}}$ we have $p \le D_0 < \ell_{\alpha,0}$, so
+$v_p(T_\alpha) = -v_p(D_0\delta) \le -b$ and (P2) holds. This proves (1).
+
+For (3), by Lemma~\ref{lem:split-entry}(b) (each $\ell_{\alpha,\theta}$ splits
+completely in $H'$ and lies outside $S_f$) and the Chinese remainder theorem
+over $\mathbb{Z}$, choose $y \in \mathbb{Z}$ with $\ell_{\alpha,\theta} \mid f(y)$
+for all six $\theta$. Then $f(y) \in \mathfrak{P}$ for every
+$\mathfrak{P} \mid \ell_{\alpha,\theta}$, so the appended entry joins whichever
+group passes at $\mathfrak{P}$, and the enlarged family satisfies the
+hypothesis of Proposition~\ref{prop:common-shift}(3). Since $f(y) \in \mathbb{Z}$,
+its distinguished lift satisfies $1 \otimes f(y) = f(y) \otimes 1$, and the
+argument of Proposition~\ref{prop:common-shift}(3) applies verbatim with
+$L_0 := D_0\delta$, $\Pi_\alpha := \prod_\theta \ell_{\alpha,\theta}$ and
+$D = 14\Pi_\alpha/L_0^6 > 14$: one gets
+$u = N_{F/\mathbb{Q}}(1 - Z_F) \in \mathbb{Q}$ with $u \equiv 1 \pmod{\ell}$ for
+each $\ell = \ell_{\alpha,\theta}$. For $c = 2D/(D + u^2)^2$ the valuation
+analysis is the same with $8$ replaced by $6$: writing $a_p := v_p(L_0)$
+(so $a_2, a_7 \ge b \ge 2$), $v_\ell(c) = 1$; $v_2(c) \in \{6a_2\} \cup
+[2 + 6a_2, \infty)$ is even and $\ge 12$; $v_7(c) \in \{6a_7 - 1\} \cup
+[1 + 6a_7, \infty)$ is odd; and $v_p(c)$ is even at every other $p$. Thus
+$0 < c \le 2/D < 1/7$, $c$ has a square reduced denominator, $v_2(c) \ge 3$, and
+$\operatorname{sqf}(c) = 7\Pi_\alpha \equiv 7 \pmod 8$, so~\cite[Lemma~2.2]{BB26}
+supplies rational $\mathsf{s}, \mathsf{t}, \mathsf{z}$.
+\end{proof}
+
+If instead one takes the lift $f(y) \otimes 1$ of a non-rational $f(y) \in K$,
+the norm $u$ is in general not rational; this is why we take
+$f \in \mathbb{Z}[X]$ and $y \in \mathbb{Z}$.
+
+\subsection{Proof of Theorem~\ref{thm:BB-height}}
+\label{subsec:BB-run}
+Fix the data in the acyclic order: $K$; the data of~\eqref{eq:BB-height};
+$H', \theta_H, f, S_f$; $s, F, T'$; $p_*$ (split in $T'$); $B$
+(Theorem~\ref{thm:carrier}); $\mathcal{P}'$; $e := 24d$; $S_{\mathrm{rat}}$
+(including $p_0$) and $S$; $b$; $C_H := C_{\mathrm{BB}}$ and $\kappa := 24$;
+then the constants $C_1, M_0$ of \S6 and $C_2, t_0$ of \S7. Now run \S\S5--7
+with $\operatorname{Tube}'$, $\operatorname{Test}^H$ and $\mathcal{P}'$ in place
+of $\operatorname{Tube}$, $\operatorname{Test}$ and $\mathcal{P}$,
+Proposition~\ref{prop:BB-soundness} in place of
+Propositions~\ref{prop:height-pullback} and~\ref{prop:soundness-test}, and
+Proposition~\ref{prop:BB-completeness} in place of
+Proposition~\ref{prop:common-shift}. The soundness arguments of \S6 and \S7 use
+only the bound $h(T) \le C_H M(T)^\kappa$ at the shifts and the gate
+conclusions at the places counted by $M(T)$; their completeness arguments use
+only rational shifts, rational offsets, distinguished lifts and rational
+$u, c, \mathsf{s}, \mathsf{t}, \mathsf{z}$. Both are supplied by
+Propositions~\ref{prop:BB-soundness} and~\ref{prop:BB-completeness}. The case
+split on $\sqrt{3} \in K$ of \S4 does not arise.
+
+Finally, let $d = 1$. Applying the above to $\mathbb{Q}(\sqrt{2})$ gives
+$D \in \mathbb{Z}[X, \mathbf{Y}]$ defining $\mathbb{Z}$ in $\mathbb{Q}(\sqrt{2})$.
+For $x \in \mathbb{Q}$ write $Y_i = a_i + b_i\sqrt{2}$ and
+$D(x, \mathbf{Y}) = P_1(x, \mathbf{a}, \mathbf{b}) + \sqrt{2}\,P_2(x, \mathbf{a}, \mathbf{b})$
+with $P_1, P_2 \in \mathbb{Z}[X, \mathbf{A}, \mathbf{B}]$; then
+$x \in \mathbb{Z}$ if and only if $P_1^2 + P_2^2 = 0$ has a rational solution.
+\qed
+
+\section*{Revision note}
+The proof of Theorem~\ref{thm:main} is that of the first version
+(1~December 2026, Hexagon~\texttt{2612.00096v1},
+\href{https://doi.org/10.5281/zenodo.24714354}{doi:10.5281/zenodo.24714354}).
+This revision (11~December 2026) corrects the valuation ring in the proof of
+Proposition~\ref{prop:soundness-test} to that of the completion
+$\mathcal{O}_{K_w}$; corrects the citation in \S7.2 to
+Silverman~\cite[IV, Proposition~2.3(a)]{Sil09}; clarifies the roles of
+Fisher's Lemmas~1.1 and~2.4; clarifies that Remark~\ref{rem:norm-order}
+concerns only arbitrary lifts in $K \otimes_{\mathbb{Q}} F$; corrects the
+remark on fields with complex embeddings; adds
+Corollary~\ref{cor:quartic}, Theorem~\ref{thm:BB-height} with its proof in
+\S\ref{sec:BB-height}, a discussion of~\cite{BBtr}, the references
+\cite{BBtr}, \cite{Jas26C}, \cite{KMMSY}, \cite{KP27} and~\cite{OAI26}, and an updated description of the Lean
+companion.
+
+\section*{Use of AI}
+This paper was produced with substantial assistance from AI systems (large
+language models), used for proof search, drafting, revision, cross-checking of
+arguments against the cited sources, the computational scripts, and the Lean~4
+formalization. The author has checked the arguments and takes responsibility for the
+contents. Independent AI-assisted audits of the deduction of
+Theorem~\ref{thm:main} from the cited inputs found no critical defect and led
+to the corrections listed above; these audits do not re-prove the imported
+height estimates. The paper has not been refereed.
+
+\begin{thebibliography}{KMMSY}
 
 \bibitem[ABHS26]{ABHS26}
 L.~Alp\"oge, M.~Bhargava, W.~Ho, and A.~Shnidman,
@@ -2030,6 +2468,17 @@ M.~Bhargava and A.~Burungale,
 \emph{A Diophantine definition of $\mathbb{Z}$ in $\mathbb{Q}$},
 preprint (November 2026), arXiv:2611.16130v2,
 \url{https://arxiv.org/abs/2611.16130v2}.
+
+\bibitem[BB26b]{BBtr}
+M.~Bhargava and A.~Burungale,
+\emph{Hilbert's tenth problem over totally real number fields},
+preprint (5 December 2026), arXiv:2612.08971,
+\url{https://arxiv.org/abs/2612.08971}.
+
+\bibitem[BB26c]{BBph}
+M.~Bhargava and A.~Burungale,
+\emph{Hilbert's tenth problem, Pheidas predicates and congruent number elliptic
+curves}, manuscript (November 2026), cited in~\cite{BBtr}.
 
 \bibitem[Daa21]{Daa21}
 N.~Daans,
@@ -2078,6 +2527,21 @@ preprint, Hexagon 2611.01058v2 (27 November 2026; v1: 25 November 2026),
 M.~Jaswal, \emph{$\mathbb{Z}$ is Diophantine in every real quadratic field},
 preprint (28 November 2026), \url{https://doi.org/10.5281/zenodo.24619052}.
 
+\bibitem[Jas26c]{Jas26C}
+M.~Jaswal, \emph{$\mathbb{Z}$ is Diophantine in every totally real cubic field},
+preprint (30 November 2026), \url{https://doi.org/10.5281/zenodo.24674014}.
+
+\bibitem[KMMSY]{KMMSY}
+W.~Kai, M.~Mimura, A.~Munemasa, S.~Seki, and K.~Yoshino,
+\emph{Constellations in prime elements of number fields},
+preprint, arXiv:2012.15669v2, \url{https://arxiv.org/abs/2012.15669v2}.
+
+\bibitem[KP27]{KP27}
+P.~Koymans and C.~Pagano,
+\emph{Hilbert's tenth problem via additive combinatorics},
+J. Amer. Math. Soc. \textbf{40} (2027), 195--234,
+\url{https://doi.org/10.1090/jams/1081}.
+
 \bibitem[Mat70]{Mat70}
 Yu.~V.~Matiyasevich,
 \emph{Enumerable sets are Diophantine} (Russian),
@@ -2088,6 +2552,11 @@ English transl., Soviet Math. Dokl. \textbf{11} (1970), 354--358.
 J.~S.~Milne,
 \emph{Class Field Theory},
 course notes, \url{https://www.jmilne.org/math/CourseNotes/cft.html}.
+
+\bibitem[OAI26]{OAI26}
+OpenAI, \emph{Hilbert's tenth problem over the rational numbers}, manuscript
+(6 October 2026),
+\url{https://github.com/openai/math/blob/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-October-6-2026/main.pdf}.
 
 \bibitem[PV26]{PV26}
 H.~Pasten and X.~Vidaux, \emph{On Hilbert's tenth problem for number fields},
