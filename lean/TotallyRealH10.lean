@@ -12,6 +12,7 @@ import TotallyRealH10.Sec2_SelmerComparison
 import TotallyRealH10.Sec2_SelmerLinearAlgebra
 import TotallyRealH10.Sec3_MarkedDetection
 import TotallyRealH10.Sec4_NumberFieldPullback
+import TotallyRealH10.Sec4_QuaternionRamification
 import TotallyRealH10.Sec4_TubeArithmetic
 import TotallyRealH10.Sec5_BBGateCertificate
 import TotallyRealH10.Sec5_CommonShiftCompleteness
@@ -38,4 +39,8 @@ import TotallyRealH10.Sec7_NativePolynomial
 import TotallyRealH10.Sec7_NumberFieldParameters
 import TotallyRealH10.Sec7_NumberFieldRecognition
 import TotallyRealH10.Sec7_NumeratorIdealNorm
+import TotallyRealH10.Wave3_CarrierAndFrobenius
+import TotallyRealH10.Wave3_FormalLogAndHeight
+import TotallyRealH10.Wave3_SquaringAndRecognition
+import TotallyRealH10.Wave3_TubeAndGate
 import TotallyRealH10.MainTheorem
